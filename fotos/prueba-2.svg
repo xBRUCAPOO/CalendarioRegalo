@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+    <!-- FOTO DE PRUEBA 2 (borrar cuando estén las fotos de verdad): atardecer en el mar -->
+    <style>
+        :root {
+            --cielo-arriba: #FF8FB8;
+            --cielo-abajo: #FFC46B;
+            --sol: #FFF3B0;
+            --mar: #3B6FD8;
+            --mar-reflejo: rgba(255, 243, 176, .55);
+            --arena: #F6D7A7;
+        }
+        .cielo-a { stop-color: var(--cielo-arriba); }
+        .cielo-b { stop-color: var(--cielo-abajo); }
+        .sol { fill: var(--sol); }
+        .mar { fill: var(--mar); }
+        .reflejo { fill: var(--mar-reflejo); }
+        .arena { fill: var(--arena); }
+    </style>
+    <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="cielo-a"/>
+            <stop offset="1" class="cielo-b"/>
+        </linearGradient>
+    </defs>
+    <rect width="600" height="600" fill="url(#cielo)"/>
+    <!-- Sol a medio esconder -->
+    <circle class="sol" cx="300" cy="340" r="90"/>
+    <!-- Mar con reflejos del sol -->
+    <rect class="mar" y="340" width="600" height="160"/>
+    <rect class="reflejo" x="230" y="362" width="140" height="8" rx="4"/>
+    <rect class="reflejo" x="255" y="392" width="90" height="7" rx="3.5"/>
+    <rect class="reflejo" x="275" y="420" width="50" height="6" rx="3"/>
+    <!-- Arena -->
+    <path class="arena" d="M0 480 C150 455 420 470 600 450 L600 600 L0 600 Z"/>
+</svg>

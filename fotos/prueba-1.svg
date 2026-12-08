@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+    <!-- FOTO DE PRUEBA 1 (borrar cuando estén las fotos de verdad): noche estrellada con luna y montañas.
+         Sirve para probar el marco de las fotos, el volteo y el deslizado del carrusel -->
+    <style>
+        :root {
+            --cielo-arriba: #070B2A;
+            --cielo-abajo: #2B3C96;
+            --luna: #F4F6FF;
+            --estrella: #FFFFFF;
+            --monte-lejos: #1A2462;
+            --monte-cerca: #0A0F2E;
+        }
+        .cielo-a { stop-color: var(--cielo-arriba); }
+        .cielo-b { stop-color: var(--cielo-abajo); }
+        .luna { fill: var(--luna); }
+        .estrella { fill: var(--estrella); }
+        .monte-lejos { fill: var(--monte-lejos); }
+        .monte-cerca { fill: var(--monte-cerca); }
+    </style>
+    <defs>
+        <!-- userSpaceOnUse: el degradé se mide sobre toda la foto, así el círculo que "muerde" la luna
+             tiene exactamente el mismo color que el cielo de atrás y no se nota -->
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+            <stop offset="0" class="cielo-a"/>
+            <stop offset="1" class="cielo-b"/>
+        </linearGradient>
+    </defs>
+    <rect width="600" height="600" fill="url(#cielo)"/>
+    <!-- Estrellas -->
+    <circle class="estrella" cx="80" cy="90" r="3"/>
+    <circle class="estrella" cx="170" cy="50" r="2"/>
+    <circle class="estrella" cx="250" cy="130" r="2.5"/>
+    <circle class="estrella" cx="330" cy="70" r="2"/>
+    <circle class="estrella" cx="520" cy="200" r="3"/>
+    <circle class="estrella" cx="110" cy="220" r="2"/>
+    <circle class="estrella" cx="300" cy="230" r="1.8"/>
+    <circle class="estrella" cx="560" cy="60" r="2"/>
+    <!-- Luna creciente -->
+    <circle class="luna" cx="440" cy="130" r="58"/>
+    <circle cx="468" cy="112" r="52" fill="url(#cielo)"/>
+    <!-- Montañas -->
+    <path class="monte-lejos" d="M0 430 L120 330 L220 400 L340 290 L470 390 L600 320 L600 600 L0 600 Z"/>
+    <path class="monte-cerca" d="M0 500 L150 420 L280 490 L420 410 L600 480 L600 600 L0 600 Z"/>
+</svg>

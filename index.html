@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Color de la barra del navegador en celulares: script.js le pone el valor de --color-fondo -->
+    <meta name="theme-color" id="color-tema" content="">
+    <title>Febrero · Para Mi Picas</title>
+
+    <!-- Tipografías de Google Fonts (cada una es una variable en el :root de style.css):
+         - Las 3 de la interfaz son las mismas del proyecto anterior (así el calendario se siente parte del mismo regalo)
+         - Playpen Sans es solo para lo "escrito a mano": las cartas y los textos sobre las fotos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Playpen+Sans:wght@400;700&family=Playwrite+ID:wght@100..400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <!-- Íconos de Google Fonts (Material Symbols Rounded): solo se descargan los usados, en orden alfabético
+         (como pide Google). Se pide el relleno de 0 a 1: así los íconos de los días se ven llenos, estilo Duolingo.
+         Usados por la carta y las fotos: chevron_left/right (flechas del carrusel), edit_note (dorso de las fotos),
+         favorite (lacre del sobre), flip_to_front (pista de "se da vuelta" en el marco) y mail (carta sin leer
+         en el calendario). Se sacó close: era del botón "Cerrar carta", que ya no está -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=air,arrow_forward,cake,check,chevron_left,chevron_right,edit_note,favorite,flip_to_front,lock,mail,redeem,restart_alt,science,undo&display=block" rel="stylesheet">
+
+    <!-- "?v=6" cambia en cada versión: obliga al celular a bajar el CSS nuevo en vez de usar el guardado -->
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+
+<!-- "bienvenida" frena la aparición de la página hasta que se toque "Continuar" en la ventana inicial.
+     Si ya entró alguna vez (contraseña guardada), script.js la saca enseguida y muestra el calendario directo -->
+<body class="bienvenida">
+    <!-- ===== FONDO: NOCHE ESTRELLADA (igual que el proyecto anterior) ===== -->
+    <div class="fondo-noche" aria-hidden="true">
+        <div class="nebulosa nebulosa-1"></div>
+        <div class="nebulosa nebulosa-2"></div>
+        <div class="via-lactea"></div>
+        <canvas id="cielo" class="cielo"></canvas>
+        <div class="luna"></div>
+    </div>
+
+    <!-- ===== 0) VENTANA DE BIENVENIDA (solo la primera vez) =====
+         Recién al tocar "Continuar" aparece la pantalla de la contraseña.
+         ✏️ Cambiá el título y el texto por los tuyos (podés agregar más <p class="bienvenida-texto">) -->
+    <div class="bienvenida-velo" id="bienvenida">
+        <section class="bienvenida-ventana" role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo">
+            <h2 class="bienvenida-titulo" id="bienvenida-titulo">Hola mi amor</h2>
+            <p class="bienvenida-texto">¿Te acordás de la contraseña que te di al final de tu último regalo? Llegó el momento de usarla.</p>
+            <p class="bienvenida-texto">Armé un calendario con una sorpresa para cada día de febrero. Cada día se abre uno nuevo, así que vas a tener que tener paciencia.</p>
+            <button class="boton" id="boton-bienvenida" type="button">
+                <span>Continuar</span>
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            </button>
+        </section>
+    </div>
+
+    <!-- Página principal: la contraseña o el calendario (se ve uno a la vez) y el pie con la versión -->
+    <div class="pagina" id="pagina">
+
+        <!-- ===== 1) CONTRASEÑA (solo la primera vez) =====
+             Un casillero por dígito (los arma script.js a partir de CLAVE_CORRECTA) -->
+        <main class="acceso" id="acceso">
+            <section class="caja" id="caja-acceso">
+                <h1 class="titulo">Contraseña</h1>
+                <p class="subtitulo">Ingresá la contraseña para abrir tu calendario</p>
+
+                <div class="claves" id="claves"></div>
+
+                <p class="anuncio" id="anuncio" aria-live="polite"></p>
+
+                <button class="boton" id="boton-acceso" type="button">
+                    <span>Continuar</span>
+                    <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- ===== 2) CALENDARIO DE FEBRERO =====
+             Los 28 días los arma script.js: bloqueados (gris con candado), disponibles (azul con regalo),
+             abiertos (verde con tilde) y el 18 dorado con una torta -->
+        <main class="calendario" id="calendario" hidden>
+            <section class="caja caja--calendario" id="caja-calendario">
+                <header class="calendario-cabecera">
+                    <p class="calendario-sobretitulo">Calendario de regalos · 2027</p>
+                    <h1 class="titulo">Febrero</h1>
+                    <p class="subtitulo" id="calendario-estado"></p>
+                </header>
+
+                <!-- Regalos abiertos: contador y barra gruesa con brillo (como la racha del proyecto anterior) -->
+                <div class="progreso" id="progreso">
+                    <div class="progreso-cabeza">
+                        <span class="progreso-etiqueta">Regalos abiertos</span>
+                        <span class="progreso-contador" id="progreso-contador">00 / 28</span>
+                    </div>
+                    <div class="progreso-pista">
+                        <div class="progreso-barra" id="progreso-barra"></div>
+                    </div>
+                </div>
+
+                <!-- Días de la semana (febrero 2027 empieza un lunes) -->
+                <div class="semana" aria-hidden="true">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+
+                <!-- Grilla de los días (la llena script.js) -->
+                <div class="dias" id="dias" role="group" aria-label="Días de febrero"></div>
+            </section>
+        </main>
+
+        <!-- Versión y fecha: cambian cada vez que se modifica este archivo -->
+        <footer class="pie">
+            <span>v1.5</span>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-12-07">07/12/2026</time>
+        </footer>
+    </div>
+
+    <!-- Aviso flotante abajo: aparece al tocar un día que todavía no llegó -->
+    <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+    <!-- ===== 3) REGALO DEL DÍA =====
+         La caja sube, se sacude, se abre y salen las cosas del día: la carta (en un sobre cerrado) y las fotos
+         con marco. El 18 sale primero una torta con velas para soplar.
+         Los dibujos (caja, tapa y torta) y el carrusel los arma script.js -->
+    <section class="regalo" id="regalo" role="dialog" aria-modal="true" aria-labelledby="regalo-titulo" aria-hidden="true">
+        <!-- Globos del cumpleaños: suben por detrás del contenido -->
+        <div class="globos" id="globos" aria-hidden="true"></div>
+        <!-- "Hoy es un día muy especial": frase que aparece antes de la caja del cumpleaños -->
+        <p class="intro-cumple" id="intro-cumple" aria-hidden="true"></p>
+
+        <div class="regalo-contenido">
+            <p class="regalo-fecha" id="regalo-fecha"></p>
+
+            <!-- Zona del regalo: la caja (o la torta) y el carrusel ocupan el MISMO lugar, uno encima del otro.
+                 Así, cuando la caja se abre y aparecen la carta y las fotos, nada salta de lugar -->
+            <div class="regalo-zona" id="regalo-zona">
+                <div class="regalo-escenario" id="regalo-escenario">
+                    <div class="rayos" id="rayos" aria-hidden="true"></div>
+                    <!-- Sorpresa de reserva: solo sale si un día no tiene ni carta ni fotos (ver REGALOS en script.js) -->
+                    <div class="regalo-sorpresa" id="regalo-sorpresa">
+                        <img class="regalo-imagen" id="regalo-imagen" alt="">
+                    </div>
+                    <!-- Torta del cumpleaños (solo el 18) -->
+                    <div class="torta" id="torta" hidden aria-hidden="true"></div>
+                    <!-- Caja de regalo: cuerpo y tapa en capas separadas, así la tapa puede salir volando -->
+                    <div class="caja-regalo" id="caja-regalo" aria-hidden="true">
+                        <div class="caja-regalo-capa" id="caja-regalo-cuerpo"></div>
+                        <div class="caja-regalo-capa caja-regalo-tapa" id="caja-regalo-tapa"></div>
+                    </div>
+                </div>
+
+                <!-- Carrusel del día: primero el sobre con la carta (si hay) y después las fotos.
+                     Se pasa de una a otra deslizando de costado; lo llena script.js a partir de REGALOS -->
+                <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Regalos del día"></div>
+
+                <!-- Flechas para pasar de foto con el mouse (solo en la compu: en el celular se desliza con el dedo) -->
+                <button class="carrusel-flecha carrusel-flecha--anterior" id="carrusel-anterior" type="button" aria-label="Anterior">
+                    <span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
+                </button>
+                <button class="carrusel-flecha carrusel-flecha--siguiente" id="carrusel-siguiente" type="button" aria-label="Siguiente">
+                    <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                </button>
+            </div>
+
+            <!-- Puntitos debajo del carrusel: cuántas cosas hay y en cuál está parada (se pueden tocar) -->
+            <div class="carrusel-puntos" id="carrusel-puntos"></div>
+
+            <!-- script.js separa el título en letras para que salten de a una -->
+            <h2 class="regalo-titulo" id="regalo-titulo"></h2>
+            <p class="regalo-texto" id="regalo-texto"></p>
+
+            <button class="boton boton--verde" id="boton-regalo" type="button" disabled>
+                <span id="boton-regalo-texto">Continuar</span>
+                <span class="material-symbols-rounded" id="boton-regalo-icono" aria-hidden="true">arrow_forward</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== FOTO AMPLIADA =====
+         Al tocar una foto del carrusel se abre sola (sin marco) en grande, creciendo desde su lugar.
+         Se cierra tocando en cualquier lado (o con Escape) -->
+    <div class="ampliada" id="ampliada" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+        <img class="ampliada-imagen" id="ampliada-imagen" alt="">
+        <p class="ampliada-ayuda" id="ampliada-ayuda">Tocá afuera para cerrar</p>
+    </div>
+
+    <!-- ===== CARTA DEL DÍA =====
+         Al tocar el sobre del carrusel: un sobre grande sale desde ese lugar, se rompe el lacre, se abre la solapa,
+         sale la carta doblada en 3, viaja al centro, se despliega (primero arriba, después abajo)
+         y recién ahí aparece la carta escrita. El lacre y la solapa se abren UNA sola vez: después el sobre
+         queda abierto y solo sale la carta. Se cierra tocando afuera de la hoja (o con Escape): se vuelve a
+         doblar, entra al sobre y el sobre vuelve al carrusel. El texto lo pone script.js (ver REGALOS en script.js) -->
+    <section class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="carta-titulo" aria-hidden="true">
+        <div class="carta-escena" id="carta-escena">
+            <!-- Sobre grande (sus partes las arma script.js, iguales a las del sobre del carrusel) -->
+            <div class="sobre sobre--grande" id="carta-sobre" aria-hidden="true"></div>
+
+            <!-- Papel doblado en 3, en blanco: el centro es el propio contenedor y las dos solapas se despliegan -->
+            <div class="pliegos" id="pliegos" aria-hidden="true">
+                <div class="pliego pliego--abajo"><span class="pliego-sombra"></span></div>
+                <div class="pliego pliego--arriba"><span class="pliego-sombra"></span></div>
+            </div>
+
+            <!-- La carta escrita: mide lo mismo que el papel desplegado, así el cambio no se nota.
+                 tabindex="0": recibe el foco al abrirse, así con el teclado se desliza con las flechas -->
+            <article class="carta-hoja" id="carta-hoja" tabindex="0">
+                <h2 class="carta-titulo" id="carta-titulo"></h2>
+                <div class="carta-texto" id="carta-texto"></div>
+                <p class="carta-firma" id="carta-firma"></p>
+            </article>
+        </div>
+
+        <!-- Sin botón para cerrar (se sacó a pedido): se cierra tocando afuera, como avisa este texto -->
+        <p class="carta-ayuda" id="carta-ayuda">Tocá afuera para cerrar</p>
+    </section>
+
+    <!-- Chispas, confeti, humo de las velas y "+1": capa de partículas por encima de todo -->
+    <div class="particulas" id="particulas" aria-hidden="true"></div>
+
+    <!-- ===== PRUEBA: ELEGIR EL "DÍA DE HOY" (BORRAR EN EL PRODUCTO FINAL) =====
+         Sirve para probar las animaciones sin esperar a febrero. Para sacarlo: borrar este bloque,
+         la sección "PRUEBA" de style.css y poner MODO_PRUEBA = false en script.js (o borrar su sección) -->
+    <div class="prueba" id="prueba">
+        <button class="prueba-boton" id="prueba-boton" type="button" aria-expanded="false" aria-controls="prueba-panel">
+            <span class="material-symbols-rounded" aria-hidden="true">science</span>
+            <span id="prueba-etiqueta">Prueba</span>
+        </button>
+        <div class="prueba-panel" id="prueba-panel" hidden>
+            <label class="prueba-titulo" for="prueba-dia">Día de hoy (solo para probar)</label>
+            <select class="prueba-select" id="prueba-dia"></select>
+            <button class="boton prueba-accion" id="prueba-cerrar-regalos" type="button">
+                <span class="material-symbols-rounded" aria-hidden="true">undo</span>
+                <span>Cerrar regalos</span>
+            </button>
+            <button class="boton boton--rojo prueba-accion" id="prueba-reiniciar" type="button">
+                <span class="material-symbols-rounded" aria-hidden="true">restart_alt</span>
+                <span>Reiniciar todo</span>
+            </button>
+            <p class="prueba-nota">"Reiniciar todo" borra la contraseña guardada y los regalos abiertos, y vuelve a la bienvenida.</p>
+        </div>
+    </div>
+
+    <!-- "?v=6": igual que el CSS, fuerza a bajar el script de esta versión -->
+    <script src="script.js?v=6"></script>
+</body>
+
+</html>

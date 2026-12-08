@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+    <!-- FOTO DE PRUEBA 4 (borrar cuando estén las fotos de verdad): montañas nevadas en vertical.
+         Es más alta que ancha a propósito: sirve para ver que el marco recorta bien las fotos verticales -->
+    <style>
+        :root {
+            --cielo-arriba: #A78BFA;
+            --cielo-abajo: #E9DDFF;
+            --nube: rgba(255, 255, 255, .8);
+            --montana: #5B4BB5;
+            --nieve: #FFFFFF;
+            --pasto: #4FBF7A;
+        }
+        .cielo-a { stop-color: var(--cielo-arriba); }
+        .cielo-b { stop-color: var(--cielo-abajo); }
+        .nube { fill: var(--nube); }
+        .montana { fill: var(--montana); }
+        .nieve { fill: var(--nieve); }
+        .pasto { fill: var(--pasto); }
+    </style>
+    <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="cielo-a"/>
+            <stop offset="1" class="cielo-b"/>
+        </linearGradient>
+    </defs>
+    <rect width="480" height="600" fill="url(#cielo)"/>
+    <!-- Nubes -->
+    <rect class="nube" x="60" y="110" width="140" height="34" rx="17"/>
+    <rect class="nube" x="290" y="170" width="120" height="30" rx="15"/>
+    <!-- Montaña con su nieve -->
+    <path class="montana" d="M0 460 L170 230 L250 320 L330 250 L480 440 L480 600 L0 600 Z"/>
+    <path class="nieve" d="M170 230 L210 284 L188 276 L168 296 L146 262 Z"/>
+    <path class="nieve" d="M330 250 L362 292 L340 286 L324 300 L306 282 Z"/>
+    <!-- Pasto -->
+    <path class="pasto" d="M0 520 C120 495 330 510 480 490 L480 600 L0 600 Z"/>
+</svg>

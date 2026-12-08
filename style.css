@@ -1,0 +1,2790 @@
+:root {
+
+    /*==========================================
+        COLORES PRINCIPALES (misma paleta que el proyecto anterior)
+    ==========================================*/
+
+    --color-principal: #000180;
+    --color-principal-hover: #1B2FBF;
+    --color-principal-activo: #3248E6;
+
+    /*==========================================
+        FONDOS
+    ==========================================*/
+
+    --color-fondo: #02030A;
+    --color-fondo-secundario: #04060F;
+    --color-fondo-terciario: #060A1C;
+    --negro: #000000;                  /* Lo usa la máscara de los rayos */
+
+    /*==========================================
+        TEXTO
+    ==========================================*/
+
+    --color-texto: #E8EEFF;
+    --color-texto-secundario: #BFCBFF;
+    --color-texto-apagado: #8796D8;
+    --color-gris: #8E95A1;
+    --color-blanco: #FFFFFF;
+
+    /*==========================================
+        BORDES Y SOMBRAS
+    ==========================================*/
+
+    --color-borde: #243CBE;
+    --color-borde-suave: rgba(36, 60, 190, .25);
+    --color-borde-fuerte: rgba(60, 84, 210, .45);
+    --color-brillo-borde: rgba(191, 203, 255, .10);
+    --sombra-principal: rgba(0, 1, 128, .45);
+    --sombra-suave: rgba(39, 64, 255, .18);
+    --resplandor-titulo-suave: rgba(111, 134, 255, .12);
+    --color-seleccion: rgba(50, 72, 230, .45);
+
+    /*==========================================
+        COLORES DE ESTADO
+        Cada uno tiene su tono "oscuro" para el labio 3D estilo Duolingo
+    ==========================================*/
+
+    --color-success: #22c55e;
+    --color-success-oscuro: #15803d;
+    --color-success-claro: #86efac;
+    --color-warning: #facc15;
+    --color-warning-oscuro: #ca8a04;
+    --color-warning-claro: #fde68a;    /* Chispas doradas más claras (cumpleaños) */
+    --color-error: #ef4444;
+    --color-error-oscuro: #b91c1c;
+    --color-info: #3b82f6;
+    --color-info-oscuro: #1d4ed8;
+
+    --success-fondo: rgba(34, 197, 94, .14);
+    --error-fondo: rgba(239, 68, 68, .14);
+    --info-fondo: rgba(59, 130, 246, .22);
+    --info-borde: rgba(59, 130, 246, .45);      /* Borde de la etiqueta con la fecha del regalo */
+    --warning-fondo: rgba(250, 204, 21, .12);   /* Fondo de la etiqueta dorada (cumpleaños y panel de prueba) */
+    --warning-borde: rgba(250, 204, 21, .50);   /* Borde dorado (día 18 bloqueado, panel de prueba) */
+
+    /*==========================================
+        BOTONES 3D (labio de abajo, como Duolingo)
+    ==========================================*/
+
+    --boton-base: #3248E6;
+    --boton-labio: #000180;
+    --boton-gris: #1A2142;             /* Botón deshabilitado y días bloqueados */
+    --boton-gris-labio: #0E1330;
+    --boton-gris-texto: #5D6890;
+    --alto-labio: 4px;                 /* Cuánto "se hunde" un botón al tocarlo */
+
+    /*==========================================
+        SUPERFICIES
+    ==========================================*/
+
+    --superficie-3: rgba(16, 24, 56, .92);
+    --opcion-labio: #1E2C6E;           /* Labio de las superficies oscuras (aviso, panel de prueba) */
+
+    /*==========================================
+        CALENDARIO: anillo que marca el día de hoy
+    ==========================================*/
+
+    --anillo-hoy: rgba(59, 130, 246, .75);
+    --anillo-hoy-cumple: rgba(250, 204, 21, .80);
+
+    /*==========================================
+        CAJA DE REGALO (estilo Duolingo: plana, gorda, labio oscuro y brillo blanco)
+        Azul con cinta roja (los colores de la llave y el corazón del regalo anterior)
+    ==========================================*/
+
+    --regalo-caja-color: #3B82F6;
+    --regalo-caja-color-sombra: #1D4ED8;      /* Labio 3D */
+    --regalo-caja-color-lado: #2D6FE0;        /* Costado derecho (volumen) */
+    --regalo-cinta-color: #FF4B4B;
+    --regalo-cinta-color-sombra: #C21F2C;
+    --regalo-brillo: rgba(255, 255, 255, .45);
+
+    /* Caja del cumpleaños: dorada con cinta roja */
+    --cumple-caja-color: #FACC15;
+    --cumple-caja-color-sombra: #CA8A04;
+    --cumple-caja-color-lado: #EAB308;
+
+    /* Rayos giratorios detrás del regalo */
+    --rayo-color: rgba(59, 130, 246, .16);
+    --rayo-cumple: rgba(250, 204, 21, .24);
+
+    /*==========================================
+        TORTA DE CUMPLEAÑOS
+    ==========================================*/
+
+    --torta-masa: #F6B26B;             /* Bizcochuelo */
+    --torta-masa-sombra: #D98C3F;
+    --torta-crema: #FF8FB8;            /* Glaseado rosa que chorrea */
+    --torta-plato: #DCE3FF;
+    --torta-plato-sombra: #8796D8;
+    --torta-brillo: rgba(255, 255, 255, .45);
+    --vela-color: #3B82F6;
+    --vela-raya: #FFFFFF;
+    --vela-mecha: #2A0B10;
+    --llama-externa: #FFB020;
+    --llama-interna: #FFF3B0;
+    --humo: rgba(191, 203, 255, .55);  /* Humito al soplar las velas */
+
+    /*==========================================
+        GLOBOS Y CONFETI
+    ==========================================*/
+
+    --globo-hilo: rgba(191, 203, 255, .55);
+    --globo-brillo: rgba(255, 255, 255, .55);
+    --globo-rosa: #FF8FB8;
+    --globo-rosa-oscuro: #E0548D;
+    --confeti-morado: #a78bfa;
+    --confeti-morado-oscuro: #7C5CE0;
+
+    /*==========================================
+        VIDRIO Y VELOS
+    ==========================================*/
+
+    --glass-solido: rgba(4, 6, 16, .92);
+    --glass-caja: rgba(5, 8, 22, .80);        /* Cajas de vidrio: semitransparentes, sin desenfoque (rinde mucho mejor) */
+    --velo-regalo: rgba(2, 3, 10, .86);       /* Velo del regalo: opaco, así no hace falta desenfocar */
+
+    /*==========================================
+        DEGRADADOS
+    ==========================================*/
+
+    --degradado-fondo: linear-gradient(
+        180deg,
+        #02030A 0%,
+        #04060F 35%,
+        #05081A 70%,
+        #060A1C 100%
+    );
+
+    /*==========================================
+        CIELO (los usa script.js para dibujar en el canvas)
+    ==========================================*/
+
+    --estrella-blanca: #F4F6FF;
+    --estrella-azul: #BFCBFF;
+    --estrella-celeste: #9FB4FF;
+    --estrella-fugaz: #F4F6FF;
+
+    --nebulosa-azul: rgba(50, 72, 230, .14);
+    --nebulosa-violeta: rgba(112, 84, 214, .10);
+    --nebulosa-profunda: rgba(27, 47, 191, .10);
+    --via-lactea-centro: rgba(191, 203, 255, .07);
+    --via-lactea-borde: rgba(111, 134, 255, .03);
+    --transparente: rgba(0, 0, 0, 0);
+    --luna-centro: #F4F6FF;
+
+    /*==========================================
+        PAPEL: marco de las fotos, carta y sobre (crema limpio, sin amarillento: no tiene que verse viejo)
+    ==========================================*/
+
+    --papel: #FBF8EF;
+    --papel-punto: rgba(120, 104, 70, .17);       /* Puntitos de la cuadrícula del marco (como la imagen de referencia) */
+    --papel-borde: rgba(120, 98, 60, .14);        /* Borde y sombra de adentro del papel */
+    --papel-borde-fuerte: rgba(120, 98, 60, .35); /* Barra de desplazamiento de la carta y textos largos */
+    --papel-sombra: rgba(0, 0, 0, .45);           /* Sombra del papel sobre el fondo oscuro */
+    --pliegue-sombra: rgba(110, 86, 50, .16);     /* Dobleces de la carta: línea oscura... */
+    --pliegue-luz: rgba(255, 255, 255, .65);      /* ...y su brillo al lado (relieve del doblez) */
+    --pliego-sombra: rgba(70, 52, 28, .55);       /* El papel se oscurece apenas mientras se despliega */
+    /* Textura de papel: ruido muy suave hecho con un filtro SVG (se dibuja una sola vez y se repite) */
+    --papel-textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E");
+
+    --tinta: #2B2620;                  /* Texto escrito sobre el papel */
+    --tinta-suave: #7A7165;            /* Fecha de las fotos */
+    --tinta-titulo: #6B6556;           /* "Descripción" en el dorso de las fotos */
+    --tinta-borde: #3A342C;            /* Borde del botón "Voltear" */
+    --foto-fondo: #1A1714;             /* Fondo de la foto mientras carga */
+    --foto-borde: rgba(0, 0, 0, .12);
+
+    /* Cinta (washi tape) rosa arriba de cada foto */
+    --cinta-washi: rgba(232, 112, 128, .88);
+    --cinta-washi-brillo: rgba(255, 255, 255, .28);
+
+    /*==========================================
+        SOBRE DE LA CARTA
+    ==========================================*/
+
+    --sobre-color: #F6E7D2;            /* Solapa de abajo (la de más adelante) */
+    --sobre-color-lado: #ECD7B9;       /* Solapas de los costados */
+    --sobre-solapa: #F1DFC4;           /* Solapa de arriba (cerrada) */
+    --sobre-solapa-borde: #E4CCA8;     /* Borde más oscuro de la punta de la solapa */
+    --sobre-interior: #C9A57A;         /* Adentro del sobre */
+    --sobre-interior-claro: #D8BA92;   /* Solapa de arriba abierta (se ve su lado de adentro) */
+    --sobre-sombra: rgba(0, 0, 0, .45);
+    --lacre: #E0344A;                  /* Lacre rojo con el corazón */
+    --lacre-oscuro: #A11D30;           /* Labio 3D del lacre */
+    --velo-carta: rgba(2, 3, 10, .9);  /* Oscurece casi del todo lo de atrás mientras se lee la carta (no distrae) */
+
+    /*==========================================
+        TIPOGRAFÍAS (todas de Google Fonts)
+    ==========================================*/
+
+    --fuente-playwrite-id: "Playwrite ID", cursive;
+    --fuente-ibm-plex-mono: "IBM Plex Mono", monospace;
+    --fuente-share-tech-mono: "Share Tech Mono", monospace;
+    --fuente-playpen-sans: "Playpen Sans", cursive;
+    --fuente-iconos: "Material Symbols Rounded";
+
+    /* Roles: cambiando estas líneas cambia la tipografía de toda la página */
+    --fuente-titulo: var(--fuente-playwrite-id);
+    --fuente-texto: var(--fuente-ibm-plex-mono);
+    --fuente-detalle: var(--fuente-share-tech-mono);
+    /* Lo "escrito a mano": las cartas y los textos sobre las fotos (título, fecha y descripción).
+       La interfaz (botones, títulos del calendario, etc.) usa las otras tres */
+    --fuente-escrita: var(--fuente-playpen-sans);
+
+    /*==========================================
+        MOVIMIENTO (estilo Duolingo, pero tranquilo)
+        --curva-resorte: pasa de largo el final y vuelve.
+        --curva-calma: llega suave, sin rebote.
+    ==========================================*/
+
+    --curva-resorte: cubic-bezier(.34, 1.56, .64, 1);
+    --curva-calma: cubic-bezier(.22, 1, .36, 1);
+    --curva-salida: cubic-bezier(.55, 0, .75, .2);
+
+    /*==========================================
+        MEDIDAS (mobile first: los valores base son para celular)
+    ==========================================*/
+
+    --margen: 16px;
+    --relleno-caja: 1.3rem;
+    --relleno-calendario: .9rem;       /* Menos relleno en el calendario: las 7 columnas necesitan lugar */
+    --radio-caja: 1.25rem;
+    --alto-campo: 50px;
+    --tamano-luna: 44px;
+    --hueco-dias: 6px;                 /* Separación entre los días de la grilla */
+    --radio-dia: 12px;
+    /* Ancho de cada foto (y del sobre) en el carrusel: nunca más alta que la pantalla
+       (el marco mide ~1,3 veces su ancho de alto) */
+    --ancho-diapositiva: min(72vw, 290px, 44vh);
+    --ancho-carrusel: min(100vw, 560px);   /* El carrusel llega hasta los bordes en el celular */
+    --ancho-sobre-grande: min(84vw, 360px);
+    --ancho-carta: min(92vw, 440px);
+}
+
+/*==========================================
+    BASE
+==========================================*/
+
+/* El atributo hidden siempre oculta, aunque el elemento tenga su propio display */
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-principal) var(--color-fondo-secundario);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-fondo-secundario);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-principal);
+    border-radius: 10px;
+    border: 2px solid var(--color-fondo-secundario);
+}
+
+::selection {
+    background: var(--color-seleccion);
+    color: var(--color-texto);
+}
+
+html,
+body {
+    background: var(--color-fondo);
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-texto);
+    -webkit-tap-highlight-color: var(--transparente);
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+.material-symbols-rounded {
+    font-family: var(--fuente-iconos);
+    font-size: 1.2rem;
+    font-weight: normal;
+    font-style: normal;
+    font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
+    /* Cada ícono ocupa siempre un cuadrado: si la fuente de íconos tarda o no carga,
+       el nombre del ícono queda recortado y no desarma el diseño */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/*==========================================
+    FONDO DE NOCHE ESTRELLADA (igual que el proyecto anterior)
+==========================================*/
+
+/* 100lvh: el cielo no salta cuando la barra del celular aparece o se esconde */
+.fondo-noche {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--degradado-fondo);
+    pointer-events: none;
+}
+
+.cielo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    animation: aparecer 3.5s ease .2s forwards;
+}
+
+/* Ya apareció: queda fijo sin animación */
+.cielo.ya-entro {
+    animation: none;
+    opacity: 1;
+}
+
+/* Nebulosas quietas (sin blur ni animación): el movimiento lo dan las estrellas del canvas */
+.nebulosa {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.nebulosa-1 {
+    width: 90vmax;
+    height: 60vmax;
+    top: -18vmax;
+    left: -30vmax;
+    background: radial-gradient(closest-side, var(--nebulosa-azul), var(--transparente));
+}
+
+.nebulosa-2 {
+    width: 80vmax;
+    height: 55vmax;
+    bottom: -12vmax;
+    right: -30vmax;
+    background: radial-gradient(closest-side, var(--nebulosa-violeta), var(--transparente));
+}
+
+/* Franja de la vía láctea: inclinada para cruzar la pantalla */
+.via-lactea {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180vmax;
+    height: 30vmax;
+    transform: translate(-50%, -50%) rotate(-58deg);
+    background:
+        radial-gradient(ellipse 50% 50% at 50% 50%, var(--via-lactea-centro), var(--transparente) 70%),
+        radial-gradient(ellipse 35% 80% at 38% 55%, var(--nebulosa-profunda), var(--transparente) 70%),
+        radial-gradient(ellipse 30% 70% at 64% 45%, var(--via-lactea-borde), var(--transparente) 70%);
+    opacity: .9;
+}
+
+.luna {
+    position: absolute;
+    top: calc(5% + env(safe-area-inset-top, 0px));
+    right: 8%;
+    width: var(--tamano-luna);
+    height: var(--tamano-luna);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--luna-centro) 0%, var(--color-principal-activo) 55%, var(--transparente) 75%);
+    box-shadow: 0 0 50px 10px var(--sombra-suave), 0 0 120px 30px var(--resplandor-titulo-suave);
+    opacity: 0;
+    animation:
+        aparecer-luna 4s ease .6s forwards,
+        respirar-luna 10s ease-in-out 4.6s infinite;
+}
+
+@keyframes aparecer-luna {
+    to { opacity: .8; }
+}
+
+/* RENDIMIENTO: la respiración de la luna solo cambia el tamaño (transform), no la opacidad */
+@keyframes respirar-luna {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+
+@keyframes aparecer {
+    to { opacity: 1; }
+}
+
+/* RENDIMIENTO: con el velo del regalo encima, la luna deja de respirar y la página de abajo se esconde
+   (ya no se ve). La clase "cielo-quieto" la pone script.js (controlCielo) */
+body.cielo-quieto .luna {
+    animation-play-state: paused;
+}
+
+body.cielo-quieto .pagina {
+    visibility: hidden;
+    transition: visibility 0s linear .4s;   /* Recién cuando el velo terminó de aparecer */
+}
+
+/*==========================================
+    0) VENTANA DE BIENVENIDA
+    Mientras el body tenga "bienvenida", la aparición de la página (cielo, luna, caja, contraseña y pie)
+    queda frenada (invisible). Al tocar "Continuar", script.js saca la clase y arranca todo.
+==========================================*/
+
+body.bienvenida .cielo,
+body.bienvenida .luna,
+body.bienvenida .caja,
+body.bienvenida .clave,
+body.bienvenida .pie {
+    animation: none;
+}
+
+.bienvenida-velo {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* La ventana flotante: mismo vidrio oscuro que las cajas; entra con rebote */
+.bienvenida-ventana {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    box-sizing: border-box;
+    padding: var(--relleno-caja);
+    background: var(--glass-caja);
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-caja);
+    box-shadow: 0 24px 60px var(--sombra-principal), 0 0 50px var(--sombra-suave), inset 0 1px 0 var(--color-brillo-borde);
+    text-align: center;
+    animation: aparecer-ventana .6s var(--curva-resorte) .2s both;
+}
+
+/* Salida al tocar "Continuar": cae un poco y se desvanece */
+.bienvenida-velo.cerrando .bienvenida-ventana {
+    animation: salir-caja .3s var(--curva-salida) forwards;
+    pointer-events: none;
+}
+
+@keyframes aparecer-ventana {
+    from { opacity: 0; transform: translateY(30px) scale(.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bienvenida-titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    line-height: 1.4;
+    color: var(--color-texto);
+    margin: 0 0 .6rem;
+    padding-top: .3em;                     /* La "H" de Playwrite sube por encima del renglón (ver .titulo) */
+}
+
+.bienvenida-texto {
+    font-family: var(--fuente-texto);
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--color-texto-secundario);
+    margin: 0 0 1rem;
+}
+
+.bienvenida-texto:last-of-type {
+    margin-bottom: 1.4rem;
+}
+
+/*==========================================
+    BOTONES 3D (estilo Duolingo)
+    Tienen un "labio" oscuro abajo; al tocarlos bajan y el labio desaparece, como una tecla
+==========================================*/
+
+.boton {
+    position: relative;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .8rem 1rem;
+    border: none;
+    border-radius: 16px;
+    background: var(--boton-base);
+    color: var(--color-blanco);
+    font-family: var(--fuente-texto);
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    box-shadow: 0 var(--alto-labio) 0 var(--boton-labio);
+    cursor: pointer;
+    transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        background .3s ease,
+        color .3s ease,
+        filter .2s ease;
+}
+
+@media (hover: hover) {
+    .boton:hover:not(:disabled) {
+        filter: brightness(1.1);
+    }
+}
+
+.boton:active:not(:disabled) {
+    transform: translateY(var(--alto-labio));
+    box-shadow: 0 0 0 var(--boton-labio);
+}
+
+.boton:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 4px;
+}
+
+.boton:disabled {
+    background: var(--boton-gris);
+    color: var(--boton-gris-texto);
+    box-shadow: 0 var(--alto-labio) 0 var(--boton-gris-labio);
+    cursor: default;
+}
+
+/* Variantes de color (cada una con su labio oscuro) */
+.boton--verde {
+    background: var(--color-success);
+    box-shadow: 0 var(--alto-labio) 0 var(--color-success-oscuro);
+}
+
+.boton--verde:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--color-success-oscuro);
+}
+
+.boton--rojo {
+    background: var(--color-error);
+    box-shadow: 0 var(--alto-labio) 0 var(--color-error-oscuro);
+}
+
+.boton--rojo:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--color-error-oscuro);
+}
+
+.boton--dorado {
+    background: var(--color-warning);
+    color: var(--color-fondo);
+    box-shadow: 0 var(--alto-labio) 0 var(--color-warning-oscuro);
+}
+
+.boton--dorado:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--color-warning-oscuro);
+}
+
+/*==========================================
+    PÁGINA: la contraseña o el calendario arriba y el pie con la versión abajo
+==========================================*/
+
+.pagina {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding:
+        max(24px, env(safe-area-inset-top, 0px))
+        max(var(--margen), env(safe-area-inset-right, 0px))
+        max(16px, env(safe-area-inset-bottom, 0px))
+        max(var(--margen), env(safe-area-inset-left, 0px));
+    box-sizing: border-box;
+}
+
+/* Cada pantalla ocupa el alto libre y centra su caja */
+.acceso,
+.calendario {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/*==========================================
+    CAJAS DE VIDRIO (contraseña y calendario)
+==========================================*/
+
+.caja {
+    width: 100%;
+    max-width: 380px;
+    box-sizing: border-box;
+    padding: var(--relleno-caja);
+    background: var(--glass-caja);
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-caja);
+    box-shadow: 0 24px 60px var(--sombra-principal), 0 0 50px var(--sombra-suave), inset 0 1px 0 var(--color-brillo-borde);
+    opacity: 0;
+    transform: translateY(30px) scale(.94);
+    animation: aparecer-caja .6s var(--curva-resorte) .1s forwards;
+}
+
+@keyframes aparecer-caja {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* RENDIMIENTO: cuando terminó de aparecer, queda fija sin animación (libera su capa de video).
+   "ya-entro" la pone script.js al terminar cada animación de entrada */
+.caja.ya-entro {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+
+/* Salida de la caja (cambio de pantalla): cae un poco, se achica y se desvanece */
+.caja.oculta {
+    animation: salir-caja .3s var(--curva-salida) forwards;
+    pointer-events: none;
+}
+
+.caja.caja--fuera {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes salir-caja {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(40px) scale(.9); }
+}
+
+.titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: clamp(2rem, 9vw, 2.6rem);
+    line-height: 1.4;
+    color: var(--color-texto);
+    text-align: center;
+    margin: 0 0 .2rem;
+    /* Las mayúsculas de Playwrite ("C", "F") suben ~.25em por encima de su renglón: en el Samsung A56
+       "Febrero" pisaba "Calendario de regalos" y "Contraseña" tocaba el borde de la caja. Este aire lo evita */
+    padding-top: .3em;
+}
+
+.subtitulo {
+    font-family: var(--fuente-texto);
+    font-size: .8rem;
+    line-height: 1.6;
+    color: var(--color-texto-apagado);
+    text-align: center;
+    margin: 0 0 1.2rem;
+}
+
+/* Renglones parejos: que no quede una palabra sola abajo (en el Samsung A56 pasaba con
+   "…tu regalo te / espera" y "…(que no fue / cualquiera)").
+   - balance: títulos y textos cortos (2 o 3 renglones) quedan de largo parecido
+   - pretty: en los párrafos largos solo evita la palabra suelta del final
+   Los navegadores viejos lo ignoran y cortan como siempre */
+.subtitulo,
+.regalo-texto,
+.clave-etiqueta,
+.anuncio,
+.aviso,
+.carta-titulo,
+.polaroid-titulo,
+.sobre-etiqueta {
+    text-wrap: balance;
+}
+
+.bienvenida-texto,
+.carta-parrafo,
+.polaroid-descripcion {
+    text-wrap: pretty;
+}
+
+/*==========================================
+    1) CONTRASEÑA: un casillero por dígito (copiado del proyecto anterior)
+==========================================*/
+
+.claves {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.clave {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    animation: entrar-arriba .4s var(--curva-resorte) .15s both;
+}
+
+.claves.ya-entro .clave {
+    animation: none;
+}
+
+.clave-etiqueta {
+    font-family: var(--fuente-texto);
+    font-size: .76rem;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--color-texto-secundario);
+    transition: color .25s ease;
+}
+
+.clave:focus-within .clave-etiqueta {
+    color: var(--color-info);
+}
+
+/* Fila de casilleros: si son muchos, se achican para entrar */
+.clave-digitos {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+}
+
+/* Casillero de un dígito, con labio 3D: borde de 2px y 4px abajo */
+.digito {
+    flex: 0 1 46px;
+    width: 46px;
+    min-width: 0;
+    height: var(--alto-campo);
+    box-sizing: border-box;
+    padding: 0;
+    font-family: var(--fuente-texto);
+    font-size: 22px; /* Más de 16px: el celular no hace zoom al escribir */
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-texto);
+    background: var(--color-fondo-secundario);
+    border: 2px solid var(--color-borde-fuerte);
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    caret-color: var(--color-info);
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease,
+        transform .25s var(--curva-resorte);
+}
+
+.digito:focus {
+    outline: none;
+    border-color: var(--color-info);
+    box-shadow: 0 0 0 3px var(--info-fondo);
+    transform: translateY(-2px);
+}
+
+.digito.lleno {
+    border-color: var(--color-info-oscuro);
+}
+
+.digito.correcta {
+    border-color: var(--color-success);
+    background: var(--success-fondo);
+}
+
+.digito.incorrecta {
+    border-color: var(--color-error);
+    background: var(--error-fondo);
+}
+
+/* Mensaje suave si la contraseña no coincide (color warning) */
+.anuncio {
+    min-height: 1.2rem;
+    margin: .8rem 0 0;
+    font-family: var(--fuente-texto);
+    font-size: .78rem;
+    color: var(--color-warning);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity .35s var(--curva-calma), transform .45s var(--curva-resorte);
+}
+
+.anuncio.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pie {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    margin-top: 1.4rem;
+    font-family: var(--fuente-detalle);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    color: var(--color-texto-apagado);
+    /* Arranca invisible y aparece con un fundido. Mientras el body tenga "bienvenida" (mientras carga la
+       página y mientras está la ventana de bienvenida) queda frenado, como la caja y la luna (ver sección 0).
+       Antes se veía 1 segundo debajo de la bienvenida y después desaparecía de golpe (la página se esconde
+       mientras la bienvenida está abierta) */
+    opacity: 0;
+    animation: aparecer-pie .6s var(--curva-calma) .35s both;
+}
+
+@keyframes aparecer-pie {
+    from { opacity: 0; }
+    to { opacity: .6; }
+}
+
+/*==========================================
+    2) CALENDARIO
+==========================================*/
+
+/* Caja del calendario: un poco más ancha y con menos relleno, así las 7 columnas tienen lugar */
+.caja--calendario {
+    max-width: 460px;
+    padding: var(--relleno-calendario);
+}
+
+.calendario-cabecera {
+    text-align: center;
+    padding-top: .3rem;
+}
+
+/* "Calendario de regalos · 2027": línea chiquita arriba del título */
+.calendario-sobretitulo {
+    margin: 0 0 .5rem;                     /* Aire abajo: las mayúsculas altas de Playwrite no la pisan */
+    font-family: var(--fuente-detalle);
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--color-texto-apagado);
+}
+
+/* ---------- Progreso: barra gruesa con brillo, como la de Duolingo ---------- */
+
+.progreso {
+    margin: 0 .2rem 1.1rem;
+}
+
+.progreso-cabeza {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-family: var(--fuente-detalle);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.progreso-etiqueta {
+    font-size: .7rem;
+    color: var(--color-texto-apagado);
+}
+
+.progreso-contador {
+    position: relative;
+    display: inline-block;
+    font-size: .95rem;
+    color: var(--color-texto);
+}
+
+.progreso-pista {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--boton-gris);
+    overflow: hidden;
+}
+
+/* RENDIMIENTO: la barra mide siempre el 100% y se desliza (transform) en vez de cambiar de ancho */
+.progreso-barra {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--color-success);
+    transform: translateX(-100%);
+    transition: transform .7s var(--curva-resorte);
+}
+
+/* Línea clara de arriba: el brillo típico de Duolingo */
+.progreso-barra::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--regalo-brillo);
+    opacity: .8;
+}
+
+/* "+1" que sube desde el contador al abrir un regalo nuevo */
+.flotante {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 70;
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-success);
+    text-shadow: 0 2px 0 var(--color-success-oscuro);
+    pointer-events: none;
+}
+
+/* ---------- Grilla: días de la semana y días del mes ---------- */
+
+.semana,
+.dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--hueco-dias);
+}
+
+.semana {
+    margin-bottom: 6px;
+    font-family: var(--fuente-detalle);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-align: center;
+    color: var(--color-texto-apagado);
+}
+
+.dias {
+    row-gap: calc(var(--hueco-dias) + 2px);   /* Un poquito más de aire vertical por el labio 3D */
+}
+
+/* Cada día es un botón transparente que solo marca el lugar: lo que se ve es su "cara".
+   Así la cara puede flotar o hundirse sin mover el lugar que ocupa en la grilla.
+   Los colores de cada estado se cambian con variables (ver dia--bloqueado, dia--disponible, dia--abierto) */
+.dia {
+    --dia-fondo: var(--boton-gris);
+    --dia-labio: var(--boton-gris-labio);
+    --dia-texto: var(--boton-gris-texto);
+    --dia-icono: var(--boton-gris-texto);
+    --dia-anillo: var(--anillo-hoy);
+
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    animation: entrar-dia .45s var(--curva-resorte) both;
+}
+
+/* Ya entraron todos: sin animación (libera sus capas de video, todos juntos) */
+.dias.ya-entro .dia {
+    animation: none;
+}
+
+.dia:focus-visible {
+    outline: none;
+}
+
+/* Cara del día: plana, con labio 3D abajo (como los botones de Duolingo) */
+.dia-cara {
+    position: absolute;
+    inset: 0 0 var(--alto-labio);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: var(--radio-dia);
+    background: var(--dia-fondo);
+    box-shadow: 0 var(--alto-labio) 0 var(--dia-labio);
+    color: var(--dia-texto);
+    transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        background .35s ease,
+        color .35s ease,
+        filter .2s ease;
+}
+
+.dia:focus-visible .dia-cara {
+    outline: 2px solid var(--color-info);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .dia:not(.dia--bloqueado):hover .dia-cara {
+        filter: brightness(1.12);
+    }
+}
+
+/* Al tocarlo se hunde como una tecla (los bloqueados no: tiemblan, lo hace script.js) */
+.dia:not(.dia--bloqueado):active .dia-cara {
+    transform: translateY(var(--alto-labio));
+    box-shadow: 0 0 0 var(--dia-labio);
+}
+
+.dia-numero {
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: clamp(.82rem, 3.6vw, 1.08rem);
+    line-height: 1;
+}
+
+.dia-icono {
+    font-size: clamp(12px, 3.2vw, 16px);
+    color: var(--dia-icono);
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+/* Carta sin leer: sobrecito blanco sobre un círculo rojo lacre (el color del sello del sobre), en la esquina
+   de un día ya abierto cuya carta todavía no se leyó. Late cada tanto para llamar la atención.
+   La pone y la saca script.js (pintarDia). RENDIMIENTO: el latido es solo scale (placa de video) */
+.dia-carta {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--lacre);
+    box-shadow: 0 2px 0 var(--lacre-oscuro);
+    color: var(--color-blanco);
+    font-size: 13px;
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
+    pointer-events: none;
+    animation: latir-carta 2.4s ease-in-out infinite;
+}
+
+@keyframes latir-carta {
+    0%, 30%, 100% { transform: scale(1); }
+    10%           { transform: scale(1.22); }
+    20%           { transform: scale(.94); }
+}
+
+/* Estados del día */
+.dia--disponible {
+    --dia-fondo: var(--boton-base);
+    --dia-labio: var(--boton-labio);
+    --dia-texto: var(--color-blanco);
+    --dia-icono: var(--color-blanco);
+}
+
+.dia--abierto {
+    --dia-fondo: var(--color-success);
+    --dia-labio: var(--color-success-oscuro);
+    --dia-texto: var(--color-blanco);
+    --dia-icono: var(--color-blanco);
+}
+
+/* El 18 (cumpleaños): dorado cuando se puede abrir; bloqueado, gris con borde y torta dorados */
+.dia--cumple {
+    --dia-anillo: var(--anillo-hoy-cumple);
+}
+
+.dia--cumple.dia--bloqueado {
+    --dia-icono: var(--color-warning);
+}
+
+.dia--cumple.dia--bloqueado .dia-cara {
+    box-shadow: 0 var(--alto-labio) 0 var(--dia-labio), inset 0 0 0 2px var(--warning-borde);
+}
+
+.dia--cumple.dia--disponible {
+    --dia-fondo: var(--color-warning);
+    --dia-labio: var(--color-warning-oscuro);
+    --dia-texto: var(--color-fondo);
+    --dia-icono: var(--color-fondo);
+}
+
+/* Hoy: anillo alrededor del día. Si todavía no se abrió, además flota y el anillo late suave
+   (como la lección actual en Duolingo). Solo transform y opacidad: lo mueve la placa de video */
+.dia--hoy .dia-cara::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: calc(var(--radio-dia) + 5px);
+    border: 2px solid var(--dia-anillo);
+    pointer-events: none;
+}
+
+.dia--hoy.dia--disponible .dia-cara {
+    animation: flotar-hoy 2.6s ease-in-out infinite;
+}
+
+.dia--hoy.dia--disponible .dia-cara::after {
+    animation: anillo-hoy 2.6s ease-out infinite;
+}
+
+/* Al tocar el día de hoy deja de flotar, así se puede hundir como los demás */
+.dia--hoy.dia--disponible:active .dia-cara {
+    animation: none;
+}
+
+@keyframes flotar-hoy {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+}
+
+@keyframes anillo-hoy {
+    0%   { transform: scale(.94); opacity: 1; }
+    100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes entrar-dia {
+    0%   { opacity: 0; transform: translateY(10px) scale(.6); }
+    100% { opacity: 1; transform: none; }
+}
+
+/* ---------- Aviso flotante (al tocar un día que todavía no llegó) ---------- */
+
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--margen));
+    box-sizing: border-box;
+    margin: 0;
+    padding: .7rem 1.1rem;
+    font-family: var(--fuente-texto);
+    font-size: .8rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--color-warning);
+    background: var(--glass-solido);
+    border: 2px solid var(--color-borde-fuerte);
+    border-radius: 999px;
+    box-shadow: 0 4px 0 var(--opcion-labio);
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(.96);
+    transition: opacity .3s var(--curva-calma), transform .45s var(--curva-resorte);
+    pointer-events: none;
+}
+
+.aviso.mostrar {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
+
+/* Candado (o ícono) del aviso, relleno y alineado con el texto */
+.aviso .material-symbols-rounded {
+    font-size: 1.05em;
+    vertical-align: -.18em;
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+/*==========================================
+    3) REGALO DEL DÍA
+==========================================*/
+
+.regalo {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;                   /* Lo centra verticalmente el margin auto del contenido */
+    padding:
+        max(24px, env(safe-area-inset-top, 0px))
+        max(var(--margen), env(safe-area-inset-right, 0px))
+        max(24px, env(safe-area-inset-bottom, 0px))
+        max(var(--margen), env(safe-area-inset-left, 0px));
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--velo-regalo);        /* Sin backdrop-filter: velo opaco (mucho mejor rendimiento) */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s var(--curva-calma), visibility .35s var(--curva-calma);
+}
+
+.regalo.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.regalo-contenido {
+    position: relative;
+    z-index: 1;                            /* Por encima de los globos */
+    width: 100%;
+    max-width: 420px;
+    margin: auto 0;                        /* Centrado vertical; en pantallas bajas no se corta arriba (se desliza) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Fecha del regalo: pastilla azul (dorada el día del cumpleaños) */
+.regalo-fecha {
+    margin: 0 0 .4rem;
+    padding: 4px 12px;
+    font-family: var(--fuente-detalle);
+    font-size: .74rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-info);
+    background: var(--info-fondo);
+    border: 1px solid var(--info-borde);
+    border-radius: 999px;
+    opacity: 0;
+}
+
+.regalo-fecha.visible {
+    animation: entrar-arriba .5s var(--curva-resorte) both;
+}
+
+.regalo-fecha.visible.ya-entro {
+    animation: none;
+    opacity: 1;
+}
+
+/* Escenario: los rayos giran detrás, la sorpresa (o la torta) sale de la caja.
+   --centro-y: altura desde donde salen el flash, los rayos y los destellos (la boca de la caja) */
+.regalo-escenario {
+    --centro-y: 58%;
+    position: relative;
+    width: min(68vw, 40vh, 280px);
+    aspect-ratio: 1 / 1;
+}
+
+/* Rayos de sol girando despacio (como cuando Duolingo te da un premio) */
+.rayos {
+    position: absolute;
+    inset: -30%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, var(--rayo-color) 0deg 12deg, var(--transparente) 12deg 30deg);
+    -webkit-mask: radial-gradient(closest-side, var(--negro) 35%, var(--transparente) 100%);
+    mask: radial-gradient(closest-side, var(--negro) 35%, var(--transparente) 100%);
+    opacity: 0;
+    transform: scale(.3);
+    pointer-events: none;
+}
+
+.rayos.visible {
+    animation:
+        aparecer-rayos .9s var(--curva-resorte) forwards,
+        girar 26s linear infinite;
+}
+
+@keyframes aparecer-rayos {
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes girar {
+    to { rotate: 360deg; }
+}
+
+/* La sorpresa empieza escondida adentro de la caja (chiquita y más abajo, detrás del cuerpo).
+   script.js la hace subir con resorte cuando se abre la tapa */
+.regalo-sorpresa {
+    position: absolute;
+    left: 24%;
+    top: 16%;
+    width: 52%;
+    aspect-ratio: 1 / 1;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(38%) scale(.5);
+    transform-origin: 50% 100%;
+}
+
+/* Sin animación (regalo ya abierto o movimiento reducido): directamente en su lugar */
+.regalo-sorpresa.fija {
+    opacity: 1;
+    transform: none;
+}
+
+.regalo-imagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Cuando ya salió, flota tranquila (se mueve la imagen, no el contenedor que anima script.js) */
+.regalo-sorpresa.flotando .regalo-imagen {
+    animation: flotar-sorpresa 3.4s ease-in-out infinite;
+}
+
+@keyframes flotar-sorpresa {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* ---------- Caja de regalo (la dibuja script.js) ---------- */
+
+.caja-regalo {
+    --caja-base: var(--regalo-caja-color);
+    --caja-sombra: var(--regalo-caja-color-sombra);
+    --caja-lado: var(--regalo-caja-color-lado);
+
+    position: absolute;
+    left: 18%;
+    bottom: 4%;
+    width: 64%;
+    aspect-ratio: 1 / 1;
+    z-index: 2;
+    opacity: 0;
+    transform-origin: 50% 92%;             /* Se sacude apoyada en su base */
+}
+
+/* Cumpleaños: la misma caja, pero dorada */
+.regalo--cumple .caja-regalo {
+    --caja-base: var(--cumple-caja-color);
+    --caja-sombra: var(--cumple-caja-color-sombra);
+    --caja-lado: var(--cumple-caja-color-lado);
+}
+
+.caja-regalo-capa {
+    position: absolute;
+    inset: 0;
+}
+
+.caja-regalo-capa svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.caja-regalo-tapa {
+    transform-origin: 50% 42%;
+}
+
+.caja-base { fill: var(--caja-base); }
+.caja-sombra { fill: var(--caja-sombra); }
+.caja-lado { fill: var(--caja-lado); }
+.cinta-base { fill: var(--regalo-cinta-color); }
+.cinta-sombra { fill: var(--regalo-cinta-color-sombra); }
+.caja-brillo { fill: var(--regalo-brillo); }
+
+/* ---------- Título, texto y botón del regalo ---------- */
+
+/* Título: cada letra salta por separado (script.js arma las palabras y las letras) */
+.regalo-titulo {
+    min-height: 1.5em;
+    margin: 1rem 0 0;
+    /* El "¡" y las colitas de la "g" y la "p" de Playwrite bajan ~.75em por debajo del renglón: en el
+       Samsung A56 se metían en el texto de abajo. Con este aire (más el margen del texto) ya no lo tocan */
+    padding-bottom: .55em;
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: clamp(1.55rem, 7.4vw, 2.2rem);
+    line-height: 1.5;
+    color: var(--color-texto);
+    text-shadow: 0 3px 0 var(--boton-labio);
+}
+
+/* El día del cumpleaños el título es dorado con su labio */
+.regalo--cumple .regalo-titulo {
+    color: var(--color-warning);
+    text-shadow: 0 3px 0 var(--color-warning-oscuro);
+}
+
+/* Las palabras no se cortan por la mitad al pasar de línea */
+.palabra {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.letra {
+    display: inline-block;
+    opacity: 0;
+    white-space: pre;
+}
+
+.regalo-titulo.visible .letra {
+    animation: saltar-letra .6s var(--curva-resorte) both;
+}
+
+@keyframes saltar-letra {
+    0%   { opacity: 0; transform: translateY(24px) scale(.3) rotate(-12deg); }
+    60%  { opacity: 1; transform: translateY(-6px) scale(1.18) rotate(4deg); }
+    100% { opacity: 1; transform: none; }
+}
+
+/* RENDIMIENTO: cuando saltó la última letra, todas quedan fijas juntas */
+.regalo-titulo.visible.ya-entro .letra {
+    animation: none;
+    opacity: 1;
+}
+
+.regalo-texto {
+    min-height: 1.6em;
+    margin: .75rem 0 0;                    /* Separado del título (Playwrite tiene trazos largos hacia abajo) */
+    font-size: .86rem;
+    line-height: 1.6;
+    color: var(--color-texto-secundario);
+    white-space: pre-line;                 /* Respeta los saltos de línea del texto de cada regalo */
+    opacity: 0;
+}
+
+.regalo-texto.visible {
+    animation: entrar-arriba .6s var(--curva-resorte) both;
+}
+
+.regalo-texto.visible.ya-entro {
+    animation: none;
+    opacity: 1;
+}
+
+/* El botón entra desde abajo con rebote */
+#boton-regalo {
+    max-width: 320px;
+    margin-top: 1.4rem;
+    opacity: 0;
+    transform: translateY(40px);
+    pointer-events: none;
+}
+
+#boton-regalo.visible {
+    animation: entrar-boton .6s var(--curva-resorte) forwards;
+    pointer-events: auto;
+}
+
+@keyframes entrar-boton {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ya entró: queda fijo sin animación (y vuelve a hundirse al tocarlo, como los demás botones) */
+#boton-regalo.visible.ya-entro {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+
+#boton-regalo.visible.ya-entro:active:not(:disabled) {
+    transform: translateY(var(--alto-labio));
+}
+
+/*==========================================
+    3b) ZONA DEL REGALO Y CARRUSEL DEL DÍA (sobre con la carta y fotos con marco)
+    RENDIMIENTO: el deslizado y el "imán" que centra cada foto los hace el navegador (scroll-snap);
+    el achique de las de los costados se mueve solo con scale y opacidad (placa de video)
+==========================================*/
+
+/* La caja (o la torta) y el carrusel ocupan la misma celda, uno encima del otro: no salta nada al abrirse.
+   La zona es más ancha que el contenido (en el celular llega a los bordes de la pantalla): así las fotos
+   de los costados se asoman y se nota que se puede deslizar. El margen negativo la mantiene centrada */
+.regalo-zona {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    align-self: flex-start;
+    width: var(--ancho-carrusel);
+    margin-inline: calc((100% - var(--ancho-carrusel)) / 2);
+}
+
+.regalo-zona > .regalo-escenario,
+.regalo-zona > .carrusel {
+    grid-area: 1 / 1;
+}
+
+/* Con el carrusel a la vista, la caja (ya invisible, pero encima) no se queda con los toques:
+   antes tapaba el medio del sobre y de las fotos y había partes que no respondían al tocarlas */
+.regalo-zona.con-carrusel > .regalo-escenario {
+    pointer-events: none;
+}
+
+/* El carrusel: fila que se desliza de costado. Invisible hasta que sale de la caja (pero ya ocupa su lugar) */
+.carrusel {
+    position: relative;                    /* Desde acá mide script.js dónde está cada diapositiva */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 0 34px;                  /* Lugar para la cinta de arriba y la sombra de abajo */
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;         /* Imán: siempre queda una foto en el centro */
+    overscroll-behavior-x: contain;        /* Deslizar de más no hace "volver atrás" en el navegador */
+    scrollbar-width: none;
+    visibility: hidden;
+}
+
+.carrusel::-webkit-scrollbar {
+    display: none;
+}
+
+.carrusel.visible {
+    visibility: visible;
+}
+
+/* Mientras script.js lo desliza (flechas, puntitos o teclado), el imán se apaga: si no, el navegador
+   lo "tironearía" a la foto más cercana en cada cuadro. Se vuelve a prender justo en la foto de destino */
+.carrusel.deslizando {
+    scroll-snap-type: none;
+}
+
+/* En pantallas anchas el carrusel no llega a los bordes: sus costados se difuminan en vez de cortarse de golpe.
+   (En el celular no hace falta: el carrusel ya llega a los bordes de la pantalla) */
+@media (min-width: 600px) {
+    .carrusel {
+        -webkit-mask-image: linear-gradient(90deg, var(--transparente), var(--negro) 14%, var(--negro) 86%, var(--transparente));
+        mask-image: linear-gradient(90deg, var(--transparente), var(--negro) 14%, var(--negro) 86%, var(--transparente));
+    }
+}
+
+/* Espacios a los costados: dejan centrar la primera y la última foto
+   (se usan en vez de padding porque algunos celulares ignoran el padding del final al deslizar) */
+.carrusel::before,
+.carrusel::after {
+    content: "";
+    flex: 0 0 calc((100% - var(--ancho-diapositiva)) / 2);
+}
+
+/* Cada diapositiva mide lo mismo. La del centro está entera; las de los costados, más chicas y apagadas.
+   scroll-snap-stop: un deslizón fuerte pasa de a una (no se saltea fotos) */
+.diapositiva {
+    flex: 0 0 var(--ancho-diapositiva);
+    display: flex;
+    justify-content: center;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    scale: .86;
+    opacity: .5;
+    transition: scale .5s var(--curva-resorte), opacity .35s var(--curva-calma);
+}
+
+.diapositiva.activa {
+    scale: 1;
+    opacity: 1;
+}
+
+/* En los navegadores que lo permiten, el achique sigue al dedo mientras se desliza (no recién al soltar).
+   Lo calcula el navegador según la posición de cada foto, sin JavaScript: igual de liviano */
+@supports (animation-timeline: view()) {
+    .diapositiva {
+        transition: none;
+        animation: enfocar-diapositiva linear both;
+        animation-timeline: view(inline);
+    }
+}
+
+@keyframes enfocar-diapositiva {
+    0%, 100% { scale: .78; opacity: .25; }
+    50%      { scale: 1; opacity: 1; }
+}
+
+/* La pieza es lo que salta al salir de la caja (script.js); la diapositiva es lo que se achica al costado */
+.pieza {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- Fotos con marco de papel (frente: foto, título y fecha · dorso: descripción) ---------- */
+
+.polaroid {
+    position: relative;
+    width: var(--ancho-diapositiva);
+    rotate: var(--inclinacion, 0deg);      /* Apenas torcida, como pegada a mano (la pone script.js) */
+    perspective: 1400px;                   /* Profundidad del giro al darla vuelta */
+}
+
+/* Lo que gira: tiene las dos caras pegadas espalda con espalda */
+.polaroid-giro {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.polaroid--dorso .polaroid-giro {
+    transform: rotateY(180deg);
+}
+
+/* Las dos caras: papel crema con cuadrícula de puntitos (como la imagen de referencia).
+   backface-visibility: la cara que queda de espaldas no se ve.
+   Todo lo escrito sobre la foto usa la letra "a mano" (Playpen Sans); tocar el marco la da vuelta */
+.polaroid-cara {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--papel);
+    background-image: radial-gradient(circle, var(--papel-punto) 1px, var(--transparente) 1.5px);
+    background-size: 9px 9px;
+    box-shadow: 0 18px 34px var(--papel-sombra), inset 0 0 0 1px var(--papel-borde);
+    color: var(--tinta);
+    font-family: var(--fuente-escrita);
+    cursor: pointer;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Frente: la foto (se amplía al tocarla) y el marco blanco con el título y la fecha (lo da vuelta) */
+.polaroid-frente {
+    position: relative;
+    padding: 12px 12px 0;
+    text-align: left;
+}
+
+.polaroid-foto:focus-visible,
+.polaroid-pie:focus-visible,
+.polaroid-dorso:focus-visible,
+.sobre:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 4px;
+}
+
+/* Cinta rosa (washi tape) arriba del marco, con las puntas cortadas en zigzag */
+.cinta {
+    position: absolute;
+    top: -13px;
+    left: 29%;
+    z-index: 1;
+    width: 42%;
+    height: 26px;
+    rotate: -4deg;
+    background: linear-gradient(180deg, var(--cinta-washi-brillo), var(--transparente) 55%), var(--cinta-washi);
+    clip-path: polygon(0 0, 100% 0, 97% 20%, 100% 40%, 97% 60%, 100% 80%, 97% 100%, 0 100%, 3% 80%, 0 60%, 3% 40%, 0 20%);
+    pointer-events: none;                  /* Tocar la cinta cuenta como tocar el marco */
+}
+
+/* La foto: cuadrada, recortada para llenar el marco (sirve igual si la foto es vertical u horizontal).
+   Es un botón: al tocarla se abre sola, sin marco, en grande (cursor de lupa en la compu) */
+.polaroid-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--foto-fondo);
+    cursor: zoom-in;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.polaroid-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Abajo de la foto: título en negrita y la fecha chiquita (con una pista de que se puede dar vuelta).
+   Es un botón (para el teclado), pero se ve como parte del marco */
+.polaroid-pie {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 10px 4px 12px;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.polaroid-titulo {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--tinta);
+}
+
+.polaroid-fecha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 3px;
+    font-size: .74rem;
+    color: var(--tinta-suave);
+}
+
+/* Pista chiquita de que se puede dar vuelta (no es un botón: se da vuelta tocando cualquier parte del marco) */
+.polaroid-pista {
+    font-size: 16px;
+    color: var(--tinta-suave);
+    opacity: .55;
+}
+
+/* Dorso: "Descripción" y el texto (se desliza si es largo). Tocando en cualquier lado vuelve al frente */
+.polaroid-dorso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 20px 14px;
+    text-align: left;                      /* El regalo centra sus textos; la descripción va a la izquierda */
+    transform: rotateY(180deg);
+}
+
+.polaroid-dorso .polaroid-pista {
+    align-self: flex-end;
+    margin-top: 8px;
+}
+
+.polaroid-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--tinta-titulo);
+}
+
+.polaroid-encabezado .material-symbols-rounded {
+    font-size: 22px;
+}
+
+.polaroid-descripcion {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--tinta);
+    white-space: pre-line;                 /* Respeta los saltos de línea ("
+") de la descripción */
+    scrollbar-width: thin;
+    scrollbar-color: var(--papel-borde-fuerte) var(--transparente);
+}
+
+/* ---------- Sobre de la carta (el del carrusel y el grande de la animación) ---------- */
+
+/* Diapositiva de la carta: lugar arriba para la solapa cuando queda abierta (apunta hacia arriba).
+   Toda la diapositiva abre la carta (el sobre, la solapa, la carta asomada y el texto de abajo) */
+.diapositiva--carta .pieza {
+    padding-top: calc(var(--ancho-diapositiva) * .36);
+    cursor: pointer;
+}
+
+/* El sobre: capas apiladas de atrás hacia adelante (fondo, carta, bolsillo, solapa y lacre) */
+.sobre {
+    --ancho-sobre: var(--ancho-diapositiva);
+    position: relative;
+    display: block;
+    width: var(--ancho-sobre);
+    aspect-ratio: 8 / 5;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Fondo de adentro del sobre (con la sombra de todo el sobre) */
+.sobre-atras {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 10px;
+    background: var(--sobre-interior);
+    box-shadow: 0 16px 34px var(--sobre-sombra);
+}
+
+/* La carta doblada que está adentro (en el sobre grande, script.js le da la forma exacta de la carta) */
+.sobre-carta {
+    position: absolute;
+    left: 8%;
+    bottom: 8%;
+    z-index: 1;
+    width: 84%;
+    height: 56%;
+    border-radius: 3px;
+    background-color: var(--papel);
+    background-image: var(--papel-textura);
+    box-shadow: 0 1px 3px var(--papel-borde);
+}
+
+/* Bolsillo de adelante: las solapas de los costados (más oscuras) con un hueco en V arriba... */
+.sobre-frente {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 10px;
+    background: var(--sobre-color-lado);
+    clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ...y la solapa de abajo, más clara, encima de las de los costados */
+.sobre-frente::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sobre-color);
+    clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+}
+
+/* Solapa de arriba: triángulo que gira sobre su borde de arriba para abrirse */
+.sobre-solapa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: 100%;
+    height: 60%;
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(180deg, var(--sobre-solapa) 55%, var(--sobre-solapa-borde));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0;
+    transform: perspective(800px) rotateX(0deg);
+}
+
+/* Lacre rojo con corazón en la punta de la solapa (labio 3D estilo Duolingo) */
+.sobre-lacre {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    z-index: 4;
+    width: 20%;
+    aspect-ratio: 1 / 1;
+    margin: -10% 0 0 -10%;                 /* Los porcentajes del margen se miden con el ancho del sobre */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--lacre);
+    box-shadow: 0 3px 0 var(--lacre-oscuro);
+    color: var(--color-blanco);
+}
+
+.sobre-lacre .material-symbols-rounded {
+    font-size: calc(var(--ancho-sobre) * .1);
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+/* Abierto: la solapa queda hacia arriba (se ve su lado de adentro) y detrás de la carta; el lacre ya no está */
+.sobre--abierto .sobre-solapa {
+    z-index: 0;
+    background: var(--sobre-interior-claro);
+    transform: perspective(800px) rotateX(180deg);
+}
+
+.sobre--abierto .sobre-lacre {
+    opacity: 0;
+    transform: scale(0);
+}
+
+/* En el carrusel, una carta ya leída queda asomada por arriba del sobre */
+.sobre--abierto:not(.sobre--grande) .sobre-carta {
+    transform: translateY(-42%);
+}
+
+/* Mientras se lee la carta, el sobre del carrusel no se ve (el grande "es" ese sobre) */
+.sobre--afuera,
+.sobre--escondido {
+    visibility: hidden;
+}
+
+/* El sobre cerrado del centro se menea cada tanto: invita a tocarlo (solo rotate: lo mueve la placa de video) */
+.diapositiva.activa .sobre:not(.sobre--abierto) {
+    animation: menear-sobre 3.2s ease-in-out 1s infinite;
+}
+
+@keyframes menear-sobre {
+    0%, 70%, 100% { rotate: 0deg; }
+    76%           { rotate: -3deg; }
+    82%           { rotate: 3deg; }
+    88%           { rotate: -2deg; }
+    94%           { rotate: 1deg; }
+}
+
+.sobre-etiqueta {
+    margin: 14px 0 0;
+    font-size: .82rem;
+    color: var(--color-texto-apagado);
+}
+
+/* ---------- Flechas y puntitos del carrusel ---------- */
+
+/* Flechas: solo en la compu (mouse) y solo si hay más de una cosa. Redondas, con labio 3D */
+.carrusel-flecha {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 2px solid var(--color-borde-fuerte);
+    border-radius: 50%;
+    background: var(--glass-solido);
+    color: var(--color-texto);
+    box-shadow: 0 4px 0 var(--opcion-labio);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease;
+}
+
+.carrusel-flecha--anterior {
+    left: 10px;
+}
+
+.carrusel-flecha--siguiente {
+    right: 10px;
+}
+
+.carrusel-flecha .material-symbols-rounded {
+    font-size: 26px;
+}
+
+.carrusel-flecha:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--opcion-labio);
+}
+
+.carrusel-flecha:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.carrusel-flecha:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .regalo-zona.con-carrusel.con-varias .carrusel-flecha {
+        display: flex;
+    }
+}
+
+/* Puntitos: el de la foto del centro es blanco y más grande. Entran subiendo cuando aparece el carrusel */
+.carrusel-puntos {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: -14px;                     /* Se acerca al carrusel (que deja lugar abajo para la sombra) */
+    opacity: 0;
+}
+
+.carrusel-puntos:empty {
+    display: none;
+}
+
+.carrusel-puntos.visible {
+    animation: entrar-arriba .5s var(--curva-resorte) .2s both;
+}
+
+.carrusel-puntos.visible.ya-entro {
+    animation: none;
+    opacity: 1;
+}
+
+.carrusel-punto {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--boton-gris-texto);
+    cursor: pointer;
+    transition: transform .35s var(--curva-resorte), background .2s ease;
+}
+
+.carrusel-punto.activo {
+    background: var(--color-blanco);
+    transform: scale(1.4);
+}
+
+/*==========================================
+    FOTO AMPLIADA: la foto sola (sin marco) en grande, por encima del regalo.
+    Se cierra tocando en cualquier lado (cursor de lupa "achicar" en la compu)
+==========================================*/
+
+.ampliada {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding:
+        max(20px, env(safe-area-inset-top, 0px))
+        max(var(--margen), env(safe-area-inset-right, 0px))
+        max(20px, env(safe-area-inset-bottom, 0px))
+        max(var(--margen), env(safe-area-inset-left, 0px));
+    box-sizing: border-box;
+    cursor: zoom-out;
+    visibility: hidden;
+    transition: visibility 0s linear .3s;  /* Al cerrarse, espera a que el velo termine de irse */
+}
+
+.ampliada.visible {
+    visibility: visible;
+    transition: none;
+}
+
+/* Velo oscuro: lo único que se funde (la foto crece desde su lugar, la mueve script.js) */
+.ampliada::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--velo-carta);
+    opacity: 0;
+    transition: opacity .3s var(--curva-calma);
+}
+
+.ampliada.visible::before {
+    opacity: 1;
+}
+
+/* La foto en su tamaño real, sin pasarse de la pantalla (y sin estirarse si es chica) */
+.ampliada-imagen {
+    position: relative;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 1100px);
+    max-height: calc(100vh - 110px);
+    max-height: calc(100svh - 110px);
+    border-radius: 10px;
+    box-shadow: 0 24px 60px var(--papel-sombra);
+}
+
+/* "Tocá afuera para cerrar": aparece un ratito después de la foto (y debajo de la carta, ver 3c) */
+.ampliada-ayuda,
+.carta-ayuda {
+    position: relative;
+    margin: 0;
+    font-family: var(--fuente-detalle);
+    font-size: .74rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-texto-apagado);
+    opacity: 0;
+}
+
+.ampliada.visible .ampliada-ayuda {
+    animation: entrar-arriba .5s var(--curva-resorte) .35s both;
+}
+
+.ampliada.visible .ampliada-ayuda.ya-entro {
+    animation: none;
+    opacity: 1;
+}
+
+/*==========================================
+    3c) CARTA: sobre grande, papel doblado en 3 y la hoja escrita
+==========================================*/
+
+/* Capa por encima del regalo. Aparece al instante (el sobre grande arranca encima del chico)
+   y solo el velo oscuro se funde; al cerrarse, espera a que el velo termine de irse */
+.carta {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding:
+        max(20px, env(safe-area-inset-top, 0px))
+        max(var(--margen), env(safe-area-inset-right, 0px))
+        max(20px, env(safe-area-inset-bottom, 0px))
+        max(var(--margen), env(safe-area-inset-left, 0px));
+    box-sizing: border-box;
+    visibility: hidden;
+    transition: visibility 0s linear .3s;
+}
+
+.carta.visible {
+    visibility: visible;
+    transition: none;
+}
+
+.carta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--velo-carta);
+    opacity: 0;
+    transition: opacity .3s var(--curva-calma);
+}
+
+.carta.visible::before {
+    opacity: 1;
+}
+
+/* Al guardar la carta, el velo se va mientras el sobre vuelve volando al carrusel (la capa sigue visible) */
+.carta.visible.sin-velo::before {
+    opacity: 0;
+}
+
+/* Escena: mide lo mismo que la hoja escrita; el sobre y el papel doblado se ubican adentro */
+.carta-escena {
+    position: relative;
+    width: var(--ancho-carta);
+}
+
+/* Sobre grande: centrado en la escena (los márgenes negativos son la mitad de su ancho y de su alto) */
+.sobre--grande {
+    --ancho-sobre: var(--ancho-sobre-grande);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    margin: calc(var(--ancho-sobre) * -.3125) 0 0 calc(var(--ancho-sobre) * -.5);
+    cursor: default;
+}
+
+/* Papel doblado en 3: el contenedor es el tercio del medio; las solapas de arriba y abajo están dobladas
+   encima (giradas 180° sobre su doblez) y se despliegan girando hasta 0°. Hojas en blanco: la carta escrita
+   aparece recién cuando el papel está abierto */
+.pliegos {
+    position: absolute;
+    left: 0;
+    top: 33.333%;
+    z-index: 1;
+    width: 100%;
+    height: 33.334%;
+    border-radius: 2px;
+    background-color: var(--papel);
+    background-image: var(--papel-textura);
+    box-shadow: 0 14px 30px var(--papel-sombra);
+    visibility: hidden;
+}
+
+.pliegos.visible {
+    visibility: visible;
+}
+
+.pliego {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--papel);
+    background-image: var(--papel-textura);
+}
+
+.pliego--arriba {
+    bottom: 100%;
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset 0 -1px 0 var(--pliegue-sombra);
+    transform-origin: 50% 100%;            /* Gira sobre su doblez (el borde de abajo) */
+    transform: perspective(1200px) rotateX(-180deg);
+}
+
+.pliego--abajo {
+    top: 100%;
+    border-radius: 0 0 4px 4px;
+    box-shadow: inset 0 1px 0 var(--pliegue-sombra);
+    transform-origin: 50% 0;               /* Gira sobre su doblez (el borde de arriba) */
+    transform: perspective(1200px) rotateX(180deg);
+}
+
+/* Sombra que oscurece el papel mientras está de canto (la anima script.js) */
+.pliego-sombra {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--pliego-sombra);
+    opacity: 0;
+}
+
+/* La hoja escrita: papel con textura, sombra suave en los bordes y las marcas de los dobleces.
+   Si la carta es larga, se desliza adentro de la hoja y el papel se mueve con el texto (dobleces y textura):
+   - background-attachment: local → el fondo pertenece al contenido, así que se desliza junto con él
+   - Cada doblez es una "baldosa" de un tercio de la altura de la hoja (--alto-pliegue, lo mide script.js)
+     que se repite hacia abajo: los dos primeros coinciden con los del papel que se acaba de desplegar,
+     y en una carta larga siguen apareciendo más abajo, como un papel largo doblado varias veces */
+.carta-hoja {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    /* Sin el botón "Cerrar carta" la hoja puede ser más alta; igual deja una franja arriba y abajo
+       para tocar afuera y cerrarla */
+    min-height: min(340px, calc(100vh - 130px));
+    max-height: calc(100vh - 130px);
+    max-height: calc(100svh - 130px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2rem 1.5rem 1.8rem;
+    border-radius: 4px;
+    background-color: var(--papel);
+    background-image:
+        linear-gradient(180deg,
+            var(--transparente) calc(100% - 4px), var(--pliegue-sombra) calc(100% - 2px), var(--pliegue-luz) 100%),
+        var(--papel-textura);
+    background-size: 100% var(--alto-pliegue, 33.333%), auto;
+    background-repeat: repeat-y, repeat;
+    background-attachment: local, local;
+    box-shadow: 0 22px 50px var(--papel-sombra), inset 0 0 60px var(--papel-borde);
+    color: var(--tinta);
+    font-family: var(--fuente-escrita);    /* Letra "a mano" */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility 0s linear .25s;
+    scrollbar-width: thin;
+    scrollbar-color: var(--papel-borde-fuerte) var(--transparente);
+}
+
+.carta-hoja.visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .25s ease;
+}
+
+/* La hoja recibe el foco al abrirse: con el mouse o el dedo no se marca; con el teclado, un borde suave */
+.carta-hoja:focus {
+    outline: none;
+}
+
+.carta-hoja:focus-visible {
+    outline: 2px solid var(--papel-borde-fuerte);
+    outline-offset: 4px;
+}
+
+.carta-titulo {
+    margin: 0 0 1rem;
+    font-family: var(--fuente-escrita);    /* El título de la carta también va "a mano" */
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--tinta);
+}
+
+.carta-parrafo {
+    margin: 0 0 .9rem;
+    font-size: .95rem;
+    line-height: 1.75;
+}
+
+/* Firma a la derecha: "Siempre tuyo:" más chico y "Bruu" en negrita abajo */
+.carta-firma {
+    margin: 1.4rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: right;
+    white-space: pre-line;
+}
+
+.carta-firma::first-line {
+    font-size: .85em;
+    font-weight: 400;
+}
+
+/* Los textos entran subiendo de a uno cuando aparece la hoja (el retraso lo pone script.js) */
+.carta-hoja.visible .carta-entra:not(.ya-entro) {
+    animation: entrar-arriba .55s var(--curva-resorte) both;
+}
+
+/* "Tocá afuera para cerrar" debajo de la carta (se sacó el botón "Cerrar carta"). Mismo estilo que el de
+   la foto ampliada (ver más arriba); entra cuando aparece la carta escrita (clase "visible", la pone script.js) */
+.carta-ayuda.visible {
+    animation: entrar-arriba .5s var(--curva-resorte) .2s both;
+}
+
+.carta-ayuda.visible.ya-entro {
+    animation: none;
+    opacity: 1;
+}
+
+/*==========================================
+    4) CUMPLEAÑOS (18 de febrero)
+==========================================*/
+
+/* Pastilla de la fecha y rayos en dorado */
+.regalo--cumple .regalo-fecha {
+    color: var(--color-warning);
+    background: var(--warning-fondo);
+    border-color: var(--warning-borde);
+}
+
+.regalo--cumple .rayos {
+    background: repeating-conic-gradient(from 0deg, var(--rayo-cumple) 0deg 12deg, var(--transparente) 12deg 30deg);
+}
+
+/* "Hoy es un día muy especial": palabras grandes en el centro, antes de la caja */
+.intro-cumple {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: 0 .35em;
+    margin: 0;
+    /* Renglones de 9em como máximo: corta en "Hoy es un día / muy especial" en cualquier pantalla
+       (en el Samsung A56 quedaba "especial" sola abajo). Medido: la primera mitad mide 7.8em y la frase
+       hasta "muy", 10.5em; 9em queda en el medio. Nunca menos de 28px a los costados */
+    padding: 0 max(28px, calc((100% - 9em) / 2));
+    box-sizing: border-box;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.6rem, 8vw, 2.6rem);
+    line-height: 1.6;
+    text-align: center;
+    color: var(--color-warning);
+    text-shadow: 0 3px 0 var(--color-warning-oscuro);
+    pointer-events: none;
+}
+
+.intro-palabra {
+    display: inline-block;
+    opacity: 0;
+}
+
+/* ---------- Torta (la dibuja script.js) ---------- */
+
+/* Igual que la sorpresa: empieza escondida adentro de la caja y sube */
+.torta {
+    position: absolute;
+    left: 14%;
+    top: 8%;
+    width: 72%;
+    aspect-ratio: 1 / 1;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(14%) scale(.5);
+    transform-origin: 50% 100%;
+}
+
+.torta svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.torta-masa { fill: var(--torta-masa); }
+.torta-masa-sombra { fill: var(--torta-masa-sombra); }
+.torta-crema { fill: var(--torta-crema); }
+.torta-plato { fill: var(--torta-plato); }
+.torta-plato-sombra { fill: var(--torta-plato-sombra); }
+.torta-brillo { fill: var(--torta-brillo); }
+.vela { fill: var(--vela-color); }
+.vela-raya { fill: var(--vela-raya); }
+.vela-mecha { fill: var(--vela-mecha); }
+
+/* Granas de colores sobre la torta */
+.grana--1 { fill: var(--color-info); }
+.grana--2 { fill: var(--color-warning); }
+.grana--3 { fill: var(--color-success); }
+.grana--4 { fill: var(--confeti-morado); }
+
+/* Llamas de las velas: forma de gota con el centro claro. Empiezan apagadas (tamaño 0) */
+.llama {
+    position: absolute;
+    width: 9%;
+    height: 13%;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(ellipse 45% 40% at 50% 70%, var(--llama-interna) 0 70%, var(--llama-externa) 75%);
+    transform: scale(0);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+}
+
+/* Encendida: titila tranquila (solo transform) */
+.llama.encendida {
+    transform: scale(1);
+    animation: titilar-llama 1.1s ease-in-out infinite;
+}
+
+@keyframes titilar-llama {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    50%      { transform: scale(1.08, .92) rotate(3deg); }
+}
+
+/* ---------- Globos (los suelta script.js) ---------- */
+
+/* Capa de los globos: recorta lo que sale de la pantalla (así no aparecen barras de scroll) */
+.globos {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Globo plano estilo Duolingo: color lleno, sombra en media luna y un brillo blanco */
+.globo {
+    --globo-color: var(--regalo-cinta-color);
+    --globo-sombra: var(--regalo-cinta-color-sombra);
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 46px;
+    height: 55px;
+    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+    background: var(--globo-color);
+    box-shadow: inset -7px -8px 0 var(--globo-sombra);
+    will-change: transform;
+}
+
+/* Brillo */
+.globo::before {
+    content: "";
+    position: absolute;
+    top: 16%;
+    left: 20%;
+    width: 20%;
+    height: 28%;
+    border-radius: 50%;
+    background: var(--globo-brillo);
+    transform: rotate(25deg);
+}
+
+/* Nudito */
+.globo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 10px;
+    height: 7px;
+    margin-left: -5px;
+    background: var(--globo-sombra);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Hilo */
+.globo-hilo {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 2px;
+    height: 70px;
+    margin: 5px 0 0 -1px;
+    background: var(--globo-hilo);
+    border-radius: 2px;
+}
+
+.globo--2 { --globo-color: var(--color-info); --globo-sombra: var(--color-info-oscuro); }
+.globo--3 { --globo-color: var(--color-warning); --globo-sombra: var(--color-warning-oscuro); }
+.globo--4 { --globo-color: var(--color-success); --globo-sombra: var(--color-success-oscuro); }
+.globo--5 { --globo-color: var(--confeti-morado); --globo-sombra: var(--confeti-morado-oscuro); }
+.globo--6 { --globo-color: var(--globo-rosa); --globo-sombra: var(--globo-rosa-oscuro); }
+
+/*==========================================
+    ESTALLIDO: RAYOS, DESTELLOS Y FLASH (copiado del proyecto anterior)
+==========================================*/
+
+.rayo {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - var(--centro-y, 50%));
+    width: 4px;
+    height: 46%;
+    margin-left: -2px;
+    transform-origin: 50% 100%;
+    background: linear-gradient(to top, var(--color-warning), var(--transparente));
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.destello {
+    position: absolute;
+    left: 50%;
+    top: var(--centro-y, 50%);
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--color-warning);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.destello:nth-child(even) {
+    background: var(--color-info);
+}
+
+.flash {
+    position: absolute;
+    left: 50%;
+    top: var(--centro-y, 50%);
+    width: 180px;
+    height: 180px;
+    margin: -90px 0 0 -90px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-blanco), var(--transparente));
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*==========================================
+    PARTÍCULAS: CHISPAS (estrellas de 4 puntas), PUNTOS, CONFETI Y HUMO
+==========================================*/
+
+.particulas {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particula {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* Chispa: estrella de 4 puntas como las de Duolingo */
+.chispa {
+    width: 14px;
+    height: 14px;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.confeti {
+    width: 9px;
+    height: 15px;
+    border-radius: 2px;
+}
+
+/* Humito de las velas al soplarlas */
+.humo {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+/*==========================================
+    ANIMACIONES COMPARTIDAS
+==========================================*/
+
+@keyframes entrar-arriba {
+    0%   { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/*==========================================
+    PRUEBA: ELEGIR EL "DÍA DE HOY" (BORRAR EN EL PRODUCTO FINAL)
+    Botón dorado arriba a la derecha con un panel para elegir el día
+==========================================*/
+
+.prueba {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.prueba-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    font-family: var(--fuente-detalle);
+    font-size: .74rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-warning);
+    background: var(--glass-solido);
+    border: 2px solid var(--warning-borde);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--color-warning-oscuro);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.prueba-boton:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--color-warning-oscuro);
+}
+
+.prueba-boton .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.prueba-panel {
+    width: min(260px, calc(100vw - 20px));
+    box-sizing: border-box;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--glass-solido);
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: 16px;
+    box-shadow: 0 6px 0 var(--opcion-labio);
+    animation: entrar-arriba .35s var(--curva-resorte) both;
+}
+
+.prueba-panel.ya-entro {
+    animation: none;
+}
+
+.prueba-titulo {
+    font-family: var(--fuente-detalle);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--color-warning);
+}
+
+/* 16px: el celular no hace zoom al tocar el selector */
+.prueba-select {
+    width: 100%;
+    height: 44px;
+    padding: 0 10px;
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    color: var(--color-texto);
+    background: var(--color-fondo-secundario);
+    border: 2px solid var(--color-borde-fuerte);
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.prueba-select:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 2px;
+}
+
+.prueba-select option {
+    color: var(--color-texto);
+    background: var(--color-fondo-secundario);
+}
+
+.prueba-accion {
+    min-height: 42px;
+    margin-top: 0;
+    padding: .55rem .8rem;
+    font-size: .74rem;
+}
+
+.prueba-nota {
+    margin: 0;
+    font-size: .7rem;
+    line-height: 1.45;
+    color: var(--color-gris);
+}
+
+/*==========================================
+    RESPONSIVE
+==========================================*/
+
+/* Celulares muy angostos (iPhone SE y similares) */
+@media (max-width: 360px) {
+    :root {
+        --margen: 12px;
+        --relleno-caja: 1.05rem;
+        --relleno-calendario: .7rem;
+        --alto-campo: 46px;
+        --hueco-dias: 5px;
+        --radio-dia: 10px;
+    }
+
+    .clave-digitos {
+        gap: 5px;
+    }
+}
+
+/* Celular con poco alto (acostado) */
+@media (max-height: 640px) {
+    .titulo {
+        font-size: 1.8rem;
+    }
+
+    .subtitulo {
+        margin-bottom: .8rem;
+    }
+
+    .regalo-titulo {
+        margin-top: .5rem;
+    }
+}
+
+/* Tablets y computadoras: todo un poco más grande */
+@media (min-width: 600px) {
+    :root {
+        --margen: 24px;
+        --relleno-caja: 2rem;
+        --relleno-calendario: 1.6rem;
+        --radio-caja: 1.5rem;
+        --alto-campo: 54px;
+        --tamano-luna: 58px;
+        --hueco-dias: 10px;
+        --radio-dia: 16px;
+    }
+
+    .caja {
+        max-width: 440px;
+    }
+
+    .caja--calendario {
+        max-width: 540px;
+    }
+
+    .semana {
+        font-size: .8rem;
+    }
+}
+
+/*==========================================
+    MOVIMIENTO REDUCIDO
+==========================================*/
+
+/* Se sacó el bloque "@media (prefers-reduced-motion: reduce)" que frenaba todas las animaciones
+   y transiciones: en las PC con los efectos de animación del sistema apagados no se veía nada.
+   Ahora las animaciones se ven siempre (igual que en script.js, donde MOVIMIENTO_REDUCIDO = false) */
