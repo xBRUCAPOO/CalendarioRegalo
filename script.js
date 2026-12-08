@@ -110,7 +110,7 @@ const CARTAS_PRUEBA = [
     {
         titulo: "Una carta larga (de prueba)",
         parrafos: [
-            "Esta carta es larga a propósito: sirve para ver que, cuando el texto no entra en la pantalla, se puede deslizar hacia abajo dentro de la hoja.",
+            "Esta carta es larga a propósito: sirve para ver que, cuando el texto no entra en la pantalla, la hoja se alarga y se desliza la carta entera hacia abajo.",
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.",
             "Donec ullamcorper nulla non metus auctor fringilla. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.",
             "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
@@ -1907,7 +1907,7 @@ function crearDiapositivaCarta(carta, abierta) {
     return diapositiva;
 }
 
-// Diapositiva de una foto: marco de papel con cinta arriba, la foto, título y fecha abajo (el frente)
+// Diapositiva de una foto: marco de papel con la foto, título y fecha abajo (el frente)
 // y del otro lado la descripción (el dorso). Basado en las imágenes de referencia.
 // - Tocar la foto: se abre sola, sin marco, en grande.
 // - Tocar el marco blanco (o el pie con el título): se da vuelta. Del otro lado, tocando en cualquier parte
@@ -1939,7 +1939,8 @@ function crearDiapositivaFoto(foto, indice) {
     const fecha = crearElemento("span", "polaroid-fecha");
     fecha.append(crearElemento("span", "", foto.fecha || ""), pistaVoltear());
     pie.append(crearElemento("span", "polaroid-titulo", foto.titulo || ""), fecha);
-    frente.append(crearElemento("span", "cinta"), botonFoto, pie);
+    // (v1.6) Sin la cinta rosa de arriba (se sacó a pedido): el frente es solo la foto y el pie
+    frente.append(botonFoto, pie);
 
     // DORSO: "Descripción" y el texto. Toda la cara hace de botón (tocándola en cualquier lado vuelve al frente).
     // Empieza escondida para el teclado y los lectores de pantalla
@@ -2232,8 +2233,10 @@ async function cerrarFoto() {
 //  4. El sobre se va para abajo; la carta doblada viaja al centro y crece
 //  5. Se despliega: primero la parte de arriba y después la de abajo, con rebote de papel
 //  6. Aparece la carta escrita (mismo tamaño y lugar que el papel desplegado) y sus textos entran de a uno
-// Se cierra tocando afuera de la hoja o con Escape (ya no hay botón): la carta se vuelve a doblar y
-// entra al sobre, que vuelve volando al carrusel (ver cerrarCarta).
+// (v1.6) La hoja mide siempre lo que necesita su texto. Si es más larga que la pantalla, el papel se despliega
+// del tamaño de la pantalla, la carta escrita sigue para abajo y se desliza la carta entera (como un Word).
+// Se cierra tocando afuera de la hoja o con Escape (ya no hay botón; "Tocá afuera para cerrar" está al final,
+// debajo de la firma): la carta se vuelve a doblar y entra al sobre, que vuelve volando al carrusel (ver cerrarCarta).
 // RENDIMIENTO: todo se mueve con transform y opacidad (las sombras y el papel no se redibujan)
 // ============================================
 
@@ -2286,7 +2289,42 @@ function llenarCarta(carta) {
         el.classList.add("carta-entra");
         el.style.animationDelay = `${Math.min(i, 8) * 90}ms`;
     });
-    $("carta-hoja").scrollTop = 0;
+    // (v1.6) Lo que se desliza es la capa (la carta entera), no la hoja: cada carta arranca desde arriba
+    $("carta").scrollTop = 0;
+}
+
+// (v1.6) Alto del papel que se despliega: la hoja entera si entra en la pantalla; si es más larga, lo que se ve
+// de ella (la pantalla sin los márgenes de arriba y abajo). Así una carta larga se despliega del tamaño de la
+// pantalla y, cuando aparece la carta escrita, sigue para abajo.
+// Cada doblez mide un tercio de ese papel (--alto-pliegue): ubica el sobre grande y el papel doblado, y las
+// marcas de los dobleces de la hoja, que se repiten hacia abajo como en un papel largo doblado varias veces
+function medirPapel() {
+    const capa = $("carta");
+    const estilo = getComputedStyle(capa);
+    const visible = capa.clientHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom);
+    const alto = Math.min($("carta-hoja").offsetHeight, visible);
+    $("carta-escena").style.setProperty("--alto-pliegue", `${(alto / 3).toFixed(2)}px`);
+    return alto;
+}
+
+// (v1.6) Si se bajó para leer, la carta sube sola hasta el principio antes de doblarse (se dobla donde se desplegó).
+// Más rápido si bajó poco y nunca más de 0,7 s.
+// RENDIMIENTO: solo cambia la posición del scroll en cada cuadro (no recalcula el diseño de la página)
+function subirCarta(capa) {
+    const inicio = capa.scrollTop;
+    if (inicio <= 0) return Promise.resolve();
+    const ms = Math.min(700, 250 + inicio * 0.25);
+    return new Promise((resolver) => {
+        const arranque = performance.now();
+        const paso = (ahora) => {
+            const t = Math.min(1, (ahora - arranque) / ms);
+            const suave = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // Arranca y frena suave
+            capa.scrollTop = inicio * (1 - suave);
+            if (t < 1) requestAnimationFrame(paso);
+            else resolver();
+        };
+        requestAnimationFrame(paso);
+    });
 }
 
 async function abrirCarta(sobreChico) {
@@ -2303,20 +2341,22 @@ async function abrirCarta(sobreChico) {
     const cartaChica = sobre.querySelector(".sobre-carta");
 
     limpiarCarta();
+    sobre.classList.remove("sobre--escondido");             // (v1.6) El sobre grande se muestra recién ahora
     if (yaAbierta) sobre.classList.add("sobre--abierto");   // El sobre grande también arranca abierto
     llenarCarta(regalo.carta);
-    capa.classList.add("visible");
+    capa.classList.add("visible", "animando");              // "animando": no se desliza mientras se abre
     capa.setAttribute("aria-hidden", "false");
     $("regalo").inert = true;   // Lo de atrás no se puede tocar ni enfocar mientras se lee la carta
-    // Alto de cada doblez (un tercio de la hoja): las marcas del fondo coinciden con el papel desplegado
-    hoja.style.setProperty("--alto-pliegue", `${(hoja.offsetHeight / 3).toFixed(2)}px`);
+    // (v1.6) Alto del papel que se despliega (en una carta larga, el de la pantalla) y de cada doblez
+    const altoPapel = medirPapel();
 
     try {
-        if (!MOVIMIENTO_REDUCIDO) await animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAbierta);
+        if (!MOVIMIENTO_REDUCIDO) await animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAbierta, altoPapel);
     } catch (error) {
         // Si alguna animación falla, igual se muestra la carta
         console.error("[Carta]", error);
     }
+    capa.classList.remove("animando");   // Ya se puede deslizar la carta
     marcarCartaAbierta(dia);
     sobreChico.classList.add("sobre--afuera");
     hoja.classList.add("visible");
@@ -2339,15 +2379,16 @@ function asomadaDe(sobreChico, sobre, cartaChica) {
     return ((rCarta.top - rSobre.top) / rSobre.height) * sobre.offsetHeight - cartaChica.offsetTop;
 }
 
-// La animación completa del sobre (pasos 1 a 6 de arriba). "yaAbierta": se saltea el lacre y la solapa
-async function animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAbierta) {
+// La animación completa del sobre (pasos 1 a 6 de arriba). "yaAbierta": se saltea el lacre y la solapa.
+// "alto": alto del papel que se despliega (ver medirPapel)
+async function animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAbierta, alto) {
     const solapa = sobre.querySelector(".sobre-solapa");
     const lacre = sobre.querySelector(".sobre-lacre");
 
-    // Medidas de la carta escrita (ya está en su lugar, invisible). Doblada en 3 mide lo mismo de ancho
-    // y un tercio de alto: la carta de adentro del sobre tiene esa misma forma, achicada para que entre
+    // Medidas del papel que se despliega (la carta escrita ya está en su lugar, invisible). Doblado en 3 mide
+    // lo mismo de ancho y un tercio de alto: la carta de adentro del sobre tiene esa misma forma, achicada para
+    // que entre. (v1.6) El alto ya no es el de la hoja entera: en una carta larga es el de la pantalla
     const ancho = hoja.offsetWidth;
-    const alto = hoja.offsetHeight;
     const anchoSobre = sobre.offsetWidth;
     const altoSobre = sobre.offsetHeight;
     const escala = Math.min((anchoSobre * 0.84) / ancho, (altoSobre * 0.8) / (alto / 3));
@@ -2416,7 +2457,8 @@ async function animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAb
     await desplegarPliego(pliegos.querySelector(".pliego--arriba"), -180);
     await desplegarPliego(pliegos.querySelector(".pliego--abajo"), 180);
 
-    // 6) Aparece la carta escrita encima del papel (el CSS la funde en .25s) y recién ahí se va el papel
+    // 6) Aparece la carta escrita encima del papel (el CSS la funde en .25s) y recién ahí se va el papel.
+    //    (v1.6) Si la carta es larga, la hoja sigue para abajo, más allá del borde de la pantalla
     hoja.classList.add("visible");
     await esperar(260);
 }
@@ -2431,6 +2473,7 @@ function desplegarPliego(pliego, desde) {
 }
 
 // Cierra la carta (tocando afuera de la hoja o con Escape): es la animación de abrir, pero al revés.
+//  0. (v1.6) Si se bajó para leer una carta larga, primero sube sola hasta el principio
 //  1. La hoja escrita se funde y queda el papel en blanco, desplegado
 //  2. Se dobla en 3: primero la parte de abajo y después la de arriba (mientras, el sobre vuelve a subir)
 //  3. La carta doblada viaja achicándose hasta arriba de la boca del sobre y entra, hasta quedar asomada
@@ -2442,9 +2485,13 @@ async function cerrarCarta() {
     const sobreChico = estadoCarta.sobre;
     // El sobre del carrusel queda abierto (con la carta asomada): se pone ya, así se puede medir a dónde vuelve
     if (sobreChico) sobreChico.classList.add("sobre--abierto");
+    capa.classList.add("animando");       // (v1.6) No se puede deslizar mientras se guarda
 
     try {
-        if (!MOVIMIENTO_REDUCIDO && sobreChico && sobreChico.isConnected) await animacionGuardar(sobreChico);
+        if (!MOVIMIENTO_REDUCIDO && sobreChico && sobreChico.isConnected) {
+            await subirCarta(capa);       // (v1.6) Paso 0
+            await animacionGuardar(sobreChico);
+        }
     } catch (error) {
         // Si alguna animación falla, igual se cierra
         console.error("[Carta]", error);
@@ -2551,12 +2598,17 @@ function marcarSobreLeido(sobreChico) {
     if (etiqueta) etiqueta.textContent = ETIQUETA_SOBRE_LEIDO;
 }
 
-// Vuelve todas las piezas de la carta a su estado inicial (el del CSS)
+// Vuelve todas las piezas de la carta a su estado inicial (el del CSS).
+// (v1.6) El sobre grande queda ESCONDIDO (antes se volvía a mostrar): al cerrar la carta, la capa tarda 0,3 s
+// en irse y en ese rato se veía el sobre grande cerrado (con el lacre) encima del carrusel.
+// Ahora solo se muestra cuando se abre una carta (ver abrirCarta)
 function limpiarCarta() {
     const sobre = $("carta-sobre");
     const pliegos = $("pliegos");
     const ayuda = $("carta-ayuda");
-    sobre.classList.remove("sobre--abierto", "sobre--escondido");
+    sobre.classList.remove("sobre--abierto");
+    sobre.classList.add("sobre--escondido");
+    $("carta").classList.remove("animando");
     [
         sobre, ...sobre.querySelectorAll(".sobre-carta, .sobre-solapa, .sobre-lacre"),
         pliegos, ...pliegos.querySelectorAll(".pliego, .pliego-sombra"),

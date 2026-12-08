@@ -181,7 +181,7 @@
     --papel: #FBF8EF;
     --papel-punto: rgba(120, 104, 70, .17);       /* Puntitos de la cuadrícula del marco (como la imagen de referencia) */
     --papel-borde: rgba(120, 98, 60, .14);        /* Borde y sombra de adentro del papel */
-    --papel-borde-fuerte: rgba(120, 98, 60, .35); /* Barra de desplazamiento de la carta y textos largos */
+    --papel-borde-fuerte: rgba(120, 98, 60, .35); /* Barra de desplazamiento de los textos largos y borde de foco de la carta */
     --papel-sombra: rgba(0, 0, 0, .45);           /* Sombra del papel sobre el fondo oscuro */
     --pliegue-sombra: rgba(110, 86, 50, .16);     /* Dobleces de la carta: línea oscura... */
     --pliegue-luz: rgba(255, 255, 255, .65);      /* ...y su brillo al lado (relieve del doblez) */
@@ -195,10 +195,7 @@
     --tinta-borde: #3A342C;            /* Borde del botón "Voltear" */
     --foto-fondo: #1A1714;             /* Fondo de la foto mientras carga */
     --foto-borde: rgba(0, 0, 0, .12);
-
-    /* Cinta (washi tape) rosa arriba de cada foto */
-    --cinta-washi: rgba(232, 112, 128, .88);
-    --cinta-washi-brillo: rgba(255, 255, 255, .28);
+    /* (v1.6) Se sacaron los colores de la cinta rosa de arriba de las fotos: la cinta ya no está */
 
     /*==========================================
         SOBRE DE LA CARTA
@@ -1528,7 +1525,9 @@ body.bienvenida .pie {
     align-items: center;
     width: 100%;
     box-sizing: border-box;
-    padding: 22px 0 34px;                  /* Lugar para la cinta de arriba y la sombra de abajo */
+    /* Lugar arriba (era para la cinta de las fotos, que se sacó en v1.6: se deja igual así no se mueve nada
+       y las puntas de las fotos torcidas no se cortan) y para la sombra de abajo */
+    padding: 22px 0 34px;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;         /* Imán: siempre queda una foto en el centro */
@@ -1663,19 +1662,7 @@ body.bienvenida .pie {
     outline-offset: 4px;
 }
 
-/* Cinta rosa (washi tape) arriba del marco, con las puntas cortadas en zigzag */
-.cinta {
-    position: absolute;
-    top: -13px;
-    left: 29%;
-    z-index: 1;
-    width: 42%;
-    height: 26px;
-    rotate: -4deg;
-    background: linear-gradient(180deg, var(--cinta-washi-brillo), var(--transparente) 55%), var(--cinta-washi);
-    clip-path: polygon(0 0, 100% 0, 97% 20%, 100% 40%, 97% 60%, 100% 80%, 97% 100%, 0 100%, 3% 80%, 0 60%, 3% 40%, 0 20%);
-    pointer-events: none;                  /* Tocar la cinta cuenta como tocar el marco */
-}
+/* (v1.6) Se sacó la cinta rosa de arriba del marco (lo pidió el usuario): el marco queda limpio */
 
 /* La foto: cuadrada, recortada para llenar el marco (sirve igual si la foto es vertical u horizontal).
    Es un botón: al tocarla se abre sola, sin marco, en grande (cursor de lupa en la compu) */
@@ -2115,7 +2102,12 @@ body.bienvenida .pie {
 ==========================================*/
 
 /* Capa por encima del regalo. Aparece al instante (el sobre grande arranca encima del chico)
-   y solo el velo oscuro se funde; al cerrarse, espera a que el velo termine de irse */
+   y solo el velo oscuro se funde; al cerrarse, espera a que el velo termine de irse.
+   (v1.6) Una carta larga ya no desliza el texto adentro de la hoja: lo que se desliza es esta capa,
+   o sea la carta entera, como una página de Word (la hoja mide siempre lo que necesita su texto).
+   - Carta corta: queda centrada (los márgenes "auto" de la escena y del "Tocá afuera para cerrar")
+   - Carta larga: los márgenes "auto" quedan en 0, la carta arranca arriba y se baja hasta el final,
+     donde está el "Tocá afuera para cerrar" (con "center" la parte de arriba quedaba cortada) */
 .carta {
     position: fixed;
     inset: 0;
@@ -2123,7 +2115,7 @@ body.bienvenida .pie {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 18px;
     padding:
         max(20px, env(safe-area-inset-top, 0px))
@@ -2131,6 +2123,12 @@ body.bienvenida .pie {
         max(20px, env(safe-area-inset-bottom, 0px))
         max(var(--margen), env(safe-area-inset-left, 0px));
     box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;          /* Al llegar al final no se mueve lo de atrás */
+    scrollbar-gutter: stable both-edges;   /* En la compu, la barra no corre la carta de lugar al aparecer */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-texto-apagado) var(--transparente);
     visibility: hidden;
     transition: visibility 0s linear .3s;
 }
@@ -2140,9 +2138,16 @@ body.bienvenida .pie {
     transition: none;
 }
 
+/* Mientras el sobre y el papel se mueven (al abrir y al cerrar) no se puede deslizar: así no se desacomodan.
+   script.js igual puede mover el scroll (al cerrar, la sube sola hasta el principio) */
+.carta.animando {
+    overflow-y: hidden;
+}
+
+/* El velo es "fixed": tapa toda la pantalla aunque se deslice la carta */
 .carta::before {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
     background: var(--velo-carta);
     opacity: 0;
@@ -2158,18 +2163,23 @@ body.bienvenida .pie {
     opacity: 0;
 }
 
-/* Escena: mide lo mismo que la hoja escrita; el sobre y el papel doblado se ubican adentro */
+/* Escena: mide lo mismo que la hoja escrita; el sobre y el papel doblado se ubican adentro.
+   (v1.6) margin-top auto: centra la carta corta y deja arriba la larga (ver .carta) */
 .carta-escena {
     position: relative;
+    flex-shrink: 0;
     width: var(--ancho-carta);
+    margin-top: auto;
 }
 
-/* Sobre grande: centrado en la escena (los márgenes negativos son la mitad de su ancho y de su alto) */
+/* Sobre grande: centrado en el papel que se despliega (los márgenes negativos son la mitad de su ancho y de su alto).
+   (v1.6) El papel que se despliega es la hoja entera si entra en la pantalla, o lo que se ve de ella si es larga:
+   su centro está a 1,5 dobleces de arriba (--alto-pliegue lo mide script.js; sin medir es el 50% de la escena) */
 .sobre--grande {
     --ancho-sobre: var(--ancho-sobre-grande);
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: calc(var(--alto-pliegue, 33.333%) * 1.5);
     z-index: 0;
     margin: calc(var(--ancho-sobre) * -.3125) 0 0 calc(var(--ancho-sobre) * -.5);
     cursor: default;
@@ -2177,14 +2187,16 @@ body.bienvenida .pie {
 
 /* Papel doblado en 3: el contenedor es el tercio del medio; las solapas de arriba y abajo están dobladas
    encima (giradas 180° sobre su doblez) y se despliegan girando hasta 0°. Hojas en blanco: la carta escrita
-   aparece recién cuando el papel está abierto */
+   aparece recién cuando el papel está abierto.
+   (v1.6) Cada parte mide un doblez (--alto-pliegue): en una carta larga el papel se despliega del tamaño de la
+   pantalla y, cuando aparece la carta escrita, sigue para abajo (sin medir, son tercios de la escena) */
 .pliegos {
     position: absolute;
     left: 0;
-    top: 33.333%;
+    top: var(--alto-pliegue, 33.333%);
     z-index: 1;
     width: 100%;
-    height: 33.334%;
+    height: var(--alto-pliegue, 33.334%);
     border-radius: 2px;
     background-color: var(--papel);
     background-image: var(--papel-textura);
@@ -2231,9 +2243,9 @@ body.bienvenida .pie {
 }
 
 /* La hoja escrita: papel con textura, sombra suave en los bordes y las marcas de los dobleces.
-   Si la carta es larga, se desliza adentro de la hoja y el papel se mueve con el texto (dobleces y textura):
-   - background-attachment: local → el fondo pertenece al contenido, así que se desliza junto con él
-   - Cada doblez es una "baldosa" de un tercio de la altura de la hoja (--alto-pliegue, lo mide script.js)
+   (v1.6) La hoja mide siempre lo que necesita todo su texto (ya no tiene alto máximo ni barra propia):
+   si es más larga que la pantalla, se desliza la carta entera (ver .carta), con su papel y sus dobleces.
+   - Cada doblez es una "baldosa" de un tercio del papel que se despliega (--alto-pliegue, lo mide script.js)
      que se repite hacia abajo: los dos primeros coinciden con los del papel que se acaba de desplegar,
      y en una carta larga siguen apareciendo más abajo, como un papel largo doblado varias veces */
 .carta-hoja {
@@ -2241,13 +2253,8 @@ body.bienvenida .pie {
     z-index: 2;
     box-sizing: border-box;
     width: 100%;
-    /* Sin el botón "Cerrar carta" la hoja puede ser más alta; igual deja una franja arriba y abajo
-       para tocar afuera y cerrarla */
+    /* Alto mínimo: una carta muy corta igual parece una hoja (no hay alto máximo: crece con el texto) */
     min-height: min(340px, calc(100vh - 130px));
-    max-height: calc(100vh - 130px);
-    max-height: calc(100svh - 130px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
     padding: 2rem 1.5rem 1.8rem;
     border-radius: 4px;
     background-color: var(--papel);
@@ -2257,15 +2264,12 @@ body.bienvenida .pie {
         var(--papel-textura);
     background-size: 100% var(--alto-pliegue, 33.333%), auto;
     background-repeat: repeat-y, repeat;
-    background-attachment: local, local;
     box-shadow: 0 22px 50px var(--papel-sombra), inset 0 0 60px var(--papel-borde);
     color: var(--tinta);
     font-family: var(--fuente-escrita);    /* Letra "a mano" */
     opacity: 0;
     visibility: hidden;
     transition: opacity .25s ease, visibility 0s linear .25s;
-    scrollbar-width: thin;
-    scrollbar-color: var(--papel-borde-fuerte) var(--transparente);
 }
 
 .carta-hoja.visible {
@@ -2321,7 +2325,14 @@ body.bienvenida .pie {
 }
 
 /* "Tocá afuera para cerrar" debajo de la carta (se sacó el botón "Cerrar carta"). Mismo estilo que el de
-   la foto ampliada (ver más arriba); entra cuando aparece la carta escrita (clase "visible", la pone script.js) */
+   la foto ampliada (ver más arriba); entra cuando aparece la carta escrita (clase "visible", la pone script.js).
+   (v1.6) Va al final, debajo de la firma: en una carta larga se ve al bajar hasta el final.
+   margin-bottom auto: junto con el de la escena, centra la carta corta (ver .carta) */
+.carta-ayuda {
+    flex-shrink: 0;
+    margin-bottom: auto;
+}
+
 .carta-ayuda.visible {
     animation: entrar-arriba .5s var(--curva-resorte) .2s both;
 }
