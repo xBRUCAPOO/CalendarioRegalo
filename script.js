@@ -6,8 +6,9 @@
 //    no se abrieron); los que todavía no llegaron están bloqueados con candado.
 // 3) Al abrir un día nuevo: la caja de regalo sube, se sacude, se abre y salen las cosas del día en un
 //    carrusel (se pasa deslizando de costado; en la compu, también con flechas que deslizan animado):
-//    - Carta: aparece en un sobre cerrado. Al tocarlo (en cualquier parte) se rompe el lacre y se abre la solapa
-//      (solo la primera vez: después el sobre queda abierto), sale la carta doblada, se despliega y se lee.
+//    - Carta: aparece en un sobre cerrado. (v1.8) Hay que tocar el sello: se parte en pedazos que se caen y
+//      recién ahí el sobre se agranda y se abre la solapa (solo la primera vez: después el sobre queda abierto
+//      y se toca en cualquier parte), sale la carta doblada, se despliega y se lee.
 //    - Fotos: con marco de papel, título y fecha abajo. Tocando la foto se ve sola en grande; tocando el
 //      marco blanco se da vuelta y atrás tiene una descripción.
 //    La carta y la foto en grande se cierran tocando afuera (la carta se vuelve a doblar y entra al sobre,
@@ -42,16 +43,19 @@ const TEXTO_DESEO = "¡Que se cumpla todo lo que pediste!";
 const IMAGEN_SORPRESA = "favicon.svg";
 const TEXTO_SORPRESA = "Tu sorpresa del día";
 
-// ✏️ Firma de TODAS las cartas (el salto de línea "\n" pone "Bruu" abajo de "Siempre tuyo:")
+// ✏️ Firma de TODAS las cartas (el salto de línea "\n" pone "Bruu" abajo de "Siempre tuyo:").
+// (v1.7) Siempre es esta (las cartas no la cambian) y siempre queda fija abajo a la derecha de la hoja
 const FIRMA_CARTA = "Siempre tuyo:\nBruu";
 
 // ✏️ Texto debajo del sobre en el carrusel: antes de leer la carta y después de leerla al menos una vez
-const ETIQUETA_SOBRE = "Una carta para vos";
+// (v1.8) Antes decía "Una carta para vos": ahora aclara que el sobre se abre tocando el sello
+const ETIQUETA_SOBRE = "Tocá el sello para abrirla";
 const ETIQUETA_SOBRE_LEIDO = "Volver a leer";
 
 // ============================================
 // PRUEBA: FOTOS Y CARTAS DE EJEMPLO (reemplazar por las de verdad)
-// Las fotos son dibujos de la carpeta "fotos". Las cartas de verdad van a salir de los .docx.
+// Las fotos son dibujos de la carpeta "fotos". Las cartas son los .json de prueba de la carpeta "cartas"
+// (las de verdad van a salir de los .docx, una por archivo).
 // ============================================
 
 // ✏️ Cada foto lleva:
@@ -90,47 +94,35 @@ const FOTOS_PRUEBA = [
     }
 ];
 
-// ✏️ Cada carta lleva: titulo y parrafos (uno por cada párrafo del .docx). La firma es FIRMA_CARTA
+// (v1.7) CADA CARTA ES UN ARCHIVO .json APARTE, en la carpeta "cartas" (ej: "cartas/dia-01.json").
+// En REGALOS, "carta" es la ruta de su archivo. Se baja recién cuando se abre el regalo de ese día.
+// ✏️ Formato de cada archivo (la firma NO va: es FIRMA_CARTA, igual para todas y siempre abajo a la derecha):
+//   {
+//       "titulo": "Hoy pensé en vos",
+//       "parrafos": [
+//           "Un párrafo con **negrita**, *cursiva*, __subrayado__, ~~tachado~~ y ==remarcado==.",
+//           "# Título grande",  "## Título mediano",  "### Título chiquito",
+//           "- Un punto de una lista",  "1. Un paso de una lista numerada",
+//           "> Una cita o frase destacada",
+//           "---",  ← línea separadora
+//           "",     ← renglón vacío (un espacio)
+//           "Dos renglones\nen el mismo párrafo",
+//           { "texto": "Un párrafo centrado", "alinear": "centro" }   ← "centro", "derecha" o "justificado"
+//       ]
+//   }
+//   - Los formatos se pueden mezclar: "**negrita con *cursiva* adentro**" o "***las dos a la vez***"
+//   - Para escribir un símbolo tal cual (sin que cambie el formato), se le pone una barra \ adelante.
+//     En el .json la barra se escribe doble (el .json también la usa): "\\*así\\*" se ve como *así*
+//   - En el .json las comillas dobles del texto se escriben \" y los saltos de renglón \n
+
+// PRUEBA: "prueba-formato.json" muestra todos los formatos juntos
 const CARTAS_PRUEBA = [
-    {
-        titulo: "Carta de prueba",
-        parrafos: [
-            "Hola mi amor. Esta es una carta de prueba para ver cómo queda el papel, el sobre y la animación.",
-            "Cuando me pases los textos de verdad, van a quedar acá adentro con este mismo estilo."
-        ]
-    },
-    {
-        titulo: "Para vos, un día cualquiera",
-        parrafos: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.",
-            "Aenean lacinia bibendum nulla sed consectetur. Cras mattis consectetur purus sit amet fermentum.",
-            "Maecenas faucibus mollis interdum. Donec sed odio dui."
-        ]
-    },
-    {
-        titulo: "Una carta larga (de prueba)",
-        parrafos: [
-            "Esta carta es larga a propósito: sirve para ver que, cuando el texto no entra en la pantalla, la hoja se alarga y se desliza la carta entera hacia abajo.",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.",
-            "Donec ullamcorper nulla non metus auctor fringilla. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.",
-            "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
-            "Sed posuere consectetur est at lobortis. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.",
-            "Y acá termina la carta de prueba."
-        ]
-    },
-    {
-        titulo: "Hoy pensé en vos",
-        parrafos: [
-            "Texto de prueba corto. Un solo párrafo para ver cómo queda una carta chiquita."
-        ]
-    },
-    {
-        titulo: "Te quiero mucho",
-        parrafos: [
-            "Otra carta de prueba con dos párrafos.",
-            "Nulla vitae elit libero, a pharetra augue. Etiam porta sem malesuada magna mollis euismod."
-        ]
-    }
+    "cartas/prueba-1.json",
+    "cartas/prueba-2.json",
+    "cartas/prueba-3.json",       // Carta larga
+    "cartas/prueba-4.json",       // Carta corta
+    "cartas/prueba-5.json",
+    "cartas/prueba-formato.json"  // Todos los formatos
 ];
 
 // Atajo para elegir fotos de prueba por número: fotosPrueba(0, 2) = la 1.ª y la 3.ª foto
@@ -140,12 +132,12 @@ function fotosPrueba(...indices) {
 
 // ✏️ REGALOS: uno por día (en orden, del 1 al 28). Cada día puede tener carta, fotos o las dos:
 //   "texto": mensaje debajo del título (si queda vacío, se pone una ayuda: "Tocá el sobre...", etc.)
-//   "carta": una carta ({ titulo, parrafos }) o null si ese día no hay carta
+//   "carta": la ruta del .json de la carta (ej: "cartas/dia-01.json") o null si ese día no hay carta
 //   "fotos": lista de fotos (puede ser [] si no hay). Si son varias, se pasan deslizando de costado
 // PRUEBA: por ahora todos los días tienen fotos y cartas de ejemplo, repartidas para probar
 // todas las combinaciones (solo carta, solo fotos, una foto, muchas fotos, carta larga, etc.)
 const REGALOS = [
-    /* 01 */ { texto: "", carta: CARTAS_PRUEBA[0], fotos: fotosPrueba(0) },
+    /* 01 */ { texto: "", carta: CARTAS_PRUEBA[5], fotos: fotosPrueba(0) },   // Carta con todos los formatos
     /* 02 */ { texto: "", carta: null, fotos: fotosPrueba(1, 2, 3) },
     /* 03 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: [] },
     /* 04 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(2, 0) },
@@ -159,7 +151,7 @@ const REGALOS = [
     /* 12 */ { texto: "", carta: CARTAS_PRUEBA[3], fotos: fotosPrueba(0, 2) },
     /* 13 */ { texto: "", carta: null, fotos: fotosPrueba(1) },
     /* 14 */ { texto: "", carta: CARTAS_PRUEBA[4], fotos: fotosPrueba(0, 1, 2) },
-    /* 15 */ { texto: "", carta: CARTAS_PRUEBA[0], fotos: [] },
+    /* 15 */ { texto: "", carta: CARTAS_PRUEBA[5], fotos: [] },
     /* 16 */ { texto: "", carta: null, fotos: fotosPrueba(3, 1) },
     /* 17 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: fotosPrueba(2) },
     /* 18 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(0, 1, 2, 3) }, // Cumpleaños
@@ -1258,18 +1250,28 @@ function actualizarDias(hoy, animarCambios) {
         const dia = Number(celda.dataset.dia);
         const estado = abiertos.has(dia) ? "abierto" : dia <= hoy ? "disponible" : "bloqueado";
         const esHoy = dia === hoy;
-        if (celda.dataset.estado === estado && (celda.dataset.hoy === "1") === esHoy) return; // Sin cambios
+        // (v1.8) También cuenta si la carta sigue sin leer. ARREGLO: antes solo se miraba el estado y el "hoy",
+        // así que en un día que ya estaba abierto (de otra vez) y se leía su carta, nada cambiaba, el día no se
+        // volvía a pintar y el sobrecito rojo seguía ahí hasta recargar la página
+        const sinLeer = cartaSinLeer(dia, estado);
+        if (celda.dataset.estado === estado && (celda.dataset.hoy === "1") === esHoy && (celda.dataset.sinLeer === "1") === sinLeer) return; // Sin cambios
 
-        pintarDia(celda, estado, esHoy);
+        pintarDia(celda, estado, esHoy, sinLeer);
         if (animarCambios) pop(celda.querySelector(".dia-cara"), 1.12, 380);
     });
 }
 
+// (v1.8) Carta sin leer: el día ya se abrió, tiene carta y todavía no se rompió el sello de su sobre
+function cartaSinLeer(dia, estado) {
+    return estado === "abierto" && !!regaloDe(dia).carta && !cartasAbiertas.has(dia);
+}
+
 // Pinta un día con su estado: color, ícono y lo que leen los lectores de pantalla
-function pintarDia(celda, estado, esHoy) {
+function pintarDia(celda, estado, esHoy, sinLeer) {
     const dia = Number(celda.dataset.dia);
     celda.dataset.estado = estado;
     celda.dataset.hoy = esHoy ? "1" : "0";
+    celda.dataset.sinLeer = sinLeer ? "1" : "0";   // (v1.8) Así actualizarDias nota cuando se lee la carta
     celda.classList.remove("dia--bloqueado", "dia--disponible", "dia--abierto");
     celda.classList.add(`dia--${estado}`);
     celda.classList.toggle("dia--hoy", esHoy);
@@ -1278,9 +1280,7 @@ function pintarDia(celda, estado, esHoy) {
     const nombreIcono = dia === DIA_CUMPLE ? "cake" : { bloqueado: "lock", disponible: "redeem", abierto: "check" }[estado];
     celda.querySelector(".dia-icono").textContent = nombreIcono;
 
-    // Carta sin leer: el día ya se abrió, tiene carta y todavía no se tocó el sobre → sobrecito rojo en la
-    // esquina (desaparece cuando se lee, al volver al calendario)
-    const sinLeer = estado === "abierto" && !!regaloDe(dia).carta && !cartasAbiertas.has(dia);
+    // Carta sin leer → sobrecito rojo en la esquina (desaparece cuando se lee, al volver al calendario)
     let marca = celda.querySelector(".dia-carta");
     if (sinLeer && !marca) {
         marca = icono("mail");
@@ -1409,9 +1409,10 @@ function textoDe(dia) {
     if (regalo.texto) return regalo.texto;
     const fotos = (regalo.fotos || []).length;
     // Si la carta ya se leyó, la invitación es a "volver a leer"
-    const leer = cartasAbiertas.has(dia) ? "volver a leer" : "leer";
-    if (regalo.carta && fotos) return `Tocá el sobre para ${leer} tu carta y deslizá para ver las fotos`;
-    if (regalo.carta) return `Tocá el sobre para ${leer} tu carta`;
+    // (v1.8) Una carta sin leer se abre rompiendo el sello: la ayuda dice que hay que tocar el sello
+    const comoAbrir = cartasAbiertas.has(dia) ? "Tocá el sobre para volver a leer tu carta" : "Tocá el sello para abrir tu carta";
+    if (regalo.carta && fotos) return `${comoAbrir} y deslizá para ver las fotos`;
+    if (regalo.carta) return comoAbrir;
     // Tocar la foto la amplía y tocar el marco la da vuelta (antes la foto entera la daba vuelta)
     if (fotos > 1) return "Deslizá para ver las fotos y tocá el marco para darlas vuelta";
     if (fotos === 1) return "Tocá la foto para verla en grande o el marco para darla vuelta";
@@ -1789,8 +1790,10 @@ function configurarCarrusel() {
 
     // Un solo "escuchador" para todo el carrusel:
     // - Tocar una de los costados la trae al centro.
-    // - En la del centro: el sobre (en cualquier parte, también la solapa, la carta asomada o el texto de abajo)
-    //   abre la carta; la foto se amplía; el marco blanco da vuelta la foto, y del otro lado, cualquier parte
+    // - En la del centro: (v1.8) el sobre CERRADO se abre solo tocando el sello (lo rompe); tocar otra parte
+    //   hace latir el sello para mostrar dónde tocar. El sobre ya abierto (carta leída) se abre tocando en
+    //   cualquier parte (también la solapa, la carta asomada o el texto de abajo).
+    //   La foto se amplía; el marco blanco da vuelta la foto, y del otro lado, cualquier parte
     carrusel.addEventListener("click", (evento) => {
         if (!puedeTocarCarrusel()) return;
         const diapositiva = evento.target.closest(".diapositiva");
@@ -1801,7 +1804,14 @@ function configurarCarrusel() {
             return;
         }
         if (diapositiva.classList.contains("diapositiva--carta")) {
-            abrirCarta(diapositiva.querySelector(".sobre"));
+            const sobre = diapositiva.querySelector(".sobre");
+            // (v1.8) "detail === 0": se apretó Enter o espacio con el sobre enfocado (teclado): cuenta como tocar el sello
+            const tocoSello = !!evento.target.closest(".sobre-lacre") || evento.detail === 0;
+            if (!sobre.classList.contains("sobre--abierto") && !tocoSello) {
+                senalarSello(sobre);
+                return;
+            }
+            abrirCarta(sobre);
             return;
         }
         const polaroid = evento.target.closest(".polaroid");
@@ -1897,11 +1907,17 @@ function crearDiapositiva(claseExtra) {
 
 // Diapositiva de la carta: el sobre con su lacre. Si la carta ya se abrió alguna vez, el sobre queda
 // abierto (solapa arriba y la carta asomada) y al tocarlo solo sale la carta
-function crearDiapositivaCarta(carta, abierta) {
+// (v1.7) Recibe la ruta del .json de la carta: la empieza a bajar ya (mientras sale de la caja), así al tocar
+// el sobre ya está lista. Cuando llega, su título se agrega a lo que leen los lectores de pantalla
+function crearDiapositivaCarta(ruta, abierta) {
     const diapositiva = crearDiapositiva("diapositiva--carta");
     const sobre = crearElemento("button", abierta ? "sobre sobre--abierto" : "sobre");
     sobre.type = "button";
-    sobre.setAttribute("aria-label", `Carta${carta.titulo ? ": " + carta.titulo : ""}. ${abierta ? "Tocá para volver a leerla" : "Tocá para abrirla"}`);
+    const accion = abierta ? "Tocá para volver a leerla" : "Tocá el sello para abrirla";   // (v1.8) Cerrada: se abre con el sello
+    sobre.setAttribute("aria-label", `Carta. ${accion}`);
+    pedirCarta(ruta).then((carta) => {
+        if (carta.titulo) sobre.setAttribute("aria-label", `Carta: ${carta.titulo}. ${accion}`);
+    });
     sobre.innerHTML = partesSobre();
     diapositiva.firstChild.append(sobre, crearElemento("p", "sobre-etiqueta", abierta ? ETIQUETA_SOBRE_LEIDO : ETIQUETA_SOBRE));
     return diapositiva;
@@ -2226,8 +2242,9 @@ async function cerrarFoto() {
 
 // ============================================
 // 3d) CARTA: SOBRE QUE SE ABRE, CARTA DOBLADA QUE SALE Y SE DESPLIEGA
+//  0. (v1.8, solo la primera vez) Se toca el sello del sobre del carrusel y se parte en pedazos que caen
 //  1. Un sobre grande sale desde el sobre del carrusel y viaja al centro
-//  2. (Solo la primera vez) Se rompe el lacre (chispitas) y la solapa se abre hacia arriba.
+//  2. (Solo la primera vez) La solapa se abre hacia arriba.
 //     Después el sobre queda abierto para siempre (se guarda en el navegador)
 //  3. La carta doblada en 3 sube y sale del sobre
 //  4. El sobre se va para abajo; la carta doblada viaja al centro y crece
@@ -2271,18 +2288,185 @@ function marcarCartaAbierta(dia) {
     guardarAlmacen(CLAVE_CARTAS, JSON.stringify([...cartasAbiertas].sort((a, b) => a - b)));
 }
 
-// Pone el título, los párrafos y la firma en la hoja.
+// ===== (v1.7) CARTAS EN ARCHIVOS .json =====
+// Cada carta se baja una sola vez: se guarda la "promesa" por ruta y, si se vuelve a pedir, se reusa.
+// "no-cache": el navegador pregunta si el archivo cambió (así una carta corregida se ve enseguida).
+// Si no se puede bajar (no existe, el .json está mal escrito o la página se abrió con doble clic en vez de
+// desde un servidor), sale una carta de aviso en vez de romperse
+const cartasBajadas = new Map();
+
+function pedirCarta(ruta) {
+    if (!cartasBajadas.has(ruta)) {
+        const pedido = fetch(ruta, { cache: "no-cache" })
+            .then((respuesta) => {
+                if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+                return respuesta.json();
+            })
+            .catch((error) => {
+                console.error(`[Carta] No se pudo leer "${ruta}"`, error);
+                cartasBajadas.delete(ruta);   // La próxima vez lo vuelve a intentar
+                return {
+                    titulo: "Esta carta se perdió en el correo",
+                    parrafos: ["No se pudo abrir. Cerrala y volvé a intentar en un ratito."]
+                };
+            });
+        cartasBajadas.set(ruta, pedido);
+    }
+    return cartasBajadas.get(ruta);
+}
+
+// ===== (v1.7) FORMATO DE LAS CARTAS (ver la guía arriba de CARTAS_PRUEBA) =====
+// Se arman elementos de verdad (nunca se pega el texto como HTML): así un "<" del texto no rompe nada.
+
+// Marcas de formato dentro de un texto y la etiqueta HTML que arma cada una.
+// Las de 2 símbolos van antes que "*": así "**" se lee como negrita y no como dos cursivas
+const MARCAS_FORMATO = [
+    { marca: "**", etiqueta: "strong" },   // Negrita
+    { marca: "__", etiqueta: "u" },        // Subrayado
+    { marca: "~~", etiqueta: "s" },        // Tachado
+    { marca: "==", etiqueta: "mark" },     // Remarcado (resaltador)
+    { marca: "*", etiqueta: "em" }         // Cursiva
+];
+
+// Alineaciones que se pueden pedir con { "texto": "...", "alinear": "..." } → clase de la hoja
+const ALINEACIONES = { centro: "carta-centro", derecha: "carta-derecha", justificado: "carta-justificado" };
+
+// Cuántas veces seguidas aparece un símbolo desde una posición: "***hola" → 3
+function largoDeRacha(texto, desde, simbolo) {
+    let fin = desde;
+    while (texto[fin] === simbolo) fin++;
+    return fin - desde;
+}
+
+// Busca dónde se cierra una marca abierta, sin confundirla con las de adentro.
+// Ej: en "**negrita *y cursiva***" la negrita cierra con los DOS ÚLTIMOS "*" (el primero es de la cursiva).
+// Devuelve -1 si no se cierra (entonces los símbolos quedan escritos tal cual, como en "2 * 3")
+function buscarCierre(texto, marca, desde) {
+    const simbolo = marca[0];
+    let i = desde;
+    while (i < texto.length) {
+        if (texto[i] === "\\") { i += 2; continue; }   // Símbolo escapado: no cuenta
+        if (texto[i] !== simbolo) { i++; continue; }
+        const racha = largoDeRacha(texto, i, simbolo);
+        // Racha más corta que la marca: es de otra marca de adentro (ej: una cursiva dentro de la negrita)
+        if (racha < marca.length) { i += racha; continue; }
+        // Racha justa o más larga: la marca de afuera cierra con los últimos símbolos de la racha
+        // (los primeros cierran las marcas de adentro). Nunca deja vacío el texto de adentro
+        const cierre = i + racha - marca.length;
+        if (cierre > desde) return cierre;
+        i += racha;
+    }
+    return -1;
+}
+
+// Agrega texto común: cada "\n" es un salto de renglón dentro del mismo párrafo
+function agregarTextoPlano(destino, texto) {
+    texto.split("\n").forEach((renglon, i) => {
+        if (i > 0) destino.appendChild(document.createElement("br"));
+        if (renglon) destino.appendChild(document.createTextNode(renglon));
+    });
+}
+
+// Lee las marcas de formato de un texto y las convierte en negrita, cursiva, etc. (se pueden anidar)
+function agregarConFormato(destino, texto) {
+    let pendiente = "";   // Texto común que todavía no se agregó
+    const volcar = () => {
+        agregarTextoPlano(destino, pendiente);
+        pendiente = "";
+    };
+    let i = 0;
+    while (i < texto.length) {
+        // "\" adelante de un símbolo: se escribe tal cual, sin dar formato
+        if (texto[i] === "\\" && i + 1 < texto.length) {
+            pendiente += texto[i + 1];
+            i += 2;
+            continue;
+        }
+        const formato = MARCAS_FORMATO.find(({ marca }) => texto.startsWith(marca, i));
+        // Una marca abre solo si lo que sigue no es un espacio (así "2 * 3" queda igual)
+        const despues = formato ? texto[i + formato.marca.length] : "";
+        if (formato && despues && !/\s/.test(despues)) {
+            const inicio = i + formato.marca.length;
+            const cierre = buscarCierre(texto, formato.marca, inicio);
+            if (cierre !== -1) {
+                volcar();
+                const elemento = document.createElement(formato.etiqueta);
+                agregarConFormato(elemento, texto.slice(inicio, cierre));
+                destino.appendChild(elemento);
+                i = cierre + formato.marca.length;
+                continue;
+            }
+        }
+        pendiente += texto[i];
+        i++;
+    }
+    volcar();
+}
+
+// Convierte un renglón de "parrafos" en su elemento: título, punto de lista, cita, separador, espacio o párrafo.
+// Devuelve { elemento } o, si es un punto de lista, { item, lista: "ul" | "ol", numero }
+function bloqueDeCarta(bloque) {
+    // Puede venir como texto solo o como { "texto": "...", "alinear": "centro" }
+    const esObjeto = bloque && typeof bloque === "object";
+    const texto = String(esObjeto ? bloque.texto || "" : bloque ?? "");
+    const alineacion = esObjeto ? ALINEACIONES[bloque.alinear] : "";
+    const conFormato = (etiqueta, clase, contenido) => {
+        const elemento = crearElemento(etiqueta, clase);
+        if (alineacion) elemento.classList.add(alineacion);
+        agregarConFormato(elemento, contenido);
+        return elemento;
+    };
+    let partes;
+
+    // Renglón vacío: un espacio entre párrafos
+    if (!texto.trim()) return { elemento: crearElemento("div", "carta-espacio") };
+    // "---": línea separadora
+    if (/^\s*-{3,}\s*$/.test(texto)) return { elemento: crearElemento("hr", "carta-separador") };
+    // "# ", "## ", "### ": títulos de adentro de la carta (h3, h4 y h5: el título de la carta es el h2)
+    if ((partes = texto.match(/^(#{1,3})\s+([\s\S]*)$/))) {
+        const nivel = partes[1].length;
+        return { elemento: conFormato(`h${nivel + 2}`, `carta-encabezado carta-encabezado--${nivel}`, partes[2]) };
+    }
+    // "> ": cita o frase destacada
+    if ((partes = texto.match(/^>\s?([\s\S]*)$/))) return { elemento: conFormato("blockquote", "carta-cita", partes[1]) };
+    // "- " o "* ": punto de una lista
+    if ((partes = texto.match(/^[-*]\s+([\s\S]*)$/))) return { item: conFormato("li", "carta-item", partes[1]), lista: "ul" };
+    // "1. " o "1) ": paso de una lista numerada (la lista arranca en el número del primero)
+    if ((partes = texto.match(/^(\d+)[.)]\s+([\s\S]*)$/))) {
+        return { item: conFormato("li", "carta-item", partes[2]), lista: "ol", numero: Number(partes[1]) };
+    }
+    return { elemento: conFormato("p", "carta-parrafo", texto) };
+}
+
+// Pone el título, los párrafos (con su formato) y la firma en la hoja.
 // Cada texto entra subiendo, un poquito después del anterior (los primeros 8; el resto, junto con el 8.º)
 function llenarCarta(carta) {
     const titulo = $("carta-titulo");
     const texto = $("carta-texto");
     const firma = $("carta-firma");
-    titulo.textContent = carta.titulo || "";
+    titulo.textContent = "";
+    agregarConFormato(titulo, String(carta.titulo || ""));   // (v1.7) El título también acepta formato
     texto.textContent = "";
     // "parrafos" es una lista; si viene un texto solo, se separa en párrafos por las líneas en blanco
     const parrafos = Array.isArray(carta.parrafos) ? carta.parrafos : String(carta.parrafos || carta.texto || "").split(/\n\s*\n/);
-    parrafos.forEach((parrafo) => texto.appendChild(crearElemento("p", "carta-parrafo", parrafo)));
-    firma.textContent = carta.firma || FIRMA_CARTA;
+    // (v1.7) Los puntos de lista seguidos van juntos en la misma lista
+    let lista = null;
+    parrafos.forEach((parrafo) => {
+        const bloque = bloqueDeCarta(parrafo);
+        if (!bloque.item) {
+            lista = null;
+            texto.appendChild(bloque.elemento);
+            return;
+        }
+        if (!lista || lista.tagName.toLowerCase() !== bloque.lista) {
+            lista = crearElemento(bloque.lista, "carta-lista");
+            if (bloque.numero && bloque.numero !== 1) lista.start = bloque.numero;
+            texto.appendChild(lista);
+        }
+        lista.appendChild(bloque.item);
+    });
+    // (v1.7) La firma es siempre la misma (FIRMA_CARTA): el CSS la deja fija abajo a la derecha de la hoja
+    firma.textContent = FIRMA_CARTA;
 
     [titulo, ...texto.children, firma].forEach((el, i) => {
         el.classList.remove("ya-entro");
@@ -2327,12 +2511,124 @@ function subirCarta(capa) {
     });
 }
 
+// ===== (v1.8) EL SELLO SE ROMPE A MANO =====
+// El sobre cerrado del carrusel ya no se abre tocándolo en cualquier parte: hay que tocar el sello.
+//  1. El sello se hunde un poquito bajo el dedo
+//  2. "Crac": se parte en pedazos (vibra en Android, salen chispitas) que se separan y se caen girando
+//  3. Mientras caen, sigue la animación de siempre (el sobre se agranda, se abre la solapa, sale la carta...)
+// El sobre queda sin sello (clase sobre--sello-roto). Con las animaciones apagadas, el sello solo desaparece.
+
+// Cuántos pedazos salen del sello roto
+const PEDAZOS_SELLO = 5;
+
+async function romperSello(sobre) {
+    const lacre = sobre.querySelector(".sobre-lacre");
+    if (!MOVIMIENTO_REDUCIDO && lacre) {
+        // Se mide antes de hundirlo: así los pedazos salen del tamaño real del sello
+        const rect = lacre.getBoundingClientRect();
+        await animarCuadros(lacre, [{ transform: "scale(1)" }, { transform: "scale(.86)" }], 110, "ease-out");
+        pedazosDeSello(rect, 0.86);
+        chispasDesde(rect, [leerVariable("--lacre"), leerVariable("--color-warning"), leerVariable("--color-blanco")], 6);
+    }
+    vibrar([14, 50, 22]);                       // "Crac" del sello: dos golpecitos (solo en Android)
+    sobre.classList.add("sobre--sello-roto");   // El sello de verdad se esconde: en su lugar están los pedazos
+    reiniciarPieza(lacre);
+    // Se lo ve partirse y empezar a caer antes de que el sobre se agrande
+    if (!MOVIMIENTO_REDUCIDO) await esperar(480);
+}
+
+// Pedazos del sello roto: copias del sello (rojo, con su corazón) recortadas en cuñas, con grietas en zigzag
+// que salen del punto del golpe. Encajan justo, así al principio se ve el sello entero; después se separan
+// un poquito ("crac"), salen cada uno para su lado y se caen girando hasta desaparecer.
+// Viven en la capa de partículas (por encima de todo: así no los corta el borde del carrusel).
+// "escalaInicial": arrancan hundidos como el sello apretado y vuelven a su tamaño al partirse.
+// RENDIMIENTO: el recorte (clip-path) es fijo; lo único que se anima es transform y opacidad
+function pedazosDeSello(rect, escalaInicial = 1) {
+    const capa = $("particulas");
+    if (!capa || !rect || !rect.width) return;
+    const tamano = (rect.width + rect.height) / 2;
+    const x0 = rect.left + rect.width / 2 - tamano / 2;
+    const y0 = rect.top + rect.height / 2 - tamano / 2;
+    const radianes = (grados) => (grados * Math.PI) / 180;
+    // Punto (en % del sello) a "radio" % de distancia de "desde", en la dirección "grados"
+    const puntoA = (desde, grados, radio) => ({
+        x: desde.x + Math.cos(radianes(grados)) * radio,
+        y: desde.y + Math.sin(radianes(grados)) * radio
+    });
+    const enTexto = (p) => `${p.x.toFixed(1)}% ${p.y.toFixed(1)}%`;
+    const centro = { x: 50, y: 50 };
+    // Donde se juntan las grietas: cerca del centro, apenas corrido (así no queda tan perfecto)
+    const golpe = { x: 50 + (Math.random() - 0.5) * 12, y: 50 + (Math.random() - 0.5) * 12 };
+    // Hacia dónde va cada grieta: repartidas parejo alrededor, con un poco de azar
+    const inicio = Math.random() * 360;
+    const angulos = Array.from({ length: PEDAZOS_SELLO }, (_, i) => inicio + (i * 360) / PEDAZOS_SELLO + (Math.random() - 0.5) * 22);
+    // Cada grieta: dos quiebres en zigzag y la punta bien afuera del sello (85 %: así cada cuña se lleva
+    // también su pedazo de borde y del labio 3D de abajo). Dos pedazos vecinos comparten la misma grieta
+    const grietas = angulos.map((angulo) => [
+        puntoA(golpe, angulo + (Math.random() - 0.5) * 30, 18),
+        puntoA(golpe, angulo + (Math.random() - 0.5) * 30, 36),
+        puntoA(centro, angulo, 85)
+    ]);
+
+    const pedazos = [];
+    const caidas = [];   // Promesas de las animaciones de los pedazos
+    for (let i = 0; i < PEDAZOS_SELLO; i++) {
+        const siguiente = (i + 1) % PEDAZOS_SELLO;
+        const anguloSiguiente = siguiente === 0 ? angulos[0] + 360 : angulos[siguiente];
+        const medio = (angulos[i] + anguloSiguiente) / 2;   // Para ese lado sale disparado el pedazo
+        // Contorno: del golpe por una grieta hasta afuera, el borde de afuera y vuelta por la grieta de al lado
+        const contorno = [golpe, ...grietas[i], puntoA(centro, medio, 85), ...[...grietas[siguiente]].reverse()];
+
+        const pedazo = crearElemento("span", "particula sello-pedazo");
+        pedazo.style.setProperty("--tamano-sello", `${tamano.toFixed(1)}px`);
+        pedazo.style.clipPath = `polygon(${contorno.map(enTexto).join(", ")})`;
+        pedazo.style.transformOrigin = enTexto(puntoA(golpe, medio, 30));   // Gira sobre su propio centro, no el del sello
+        pedazo.appendChild(icono("favorite"));
+        capa.appendChild(pedazo);
+        pedazos.push(pedazo);
+
+        // Recorrido: primero se separa un poquito del golpe ("crac"); después sale para su lado, sube apenas y cae
+        const dx = Math.cos(radianes(medio));
+        const dy = Math.sin(radianes(medio));
+        const separacion = 4 + Math.random() * 3;               // Píxeles que se abre la grieta
+        const vx = dx * (26 + Math.random() * 26);              // Cuánto se va para el costado
+        const vy = dy * 18 - 30 - Math.random() * 20;           // Saltito para arriba (negativo = sube)
+        const caida = 260 + Math.random() * 90;                 // Cuánto cae (crece al cuadrado: gravedad)
+        const giro = (dx >= 0 ? 1 : -1) * (90 + Math.random() * 150);
+        caidas.push(animar(pedazo, 1100, (t) => {
+            const crac = 1 - Math.pow(1 - Math.min(1, t / 0.14), 3);   // Primer 14 %: se parte (frena suave)
+            const vuelo = Math.max(0, (t - 0.14) / 0.86);               // Después: vuela y cae
+            const x = x0 + dx * separacion * crac + vx * vuelo;
+            const y = y0 + dy * separacion * crac + vy * vuelo + caida * vuelo * vuelo;
+            const escala = escalaInicial + (1 - escalaInicial) * crac;
+            const opacidad = vuelo < 0.6 ? 1 : 1 - (vuelo - 0.6) / 0.4;   // Se desvanece al final de la caída
+            return {
+                transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(giro * vuelo).toFixed(1)}deg) scale(${escala.toFixed(3)})`,
+                opacity: opacidad.toFixed(3)
+            };
+        }));
+    }
+    // RENDIMIENTO: se borran todos juntos, cuando terminó el último
+    Promise.allSettled(caidas).then(() => pedazos.forEach((pedazo) => pedazo.remove()));
+}
+
+// Se tocó el sobre cerrado pero no el sello: el sello da un saltito para mostrar dónde hay que tocar
+function senalarSello(sobre) {
+    pop(sobre.querySelector(".sobre-lacre"), 1.3, 450);
+}
+
 async function abrirCarta(sobreChico) {
     const dia = estadoRegalo.dia;
     const regalo = regaloDe(dia);
     if (!regalo.carta || !sobreChico || estadoCarta.abierta) return;
     const yaAbierta = sobreChico.classList.contains("sobre--abierto");
     Object.assign(estadoCarta, { abierta: true, ocupada: true, sobre: sobreChico });
+
+    // (v1.8) Sobre cerrado: primero se rompe el sello ahí mismo, en el carrusel (se tocó el sello), y recién
+    // después empieza lo de siempre (el sobre se agranda, se abre la solapa...). Mientras, estadoCarta ya está
+    // "abierta" y "ocupada": no se puede tocar dos veces ni cerrar el regalo, y lo de atrás queda quieto
+    $("regalo").inert = true;
+    if (!yaAbierta) await romperSello(sobreChico);
 
     const capa = $("carta");
     const hoja = $("carta-hoja");
@@ -2342,11 +2638,14 @@ async function abrirCarta(sobreChico) {
 
     limpiarCarta();
     sobre.classList.remove("sobre--escondido");             // (v1.6) El sobre grande se muestra recién ahora
+    sobre.classList.add("sobre--sello-roto");               // (v1.8) El sobre grande ya no tiene sello: se rompió en el carrusel
     if (yaAbierta) sobre.classList.add("sobre--abierto");   // El sobre grande también arranca abierto
-    llenarCarta(regalo.carta);
+    // (v1.7) La carta se lee de su .json. Casi siempre ya está bajada (se pide al armar el carrusel del día);
+    // si no, se espera acá (estadoCarta.ocupada sigue en true: no se puede cerrar ni tocar dos veces)
+    llenarCarta(await pedirCarta(regalo.carta));
     capa.classList.add("visible", "animando");              // "animando": no se desliza mientras se abre
     capa.setAttribute("aria-hidden", "false");
-    $("regalo").inert = true;   // Lo de atrás no se puede tocar ni enfocar mientras se lee la carta
+    // Lo de atrás no se puede tocar ni enfocar mientras se lee la carta ((v1.8) se bloquea arriba, desde el sello)
     // (v1.6) Alto del papel que se despliega (en una carta larga, el de la pantalla) y de cada doblez
     const altoPapel = medirPapel();
 
@@ -2379,11 +2678,11 @@ function asomadaDe(sobreChico, sobre, cartaChica) {
     return ((rCarta.top - rSobre.top) / rSobre.height) * sobre.offsetHeight - cartaChica.offsetTop;
 }
 
-// La animación completa del sobre (pasos 1 a 6 de arriba). "yaAbierta": se saltea el lacre y la solapa.
+// La animación completa del sobre (pasos 1 a 6 de arriba). "yaAbierta": se saltea la solapa.
+// (v1.8) El lacre ya no se rompe acá: se rompió antes, a mano, en el carrusel (ver romperSello)
 // "alto": alto del papel que se despliega (ver medirPapel)
 async function animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAbierta, alto) {
     const solapa = sobre.querySelector(".sobre-solapa");
-    const lacre = sobre.querySelector(".sobre-lacre");
 
     // Medidas del papel que se despliega (la carta escrita ya está en su lugar, invisible). Doblado en 3 mide
     // lo mismo de ancho y un tercio de alto: la carta de adentro del sobre tiene esa misma forma, achicada para
@@ -2411,17 +2710,9 @@ async function animacionSobre(sobreChico, sobre, cartaChica, pliegos, hoja, yaAb
     }));
     await esperar(80);
 
-    // 2) Solo la primera vez: se rompe el lacre (crece, chispitas y desaparece) y la solapa se abre hacia arriba.
+    // 2) Solo la primera vez: la solapa se abre hacia arriba ((v1.8) el sello ya se rompió en el carrusel).
     //    A mitad del giro (de canto) pasa atrás de la carta y toma el color de adentro del sobre
     if (!yaAbierta) {
-        chispasDesde(lacre.getBoundingClientRect(), [leerVariable("--lacre"), leerVariable("--color-warning"), leerVariable("--color-blanco")], 7);
-        vibrar([14, 50, 22]);   // "Crac" del lacre: dos golpecitos (solo en Android)
-        animarCuadros(lacre, [
-            { transform: "scale(1)", opacity: 1 },
-            { transform: "scale(1.25)", opacity: 1, offset: 0.35 },
-            { transform: "scale(0)", opacity: 0 }
-        ], 380, "ease-in");
-        await esperar(180);
         await animarCuadros(solapa, [
             { transform: "perspective(800px) rotateX(0deg)" },
             { transform: "perspective(800px) rotateX(90deg)" }
@@ -2606,7 +2897,7 @@ function limpiarCarta() {
     const sobre = $("carta-sobre");
     const pliegos = $("pliegos");
     const ayuda = $("carta-ayuda");
-    sobre.classList.remove("sobre--abierto");
+    sobre.classList.remove("sobre--abierto", "sobre--sello-roto");   // (v1.8) "sello-roto": lo vuelve a poner abrirCarta
     sobre.classList.add("sobre--escondido");
     $("carta").classList.remove("animando");
     [

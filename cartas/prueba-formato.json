@@ -1,0 +1,24 @@
+{
+    "titulo": "Carta con formato (de prueba)",
+    "parrafos": [
+        "Esta carta muestra **todo** lo que se puede escribir: **negrita**, *cursiva*, __subrayado__, ~~tachado~~ y ==remarcado==.",
+        "También se pueden mezclar: **negrita con *cursiva* adentro**, ==remarcado con **negrita**== y ***negrita y cursiva a la vez***.",
+        "# Un título grande",
+        "Un renglón\ny otro renglón en el mismo párrafo.",
+        "## Un título mediano",
+        "- Una lista con puntitos",
+        "- Otro punto con *cursiva*",
+        "- Y otro más",
+        "### Un título chiquito",
+        "1. Una lista numerada",
+        "2. Segundo paso",
+        "3. Tercer paso",
+        "> Una cita o una frase destacada, con una rayita al costado.",
+        "",
+        "Arriba hay un renglón vacío (un espacio). Abajo, una línea separadora:",
+        "---",
+        { "texto": "Este párrafo va **centrado**.", "alinear": "centro" },
+        { "texto": "Y este, a la derecha.", "alinear": "derecha" },
+        "Para escribir un asterisco suelto sin que cambie el formato: \\*así\\*. Y 2 * 3 = 6 queda igual."
+    ]
+}

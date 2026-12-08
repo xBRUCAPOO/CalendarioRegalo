@@ -193,6 +193,10 @@
     --tinta-suave: #7A7165;            /* Fecha de las fotos */
     --tinta-titulo: #6B6556;           /* "Descripción" en el dorso de las fotos */
     --tinta-borde: #3A342C;            /* Borde del botón "Voltear" */
+    /* (v1.7) Formato de las cartas */
+    --resaltador: rgba(255, 214, 92, .6);         /* ==Remarcado==: amarillo de resaltador, translúcido */
+    --carta-cita-borde: rgba(224, 52, 74, .45);   /* Rayita al costado de las citas (rojo del lacre, suave) */
+    --carta-separador: rgba(120, 98, 60, .3);     /* Línea separadora "---" */
     --foto-fondo: #1A1714;             /* Fondo de la foto mientras carga */
     --foto-borde: rgba(0, 0, 0, .12);
     /* (v1.6) Se sacaron los colores de la cinta rosa de arriba de las fotos: la cinta ya no está */
@@ -717,6 +721,7 @@ body.bienvenida .pie {
 .anuncio,
 .aviso,
 .carta-titulo,
+.carta-encabezado,
 .polaroid-titulo,
 .sobre-etiqueta {
     text-wrap: balance;
@@ -724,6 +729,8 @@ body.bienvenida .pie {
 
 .bienvenida-texto,
 .carta-parrafo,
+.carta-cita,
+.carta-item,
 .polaroid-descripcion {
     text-wrap: pretty;
 }
@@ -1778,7 +1785,8 @@ body.bienvenida .pie {
 /* ---------- Sobre de la carta (el del carrusel y el grande de la animación) ---------- */
 
 /* Diapositiva de la carta: lugar arriba para la solapa cuando queda abierta (apunta hacia arriba).
-   Toda la diapositiva abre la carta (el sobre, la solapa, la carta asomada y el texto de abajo) */
+   (v1.8) Cerrado, el sobre se abre solo tocando el sello (tocar otra parte hace saltar el sello para mostrarlo);
+   ya leída, toda la diapositiva abre la carta (el sobre, la solapa, la carta asomada y el texto de abajo) */
 .diapositiva--carta .pieza {
     padding-top: calc(var(--ancho-diapositiva) * .36);
     cursor: pointer;
@@ -1882,6 +1890,32 @@ body.bienvenida .pie {
     font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
+/* (v1.8) Zona de toque invisible un poco más grande que el sello: así se acierta fácil con el dedo */
+.sobre-lacre::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    border-radius: 50%;
+}
+
+/* (v1.8) Sello roto (se rompió a mano al tocarlo): el sello se esconde; en su lugar caen sus pedazos */
+.sobre--sello-roto .sobre-lacre {
+    visibility: hidden;
+}
+
+/* (v1.8) El sello del sobre cerrado late cada tanto, como su corazón: muestra que hay que tocarlo a él.
+   Late entre los meneos del sobre. Solo "scale" (no transform): no se pisa con el saltito ni con el
+   hundirse de script.js, y lo mueve la placa de video */
+.diapositiva.activa .sobre:not(.sobre--abierto):not(.sobre--sello-roto) .sobre-lacre {
+    animation: latir-sello 3.2s ease-in-out 1s infinite;
+}
+
+@keyframes latir-sello {
+    0%, 30%, 40%, 50%, 100% { scale: 1; }
+    35%                     { scale: 1.14; }
+    45%                     { scale: 1.1; }
+}
+
 /* Abierto: la solapa queda hacia arriba (se ve su lado de adentro) y detrás de la carta; el lacre ya no está */
 .sobre--abierto .sobre-solapa {
     z-index: 0;
@@ -1905,8 +1939,9 @@ body.bienvenida .pie {
     visibility: hidden;
 }
 
-/* El sobre cerrado del centro se menea cada tanto: invita a tocarlo (solo rotate: lo mueve la placa de video) */
-.diapositiva.activa .sobre:not(.sobre--abierto) {
+/* El sobre cerrado del centro se menea cada tanto: invita a tocarlo (solo rotate: lo mueve la placa de video).
+   (v1.8) Deja de menearse en cuanto se rompe el sello */
+.diapositiva.activa .sobre:not(.sobre--abierto):not(.sobre--sello-roto) {
     animation: menear-sobre 3.2s ease-in-out 1s infinite;
 }
 
@@ -2267,6 +2302,9 @@ body.bienvenida .pie {
     box-shadow: 0 22px 50px var(--papel-sombra), inset 0 0 60px var(--papel-borde);
     color: var(--tinta);
     font-family: var(--fuente-escrita);    /* Letra "a mano" */
+    /* (v1.7) Columna: así la firma (margin-top auto) queda siempre fija abajo de todo, aunque la carta sea corta */
+    display: flex;
+    flex-direction: column;
     opacity: 0;
     visibility: hidden;
     transition: opacity .25s ease, visibility 0s linear .25s;
@@ -2304,9 +2342,118 @@ body.bienvenida .pie {
     line-height: 1.75;
 }
 
-/* Firma a la derecha: "Siempre tuyo:" más chico y "Bruu" en negrita abajo */
+/* (v1.7) Formato de las cartas (lo arma script.js a partir de las marcas del .json: **, *, __, ~~, ==, #, -, >, ---) */
+.carta-texto strong {
+    font-weight: 700;
+}
+
+.carta-texto em {
+    font-style: italic;                    /* Playpen Sans no tiene cursiva: el navegador la inclina */
+}
+
+.carta-texto u {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: .2em;           /* Más abajo: no pisa las letras con cola (g, p, y) */
+}
+
+.carta-texto s {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+}
+
+/* Remarcado: como un resaltador sobre el papel (si ocupa dos renglones, cada uno tiene su punta redondeada) */
+.carta-texto mark {
+    padding: 0 .15em;
+    border-radius: .25em;
+    background: var(--resaltador);
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Títulos de adentro de la carta: # grande, ## mediano, ### chiquito */
+.carta-encabezado {
+    margin: 1.3rem 0 .6rem;
+    font-family: var(--fuente-escrita);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--tinta);
+}
+
+.carta-encabezado--1 {
+    font-size: 1.2rem;
+}
+
+.carta-encabezado--2 {
+    font-size: 1.07rem;
+}
+
+.carta-encabezado--3 {
+    font-size: .95rem;
+}
+
+/* Listas con puntitos o numeradas */
+.carta-lista {
+    margin: 0 0 .9rem;
+    padding-left: 1.4rem;
+}
+
+.carta-item {
+    font-size: .95rem;
+    line-height: 1.75;
+}
+
+.carta-item::marker {
+    font-weight: 700;
+}
+
+/* Cita o frase destacada: rayita roja al costado */
+.carta-cita {
+    margin: 0 0 .9rem;
+    padding: .1rem 0 .1rem .9rem;
+    border-left: 3px solid var(--carta-cita-borde);
+    font-size: .95rem;
+    line-height: 1.75;
+}
+
+/* "---": línea separadora suave */
+.carta-separador {
+    width: 40%;
+    margin: .6rem auto 1.4rem;
+    border: 0;
+    border-top: 1.5px solid var(--carta-separador);
+}
+
+/* Renglón vacío: un espacio del alto de la separación entre párrafos */
+.carta-espacio {
+    height: .9rem;
+}
+
+/* Alineación pedida con { "texto": "...", "alinear": "..." } */
+.carta-centro {
+    text-align: center;
+}
+
+.carta-derecha {
+    text-align: right;
+}
+
+.carta-justificado {
+    text-align: justify;
+}
+
+/* El primer bloque no suma margen arriba (ya está el del título de la carta) */
+.carta-texto > :first-child {
+    margin-top: 0;
+}
+
+/* Firma a la derecha: "Siempre tuyo:" más chico y "Bruu" en negrita abajo.
+   (v1.7) margin-top auto: en la hoja (que es una columna) empuja la firma abajo de todo, así queda siempre
+   fija abajo a la derecha aunque la carta sea corta. El padding-top es la separación mínima con el texto */
 .carta-firma {
-    margin: 1.4rem 0 0;
+    margin: auto 0 0;
+    padding-top: 1.4rem;
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.5;
@@ -2605,6 +2752,25 @@ body.bienvenida .pie {
     width: 9px;
     height: 15px;
     border-radius: 2px;
+}
+
+/* (v1.8) Pedazo del sello roto: una copia del sello (mismo rojo, labio 3D y corazón) que script.js recorta
+   en forma de cuña (clip-path) y deja caer. "--tamano-sello" lo pone script.js: lo que mide el sello en pantalla */
+.sello-pedazo {
+    width: var(--tamano-sello);
+    height: var(--tamano-sello);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--lacre);
+    box-shadow: 0 3px 0 var(--lacre-oscuro);
+    color: var(--color-blanco);
+}
+
+.sello-pedazo .material-symbols-rounded {
+    font-size: calc(var(--tamano-sello) * .5);   /* Igual que en el sello: el corazón mide la mitad */
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
 /* Humito de las velas al soplarlas */
