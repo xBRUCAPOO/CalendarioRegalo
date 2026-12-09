@@ -125,6 +125,17 @@ const CARTAS_PRUEBA = [
     "cartas/prueba-formato.json"  // Todos los formatos
 ];
 
+// (v1.9) FOTOS DE VERDAD: cada una con el título y la descripción de su .md (carpeta "fotos")
+// La fecha sale de la propia foto (el día que empezó el chat)
+// La descripción es la versión larga del .md (cada "\n\n" deja un renglón en blanco entre párrafos)
+const FOTO_PRIMEROS_MENSAJES = {
+    imagen: "fotos/Foto1.jpeg",
+    alt: "Captura de nuestro primer chat: \"Buenas tardes Mely, como andas?\"",
+    titulo: "Nuestros primeros mensajes",
+    fecha: "3 jul 2026",
+    descripcion: "Este día es el comienzo de un mes muy importante, el mes de tu cumpleaños.\nY qué mejor momento para recordar otro comienzo importante, MUY importante, el comienzo de lo nuestro, nuestros primeros mensajes.\n\nTodo lo importante tiene un comienzo. Y este fue el nuestro.\n\nAquel día no éramos capaces de pensar todo lo que vendría después, ni cuántos recuerdos nos esperaban, ninguno tenía confianza a que esto fuera a funcionar. Pero hoy puedo mirar esta foto y reconocer el inicio de algo que jamás quisiera perder.\n\nComienza un mes muy especial, y quería recordándote que también hay un comienzo, un momento y unas simples palabras que siempre van a ser especiales para mí.\n\nGRACIAS POR TODO MI NIÑA❤️"
+};
+
 // Atajo para elegir fotos de prueba por número: fotosPrueba(0, 2) = la 1.ª y la 3.ª foto
 function fotosPrueba(...indices) {
     return indices.map((i) => FOTOS_PRUEBA[i]);
@@ -137,7 +148,7 @@ function fotosPrueba(...indices) {
 // PRUEBA: por ahora todos los días tienen fotos y cartas de ejemplo, repartidas para probar
 // todas las combinaciones (solo carta, solo fotos, una foto, muchas fotos, carta larga, etc.)
 const REGALOS = [
-    /* 01 */ { texto: "", carta: CARTAS_PRUEBA[5], fotos: fotosPrueba(0) },   // Carta con todos los formatos
+    /* 01 */ { texto: "", carta: null, fotos: [FOTO_PRIMEROS_MENSAJES] },   // (v1.9) Foto real; la carta sigue siendo la de prueba con todos los formatos
     /* 02 */ { texto: "", carta: null, fotos: fotosPrueba(1, 2, 3) },
     /* 03 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: [] },
     /* 04 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(2, 0) },
