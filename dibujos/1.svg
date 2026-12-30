@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="360" height="360">
+  <!-- Sticker 1 (v2): gatito calcado de prueba-1.png (línea negra abierta, ojazos con aro blanco, rayitas grises, cachetes rosas, babero abajo), dibujado "a mano" -->
+  <defs>
+    <!-- Tiembla el trazo: ruido que desplaza el dibujo para que nada salga recto -->
+    <filter id="trazo" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="7" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Lápiz de color (cachetes y rayitas): mismo temblor + grano que deja ver el papel -->
+    <filter id="lapiz" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="11" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="14" xChannelSelector="R" yChannelSelector="G" result="movido"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="4" result="grano"/>
+      <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.35" result="granoAlfa"/>
+      <feComposite in="movido" in2="granoAlfa" operator="in"/>
+    </filter>
+    <!-- Trazos del contorno (se dibujan dos veces: una gruesa y otra fina corrida) -->
+    <g id="contorno">
+      <!-- borde de arriba: oreja izquierda, frente con muesca, oreja derecha -->
+      <path d="M 64 246 C 48 190 42 128 80 96 C 118 66 180 84 246 126 C 310 116 390 120 440 136 L 502 160 C 540 122 598 84 660 98 C 704 118 696 190 668 232 C 656 254 650 272 653 290"/>
+      <!-- línea de la mejilla izquierda y derecha hacia el babero -->
+      <path d="M 106 488 C 140 526 188 546 214 558"/>
+      <path d="M 602 500 C 562 536 502 562 452 582"/>
+      <!-- babero / patitas de abajo -->
+      <path d="M 207 556 L 240 642 L 268 674 L 300 640 L 330 656 L 358 640 L 386 669 L 422 624 L 450 580"/>
+      <path d="M 232 574 L 300 592 L 332 602 L 368 586 L 446 576"/>
+      <path d="M 262 604 L 274 640 M 384 610 L 376 650"/>
+    </g>
+  </defs>
+
+  <!-- RAYITAS GRISES de la frente (lápiz, finas arriba y más gruesas abajo) -->
+  <g filter="url(#lapiz)" fill="#bdbdc4">
+    <path d="M 272 152 Q 290 150 292 160 Q 282 190 268 220 Q 260 222 258 214 Q 268 184 272 152 Z"/>
+    <path d="M 338 150 Q 356 146 362 156 Q 362 190 358 220 Q 346 222 342 214 Q 342 184 338 150 Z"/>
+    <path d="M 400 152 Q 418 150 426 162 Q 432 190 430 216 Q 420 220 414 212 Q 408 184 400 152 Z"/>
+  </g>
+
+  <!-- CACHETES rosas (lápiz de color, corridos un poquito) -->
+  <g filter="url(#lapiz)" fill="#f59ea8">
+    <ellipse cx="82" cy="466" rx="36" ry="20" transform="rotate(8 82 466)"/>
+    <ellipse cx="632" cy="490" rx="38" ry="20" transform="rotate(-4 632 490)"/>
+  </g>
+
+  <!-- OJOS: tinta negra con aro blanco y brillito -->
+  <g filter="url(#trazo)">
+    <ellipse cx="190" cy="388" rx="112" ry="104" fill="#0c0c10" transform="rotate(15 190 388)"/>
+    <ellipse cx="530" cy="408" rx="112" ry="100" fill="#0c0c10" transform="rotate(-12 530 408)"/>
+    <ellipse cx="165" cy="352" rx="57" ry="49" fill="#ffffff" transform="rotate(-10 165 352)"/>
+    <ellipse cx="522" cy="362" rx="59" ry="42" fill="#ffffff" transform="rotate(-12 522 362)"/>
+    <rect x="226" y="446" width="26" height="30" rx="6" fill="#ffffff"/>
+    <rect x="508" y="456" width="26" height="30" rx="6" fill="#ffffff"/>
+  </g>
+
+  <!-- CONTORNO: tinta negra, dos pasadas (la segunda más fina y corrida) -->
+  <g filter="url(#trazo)" fill="none" stroke="#0c0c10" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#contorno" stroke-width="20"/>
+    <use href="#contorno" stroke-width="7" opacity=".7" transform="translate(7 -6) rotate(.8 360 360)"/>
+  </g>
+</svg>

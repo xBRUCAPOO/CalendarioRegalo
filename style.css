@@ -1776,10 +1776,33 @@ body.bienvenida .pie {
     font-size: .92rem;
     line-height: 1.6;
     color: var(--tinta);
-    white-space: pre-line;                 /* Respeta los saltos de línea ("
-") de la descripción */
     scrollbar-width: thin;
     scrollbar-color: var(--papel-borde-fuerte) var(--transparente);
+}
+
+/* ---------- (v1.12) Lo escrito en los .md: cartas y textos de las fotos ---------- */
+
+/* Se muestra TAL CUAL está en el archivo: pre-wrap respeta sangrías, tabulaciones y espacios de más, y si un
+   renglón no entra, sigue abajo. break-word: una palabra larguísima (un link) no se sale del papel */
+.carta-titulo,
+.carta-texto,
+.polaroid-titulo,
+.polaroid-descripcion {
+    white-space: pre-wrap;
+    tab-size: 8;
+    overflow-wrap: break-word;
+}
+
+/* Dentro del marco de la foto, los renglones usan la letra de la descripción (más chica que la de la carta) */
+.polaroid-descripcion .carta-parrafo,
+.polaroid-descripcion .carta-item,
+.polaroid-descripcion .carta-cita {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.polaroid-descripcion .carta-espacio {
+    height: 1.6em;                         /* Un renglón en blanco del alto de los de al lado */
 }
 
 /* ---------- Sobre de la carta (el del carrusel y el grande de la animación) ---------- */
@@ -2337,33 +2360,34 @@ body.bienvenida .pie {
 }
 
 .carta-parrafo {
-    margin: 0 0 .9rem;
+    margin: 0;                             /* (v1.12) Sin margen propio: el espacio lo ponen los renglones vacíos */
     font-size: .95rem;
     line-height: 1.75;
 }
 
-/* (v1.7) Formato de las cartas (lo arma script.js a partir de las marcas del .json: **, *, __, ~~, ==, #, -, >, ---) */
-.carta-texto strong {
+/* (v1.7) Formato de las cartas y fotos (lo arma script.js a partir de las marcas del .md: **, *, __, ~~, ==, #, -, >, ---).
+   (v1.12) :is(...) lo aplica igual en la carta, en la descripción de las fotos y en los títulos */
+:is(.carta-titulo, .carta-texto, .polaroid-titulo, .polaroid-descripcion) strong {
     font-weight: 700;
 }
 
-.carta-texto em {
+:is(.carta-titulo, .carta-texto, .polaroid-titulo, .polaroid-descripcion) em {
     font-style: italic;                    /* Playpen Sans no tiene cursiva: el navegador la inclina */
 }
 
-.carta-texto u {
+:is(.carta-titulo, .carta-texto, .polaroid-titulo, .polaroid-descripcion) u {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: .2em;           /* Más abajo: no pisa las letras con cola (g, p, y) */
 }
 
-.carta-texto s {
+:is(.carta-titulo, .carta-texto, .polaroid-titulo, .polaroid-descripcion) s {
     text-decoration: line-through;
     text-decoration-thickness: 1.5px;
 }
 
 /* Remarcado: como un resaltador sobre el papel (si ocupa dos renglones, cada uno tiene su punta redondeada) */
-.carta-texto mark {
+:is(.carta-titulo, .carta-texto, .polaroid-titulo, .polaroid-descripcion) mark {
     padding: 0 .15em;
     border-radius: .25em;
     background: var(--resaltador);
@@ -2374,7 +2398,7 @@ body.bienvenida .pie {
 
 /* Títulos de adentro de la carta: # grande, ## mediano, ### chiquito */
 .carta-encabezado {
-    margin: 1.3rem 0 .6rem;
+    margin: .2rem 0;                       /* (v1.12) Casi sin margen: el aire lo dan los renglones vacíos */
     font-family: var(--fuente-escrita);
     font-weight: 700;
     line-height: 1.35;
@@ -2393,24 +2417,28 @@ body.bienvenida .pie {
     font-size: .95rem;
 }
 
-/* Listas con puntitos o numeradas */
-.carta-lista {
-    margin: 0 0 .9rem;
-    padding-left: 1.4rem;
-}
-
+/* Listas: (v1.12) cada punto es la marca (con la sangría que tenga) al lado del texto; si el texto ocupa dos
+   renglones, el segundo queda alineado con el primero */
 .carta-item {
+    display: flex;
     font-size: .95rem;
     line-height: 1.75;
 }
 
-.carta-item::marker {
+.carta-item-marca {
+    flex: none;
+    white-space: pre;
     font-weight: 700;
+}
+
+.carta-item-texto {
+    flex: 1;
+    min-width: 0;
 }
 
 /* Cita o frase destacada: rayita roja al costado */
 .carta-cita {
-    margin: 0 0 .9rem;
+    margin: 0;
     padding: .1rem 0 .1rem .9rem;
     border-left: 3px solid var(--carta-cita-borde);
     font-size: .95rem;
@@ -2420,17 +2448,17 @@ body.bienvenida .pie {
 /* "---": línea separadora suave */
 .carta-separador {
     width: 40%;
-    margin: .6rem auto 1.4rem;
+    margin: .8rem auto;
     border: 0;
     border-top: 1.5px solid var(--carta-separador);
 }
 
-/* Renglón vacío: un espacio del alto de la separación entre párrafos */
+/* Renglón vacío: (v1.12) mide lo mismo que un renglón escrito (.95rem × 1.75), como en el .md */
 .carta-espacio {
-    height: .9rem;
+    height: 1.66rem;
 }
 
-/* Alineación pedida con { "texto": "...", "alinear": "..." } */
+/* Alineación pedida con "-> texto <-", "-> texto ->" o "<- texto ->" */
 .carta-centro {
     text-align: center;
 }
@@ -2446,6 +2474,22 @@ body.bienvenida .pie {
 /* El primer bloque no suma margen arriba (ya está el del título de la carta) */
 .carta-texto > :first-child {
     margin-top: 0;
+}
+
+/* (v1.10) Dibujo de la carta ("# DIBUJO" en carta.md): centrado debajo del texto, arriba de la firma.
+   Es un SVG dibujado a mano con sus propios colores (no lee el :root). Mide la mitad del ancho de la hoja, con tope */
+.carta-dibujo {
+    display: flex;
+    justify-content: center;
+    margin: 1.2rem 0 0;
+}
+
+.carta-dibujo img {
+    width: min(55%, 13rem);
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
 }
 
 /* Firma a la derecha: "Siempre tuyo:" más chico y "Bruu" en negrita abajo.

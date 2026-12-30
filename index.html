@@ -8,6 +8,24 @@
     <meta name="theme-color" id="color-tema" content="">
     <title>Febrero · Para Mi Picas</title>
 
+    <!-- (v1.11) VISTA PREVIA AL COMPARTIR EL LINK (WhatsApp, Telegram, etc.): título, texto e imagen de 1200×630.
+         La imagen es compartir/vista-previa.jpg (se diseña en compartir/vista-previa.html). WhatsApp pide la dirección
+         completa (con https://) y no acepta SVG. Si el sitio cambia de dirección, hay que cambiarla acá.
+         WhatsApp guarda la vista previa un buen rato: si se cambia la imagen, agregar "?v=2" al final de la ruta -->
+    <meta name="description" content="Un calendario con una sorpresa para cada día de febrero.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Calendario de regalos">
+    <meta property="og:title" content="Para Melany ♠️">
+    <meta property="og:description" content="Una sorpresa para cada día de febrero.">
+    <meta property="og:url" content="https://xbrucapoo.github.io/CalendarioRegalo/">
+    <meta property="og:image" content="https://xbrucapoo.github.io/CalendarioRegalo/compartir/vista-previa.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Para Melany ♠️: un calendario de regalos para febrero, con un gatito dibujado a mano sobre una hoja con lacre">
+    <meta name="twitter:card" content="summary_large_image">
+
     <!-- Tipografías de Google Fonts (cada una es una variable en el :root de style.css):
          - Las 3 de la interfaz son las mismas del proyecto anterior (así el calendario se siente parte del mismo regalo)
          - Playpen Sans es solo para lo "escrito a mano": las cartas y los textos sobre las fotos -->
@@ -23,8 +41,8 @@
          en el calendario). Se sacó close: era del botón "Cerrar carta", que ya no está -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=air,arrow_forward,cake,check,chevron_left,chevron_right,edit_note,favorite,flip_to_front,lock,mail,redeem,restart_alt,science,undo&display=block" rel="stylesheet">
 
-    <!-- "?v=10" cambia en cada versión: obliga al celular a bajar el CSS nuevo en vez de usar el guardado -->
-    <link rel="stylesheet" href="style.css?v=10">
+    <!-- "?v=13" cambia en cada versión: obliga al celular a bajar el CSS nuevo en vez de usar el guardado -->
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 
 <!-- "bienvenida" frena la aparición de la página hasta que se toque "Continuar" en la ventana inicial.
@@ -109,9 +127,9 @@
 
         <!-- Versión y fecha: cambian cada vez que se modifica este archivo -->
         <footer class="pie">
-            <span>v1.9</span>
+            <span>v1.12</span>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-09">09/12/2026</time>
+            <time datetime="2026-12-30">30/12/2026</time>
         </footer>
     </div>
 
@@ -136,7 +154,7 @@
             <div class="regalo-zona" id="regalo-zona">
                 <div class="regalo-escenario" id="regalo-escenario">
                     <div class="rayos" id="rayos" aria-hidden="true"></div>
-                    <!-- Sorpresa de reserva: solo sale si un día no tiene ni carta ni fotos (ver REGALOS en script.js) -->
+                    <!-- Sorpresa de reserva: solo sale si un día no tiene ni carta ni fotos (carpeta "dias") -->
                     <div class="regalo-sorpresa" id="regalo-sorpresa">
                         <img class="regalo-imagen" id="regalo-imagen" alt="">
                     </div>
@@ -150,7 +168,7 @@
                 </div>
 
                 <!-- Carrusel del día: primero el sobre con la carta (si hay) y después las fotos.
-                     Se pasa de una a otra deslizando de costado; lo llena script.js a partir de REGALOS -->
+                     Se pasa de una a otra deslizando de costado; lo llena script.js con lo de contenido.js -->
                 <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Regalos del día"></div>
 
                 <!-- Flechas para pasar de foto con el mouse (solo en la compu: en el celular se desliza con el dedo) -->
@@ -189,8 +207,8 @@
          sale la carta doblada en 3, viaja al centro, se despliega (primero arriba, después abajo)
          y recién ahí aparece la carta escrita. El lacre y la solapa se abren UNA sola vez: después el sobre
          queda abierto y solo sale la carta. Se cierra tocando afuera de la hoja (o con Escape): se vuelve a
-         doblar, entra al sobre y el sobre vuelve al carrusel. El texto lo pone script.js (ver REGALOS en script.js).
-         (v1.7) Cada carta es un archivo .json de la carpeta "cartas" y puede tener formato (negrita, cursiva,
+         doblar, entra al sobre y el sobre vuelve al carrusel. El texto lo pone script.js (sale de contenido.js).
+         (v1.12) Cada carta es el "carta.md" de la carpeta de su día y puede tener formato (negrita, cursiva,
          subrayado, tachado, remarcado, títulos, listas, citas...). La firma queda siempre fija abajo a la derecha
          (v1.6) Si la carta es larga, la hoja se alarga hasta que entre todo el texto y se desliza la carta entera
          (toda esta sección), como una página de Word -->
@@ -248,8 +266,11 @@
         </div>
     </div>
 
-    <!-- "?v=10": igual que el CSS, fuerza a bajar el script de esta versión -->
-    <script src="script.js?v=10"></script>
+    <!-- (v1.12) Cartas y fotos de cada día. Lo genera armar.bat desde la carpeta "dias" (no editarlo a mano);
+         la herramienta le cambia el "?v=" y sube la versión del pie cuando cambia el contenido -->
+    <script src="contenido.js?v=d82deaf7"></script>
+    <!-- "?v=13": igual que el CSS, fuerza a bajar el script de esta versión -->
+    <script src="script.js?v=13"></script>
 </body>
 
 </html>

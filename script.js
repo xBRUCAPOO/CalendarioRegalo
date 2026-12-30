@@ -53,130 +53,14 @@ const ETIQUETA_SOBRE = "Tocá el sello para abrirla";
 const ETIQUETA_SOBRE_LEIDO = "Volver a leer";
 
 // ============================================
-// PRUEBA: FOTOS Y CARTAS DE EJEMPLO (reemplazar por las de verdad)
-// Las fotos son dibujos de la carpeta "fotos". Las cartas son los .json de prueba de la carpeta "cartas"
-// (las de verdad van a salir de los .docx, una por archivo).
+// CONTENIDO: cartas y fotos de cada día
+// (v1.12) Ya no se escribe acá: está en la carpeta "dias" (una carpeta por día, con archivos .md y fotos).
+// herramienta/armar.js (doble clic en armar.bat) lo junta en contenido.js, que se carga antes que este archivo.
+// La guía está en README.md. Cada día queda así:
+//   { texto, carta: { titulo, texto, dibujo } o null, fotos: [{ imagen, alt, titulo, fecha, descripcion }] }
 // ============================================
-
-// ✏️ Cada foto lleva:
-//   imagen: archivo (ej: "fotos/playa.jpg"). Conviene achicarlas a ~1200 px de ancho para que carguen rápido
-//   alt: qué se ve en la foto (lo leen los lectores de pantalla)
-//   titulo y fecha: lo que va escrito abajo del marco (la fecha es texto libre, ej: "3 dic 2026")
-//   descripcion: lo que se lee al darla vuelta ("\n" = salto de línea)
-const FOTOS_PRUEBA = [
-    {
-        imagen: "fotos/prueba-1.svg",
-        alt: "Noche estrellada con luna sobre unas montañas",
-        titulo: "Noche de estrellas",
-        fecha: "3 dic 2026",
-        descripcion: "Foto de prueba.\nAcá va lo que quieras contar de esta foto: dónde estaban, qué pasó ese día o por qué te gusta tanto."
-    },
-    {
-        imagen: "fotos/prueba-2.svg",
-        alt: "Atardecer sobre el mar",
-        titulo: "Atardecer en la costa",
-        fecha: "14 ene 2026",
-        descripcion: "Otra descripción de prueba. Si el texto es largo, se puede deslizar hacia abajo dentro del marco sin que se corte nada. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    },
-    {
-        imagen: "fotos/prueba-3.svg",
-        alt: "Un corazón rojo sobre fondo verde",
-        titulo: "Nuestro rincón",
-        fecha: "28 mar 2026",
-        descripcion: "Descripción cortita de prueba."
-    },
-    {
-        imagen: "fotos/prueba-4.svg",
-        alt: "Montañas nevadas con cielo violeta",
-        titulo: "Un día cualquiera (que no fue cualquiera)",
-        fecha: "9 jul 2026",
-        descripcion: "Esta foto de prueba es vertical y el título es largo: sirve para ver que el marco se acomoda bien."
-    }
-];
-
-// (v1.7) CADA CARTA ES UN ARCHIVO .json APARTE, en la carpeta "cartas" (ej: "cartas/dia-01.json").
-// En REGALOS, "carta" es la ruta de su archivo. Se baja recién cuando se abre el regalo de ese día.
-// ✏️ Formato de cada archivo (la firma NO va: es FIRMA_CARTA, igual para todas y siempre abajo a la derecha):
-//   {
-//       "titulo": "Hoy pensé en vos",
-//       "parrafos": [
-//           "Un párrafo con **negrita**, *cursiva*, __subrayado__, ~~tachado~~ y ==remarcado==.",
-//           "# Título grande",  "## Título mediano",  "### Título chiquito",
-//           "- Un punto de una lista",  "1. Un paso de una lista numerada",
-//           "> Una cita o frase destacada",
-//           "---",  ← línea separadora
-//           "",     ← renglón vacío (un espacio)
-//           "Dos renglones\nen el mismo párrafo",
-//           { "texto": "Un párrafo centrado", "alinear": "centro" }   ← "centro", "derecha" o "justificado"
-//       ]
-//   }
-//   - Los formatos se pueden mezclar: "**negrita con *cursiva* adentro**" o "***las dos a la vez***"
-//   - Para escribir un símbolo tal cual (sin que cambie el formato), se le pone una barra \ adelante.
-//     En el .json la barra se escribe doble (el .json también la usa): "\\*así\\*" se ve como *así*
-//   - En el .json las comillas dobles del texto se escriben \" y los saltos de renglón \n
-
-// PRUEBA: "prueba-formato.json" muestra todos los formatos juntos
-const CARTAS_PRUEBA = [
-    "cartas/prueba-1.json",
-    "cartas/prueba-2.json",
-    "cartas/prueba-3.json",       // Carta larga
-    "cartas/prueba-4.json",       // Carta corta
-    "cartas/prueba-5.json",
-    "cartas/prueba-formato.json"  // Todos los formatos
-];
-
-// (v1.9) FOTOS DE VERDAD: cada una con el título y la descripción de su .md (carpeta "fotos")
-// La fecha sale de la propia foto (el día que empezó el chat)
-// La descripción es la versión larga del .md (cada "\n\n" deja un renglón en blanco entre párrafos)
-const FOTO_PRIMEROS_MENSAJES = {
-    imagen: "fotos/Foto1.jpeg",
-    alt: "Captura de nuestro primer chat: \"Buenas tardes Mely, como andas?\"",
-    titulo: "Nuestros primeros mensajes",
-    fecha: "3 jul 2026",
-    descripcion: "Este día es el comienzo de un mes muy importante, el mes de tu cumpleaños.\nY qué mejor momento para recordar otro comienzo importante, MUY importante, el comienzo de lo nuestro, nuestros primeros mensajes.\n\nTodo lo importante tiene un comienzo. Y este fue el nuestro.\n\nAquel día no éramos capaces de pensar todo lo que vendría después, ni cuántos recuerdos nos esperaban, ninguno tenía confianza a que esto fuera a funcionar. Pero hoy puedo mirar esta foto y reconocer el inicio de algo que jamás quisiera perder.\n\nComienza un mes muy especial, y quería recordándote que también hay un comienzo, un momento y unas simples palabras que siempre van a ser especiales para mí.\n\nGRACIAS POR TODO MI NIÑA❤️"
-};
-
-// Atajo para elegir fotos de prueba por número: fotosPrueba(0, 2) = la 1.ª y la 3.ª foto
-function fotosPrueba(...indices) {
-    return indices.map((i) => FOTOS_PRUEBA[i]);
-}
-
-// ✏️ REGALOS: uno por día (en orden, del 1 al 28). Cada día puede tener carta, fotos o las dos:
-//   "texto": mensaje debajo del título (si queda vacío, se pone una ayuda: "Tocá el sobre...", etc.)
-//   "carta": la ruta del .json de la carta (ej: "cartas/dia-01.json") o null si ese día no hay carta
-//   "fotos": lista de fotos (puede ser [] si no hay). Si son varias, se pasan deslizando de costado
-// PRUEBA: por ahora todos los días tienen fotos y cartas de ejemplo, repartidas para probar
-// todas las combinaciones (solo carta, solo fotos, una foto, muchas fotos, carta larga, etc.)
-const REGALOS = [
-    /* 01 */ { texto: "", carta: null, fotos: [FOTO_PRIMEROS_MENSAJES] },   // (v1.9) Foto real; la carta sigue siendo la de prueba con todos los formatos
-    /* 02 */ { texto: "", carta: null, fotos: fotosPrueba(1, 2, 3) },
-    /* 03 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: [] },
-    /* 04 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(2, 0) },
-    /* 05 */ { texto: "", carta: null, fotos: fotosPrueba(3) },
-    /* 06 */ { texto: "", carta: CARTAS_PRUEBA[3], fotos: [] },
-    /* 07 */ { texto: "", carta: CARTAS_PRUEBA[4], fotos: fotosPrueba(0, 1, 2, 3) },
-    /* 08 */ { texto: "", carta: CARTAS_PRUEBA[0], fotos: fotosPrueba(1) },
-    /* 09 */ { texto: "", carta: null, fotos: fotosPrueba(2, 3) },
-    /* 10 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: [] },
-    /* 11 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(3) },
-    /* 12 */ { texto: "", carta: CARTAS_PRUEBA[3], fotos: fotosPrueba(0, 2) },
-    /* 13 */ { texto: "", carta: null, fotos: fotosPrueba(1) },
-    /* 14 */ { texto: "", carta: CARTAS_PRUEBA[4], fotos: fotosPrueba(0, 1, 2) },
-    /* 15 */ { texto: "", carta: CARTAS_PRUEBA[5], fotos: [] },
-    /* 16 */ { texto: "", carta: null, fotos: fotosPrueba(3, 1) },
-    /* 17 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: fotosPrueba(2) },
-    /* 18 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(0, 1, 2, 3) }, // Cumpleaños
-    /* 19 */ { texto: "", carta: CARTAS_PRUEBA[3], fotos: fotosPrueba(1) },
-    /* 20 */ { texto: "", carta: CARTAS_PRUEBA[4], fotos: [] },
-    /* 21 */ { texto: "", carta: null, fotos: fotosPrueba(2, 0) },
-    /* 22 */ { texto: "", carta: CARTAS_PRUEBA[0], fotos: fotosPrueba(3) },
-    /* 23 */ { texto: "", carta: CARTAS_PRUEBA[1], fotos: [] },
-    /* 24 */ { texto: "", carta: CARTAS_PRUEBA[2], fotos: fotosPrueba(0, 3) },
-    /* 25 */ { texto: "", carta: null, fotos: fotosPrueba(1) },
-    /* 26 */ { texto: "", carta: CARTAS_PRUEBA[3], fotos: fotosPrueba(2) },
-    /* 27 */ { texto: "", carta: CARTAS_PRUEBA[4], fotos: [] },
-    /* 28 */ { texto: "", carta: CARTAS_PRUEBA[0], fotos: fotosPrueba(0, 1, 2, 3) }
-];
+const REGALOS = window.CONTENIDO || [];
+if (!window.CONTENIDO) console.error("[Calendario] Falta contenido.js: correr armar.bat");
 
 // Cantidad de días del mes (28 en febrero de 2027)
 const DIAS_DEL_MES = new Date(ANIO_CALENDARIO, MES_CALENDARIO + 1, 0).getDate();
@@ -1917,18 +1801,15 @@ function crearDiapositiva(claseExtra) {
 }
 
 // Diapositiva de la carta: el sobre con su lacre. Si la carta ya se abrió alguna vez, el sobre queda
-// abierto (solapa arriba y la carta asomada) y al tocarlo solo sale la carta
-// (v1.7) Recibe la ruta del .json de la carta: la empieza a bajar ya (mientras sale de la caja), así al tocar
-// el sobre ya está lista. Cuando llega, su título se agrega a lo que leen los lectores de pantalla
-function crearDiapositivaCarta(ruta, abierta) {
+// abierto (solapa arriba y la carta asomada) y al tocarlo solo sale la carta.
+// (v1.12) Recibe la carta entera (de contenido.js): su título se agrega a lo que leen los lectores de pantalla
+function crearDiapositivaCarta(carta, abierta) {
     const diapositiva = crearDiapositiva("diapositiva--carta");
     const sobre = crearElemento("button", abierta ? "sobre sobre--abierto" : "sobre");
     sobre.type = "button";
     const accion = abierta ? "Tocá para volver a leerla" : "Tocá el sello para abrirla";   // (v1.8) Cerrada: se abre con el sello
-    sobre.setAttribute("aria-label", `Carta. ${accion}`);
-    pedirCarta(ruta).then((carta) => {
-        if (carta.titulo) sobre.setAttribute("aria-label", `Carta: ${carta.titulo}. ${accion}`);
-    });
+    const nombre = carta.titulo ? `Carta: ${textoSinMarcas(carta.titulo)}` : "Carta";
+    sobre.setAttribute("aria-label", `${nombre}. ${accion}`);
     sobre.innerHTML = partesSobre();
     diapositiva.firstChild.append(sobre, crearElemento("p", "sobre-etiqueta", abierta ? ETIQUETA_SOBRE_LEIDO : ETIQUETA_SOBRE));
     return diapositiva;
@@ -1949,9 +1830,13 @@ function crearDiapositivaFoto(foto, indice) {
     // FRENTE: la foto es un botón (la amplía) y el pie con el título y la fecha es otro (la da vuelta, también
     // con el teclado). El resto del marco blanco no es botón, pero tocarlo la da vuelta igual (ver configurarCarrusel)
     const frente = crearElemento("div", "polaroid-cara polaroid-frente");
+    // (v1.12) El título se escribe con el mismo formato que las cartas; "nombre" es el texto sin las marcas
+    const titulo = crearElemento("span", "polaroid-titulo");
+    agregarConFormato(titulo, foto.titulo || "");
+    const nombre = titulo.textContent;
     const botonFoto = crearElemento("button", "polaroid-foto");
     botonFoto.type = "button";
-    botonFoto.setAttribute("aria-label", `Ampliar la foto${foto.titulo ? ": " + foto.titulo : ""}`);
+    botonFoto.setAttribute("aria-label", `Ampliar la foto${nombre ? ": " + nombre : ""}`);
     const imagen = document.createElement("img");
     imagen.src = foto.imagen;
     imagen.alt = foto.alt || "";
@@ -1962,10 +1847,10 @@ function crearDiapositivaFoto(foto, indice) {
 
     const pie = crearElemento("button", "polaroid-pie");
     pie.type = "button";
-    pie.setAttribute("aria-label", `${foto.titulo || "Foto"}${foto.fecha ? ", " + foto.fecha : ""}. Tocá para leer la descripción`);
+    pie.setAttribute("aria-label", `${nombre || "Foto"}${foto.fecha ? ", " + foto.fecha : ""}. Tocá para leer la descripción`);
     const fecha = crearElemento("span", "polaroid-fecha");
     fecha.append(crearElemento("span", "", foto.fecha || ""), pistaVoltear());
-    pie.append(crearElemento("span", "polaroid-titulo", foto.titulo || ""), fecha);
+    pie.append(titulo, fecha);
     // (v1.6) Sin la cinta rosa de arriba (se sacó a pedido): el frente es solo la foto y el pie
     frente.append(botonFoto, pie);
 
@@ -1977,7 +1862,10 @@ function crearDiapositivaFoto(foto, indice) {
     dorso.tabIndex = -1;
     const encabezado = crearElemento("p", "polaroid-encabezado");
     encabezado.append(icono("edit_note"), crearElemento("span", "", "Descripción"));
-    dorso.append(encabezado, crearElemento("p", "polaroid-descripcion", foto.descripcion || ""), pistaVoltear());
+    // (v1.12) La descripción respeta el .md igual que una carta (sangrías, espacios, renglones vacíos y formato)
+    const descripcion = crearElemento("div", "polaroid-descripcion");
+    escribirTexto(descripcion, foto.descripcion);
+    dorso.append(encabezado, descripcion, pistaVoltear());
 
     giro.append(frente, dorso);
     polaroid.appendChild(giro);
@@ -2299,34 +2187,8 @@ function marcarCartaAbierta(dia) {
     guardarAlmacen(CLAVE_CARTAS, JSON.stringify([...cartasAbiertas].sort((a, b) => a - b)));
 }
 
-// ===== (v1.7) CARTAS EN ARCHIVOS .json =====
-// Cada carta se baja una sola vez: se guarda la "promesa" por ruta y, si se vuelve a pedir, se reusa.
-// "no-cache": el navegador pregunta si el archivo cambió (así una carta corregida se ve enseguida).
-// Si no se puede bajar (no existe, el .json está mal escrito o la página se abrió con doble clic en vez de
-// desde un servidor), sale una carta de aviso en vez de romperse
-const cartasBajadas = new Map();
-
-function pedirCarta(ruta) {
-    if (!cartasBajadas.has(ruta)) {
-        const pedido = fetch(ruta, { cache: "no-cache" })
-            .then((respuesta) => {
-                if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
-                return respuesta.json();
-            })
-            .catch((error) => {
-                console.error(`[Carta] No se pudo leer "${ruta}"`, error);
-                cartasBajadas.delete(ruta);   // La próxima vez lo vuelve a intentar
-                return {
-                    titulo: "Esta carta se perdió en el correo",
-                    parrafos: ["No se pudo abrir. Cerrala y volvé a intentar en un ratito."]
-                };
-            });
-        cartasBajadas.set(ruta, pedido);
-    }
-    return cartasBajadas.get(ruta);
-}
-
-// ===== (v1.7) FORMATO DE LAS CARTAS (ver la guía arriba de CARTAS_PRUEBA) =====
+// ===== (v1.12) FORMATO DE LO ESCRITO EN LOS .md (cartas y descripciones de las fotos; guía en README.md) =====
+// Un renglón del .md es un renglón en la página, tal cual: sangrías, espacios de más y renglones vacíos.
 // Se arman elementos de verdad (nunca se pega el texto como HTML): así un "<" del texto no rompe nada.
 
 // Marcas de formato dentro de un texto y la etiqueta HTML que arma cada una.
@@ -2339,8 +2201,12 @@ const MARCAS_FORMATO = [
     { marca: "*", etiqueta: "em" }         // Cursiva
 ];
 
-// Alineaciones que se pueden pedir con { "texto": "...", "alinear": "..." } → clase de la hoja
-const ALINEACIONES = { centro: "carta-centro", derecha: "carta-derecha", justificado: "carta-justificado" };
+// (v1.12) Alineaciones: "-> centrado <-", "-> a la derecha ->" y "<- justificado ->" → clase del renglón
+const ALINEACIONES = { "-><-": "carta-centro", "->->": "carta-derecha", "<-->": "carta-justificado" };
+
+// (v1.12) Símbolos que una "\" adelante deja escritos tal cual. Antes de cualquier otra cosa la "\" se muestra,
+// así no se rompen cosas como ":\" o "\o/"
+const ESCAPABLES = "\\*_~=#->.";
 
 // Cuántas veces seguidas aparece un símbolo desde una posición: "***hola" → 3
 function largoDeRacha(texto, desde, simbolo) {
@@ -2388,7 +2254,7 @@ function agregarConFormato(destino, texto) {
     let i = 0;
     while (i < texto.length) {
         // "\" adelante de un símbolo: se escribe tal cual, sin dar formato
-        if (texto[i] === "\\" && i + 1 < texto.length) {
+        if (texto[i] === "\\" && i + 1 < texto.length && ESCAPABLES.includes(texto[i + 1])) {
             pendiente += texto[i + 1];
             i += 2;
             continue;
@@ -2414,13 +2280,24 @@ function agregarConFormato(destino, texto) {
     volcar();
 }
 
-// Convierte un renglón de "parrafos" en su elemento: título, punto de lista, cita, separador, espacio o párrafo.
-// Devuelve { elemento } o, si es un punto de lista, { item, lista: "ul" | "ol", numero }
-function bloqueDeCarta(bloque) {
-    // Puede venir como texto solo o como { "texto": "...", "alinear": "centro" }
-    const esObjeto = bloque && typeof bloque === "object";
-    const texto = String(esObjeto ? bloque.texto || "" : bloque ?? "");
-    const alineacion = esObjeto ? ALINEACIONES[bloque.alinear] : "";
+// (v1.12) Texto sin las marcas de formato (para lo que leen los lectores de pantalla)
+function textoSinMarcas(texto) {
+    const prueba = crearElemento("span");
+    agregarConFormato(prueba, String(texto || ""));
+    return prueba.textContent;
+}
+
+// (v1.12) Convierte UN renglón del .md en su elemento: título, punto de lista, cita, separador, espacio o párrafo.
+// Devuelve { elemento, item } ("item": es un punto de lista, va agrupado con los de al lado)
+function bloqueDeTexto(renglon) {
+    let texto = renglon;
+    // "-> centrado <-" y compañía: se sacan las flechas y se anota la alineación
+    let alineacion = "";
+    const alineado = texto.match(/^[ \t]*(->|<-) (.*) (<-|->)[ \t]*$/);
+    if (alineado && ALINEACIONES[alineado[1] + alineado[3]]) {
+        alineacion = ALINEACIONES[alineado[1] + alineado[3]];
+        texto = alineado[2];
+    }
     const conFormato = (etiqueta, clase, contenido) => {
         const elemento = crearElemento(etiqueta, clase);
         if (alineacion) elemento.classList.add(alineacion);
@@ -2429,28 +2306,64 @@ function bloqueDeCarta(bloque) {
     };
     let partes;
 
-    // Renglón vacío: un espacio entre párrafos
+    // Renglón vacío: un renglón en blanco
     if (!texto.trim()) return { elemento: crearElemento("div", "carta-espacio") };
     // "---": línea separadora
     if (/^\s*-{3,}\s*$/.test(texto)) return { elemento: crearElemento("hr", "carta-separador") };
-    // "# ", "## ", "### ": títulos de adentro de la carta (h3, h4 y h5: el título de la carta es el h2)
-    if ((partes = texto.match(/^(#{1,3})\s+([\s\S]*)$/))) {
+    // "# ", "## ", "### ": títulos de adentro del texto (h3, h4 y h5: el título de la carta es el h2)
+    if ((partes = texto.match(/^(#{1,3})[ \t]+(.*)$/))) {
         const nivel = partes[1].length;
         return { elemento: conFormato(`h${nivel + 2}`, `carta-encabezado carta-encabezado--${nivel}`, partes[2]) };
     }
     // "> ": cita o frase destacada
-    if ((partes = texto.match(/^>\s?([\s\S]*)$/))) return { elemento: conFormato("blockquote", "carta-cita", partes[1]) };
-    // "- " o "* ": punto de una lista
-    if ((partes = texto.match(/^[-*]\s+([\s\S]*)$/))) return { item: conFormato("li", "carta-item", partes[1]), lista: "ul" };
-    // "1. " o "1) ": paso de una lista numerada (la lista arranca en el número del primero)
-    if ((partes = texto.match(/^(\d+)[.)]\s+([\s\S]*)$/))) {
-        return { item: conFormato("li", "carta-item", partes[2]), lista: "ol", numero: Number(partes[1]) };
+    if ((partes = texto.match(/^>[ \t]?(.*)$/))) return { elemento: conFormato("blockquote", "carta-cita", partes[1]) };
+    // "- ", "* " (punto) o "1. " (número, se muestra el que escribiste). La sangría de adelante se conserva
+    if ((partes = texto.match(/^([ \t]*)([-*]|\d+[.)])[ \t]+(.*)$/))) {
+        const marca = partes[2] === "-" || partes[2] === "*" ? "•" : partes[2];
+        const item = crearElemento("div", "carta-item");
+        if (alineacion) item.classList.add(alineacion);
+        item.setAttribute("role", "listitem");
+        item.append(crearElemento("span", "carta-item-marca", `${partes[1]}${marca} `), conFormato("span", "carta-item-texto", partes[3]));
+        return { elemento: item, item: true };
     }
     return { elemento: conFormato("p", "carta-parrafo", texto) };
 }
 
-// Pone el título, los párrafos (con su formato) y la firma en la hoja.
-// Cada texto entra subiendo, un poquito después del anterior (los primeros 8; el resto, junto con el 8.º)
+// (v1.12) Escribe en "contenedor" un texto de un .md, renglón por renglón
+function escribirTexto(contenedor, texto) {
+    if (!texto) return;
+    let lista = null;   // Los puntos de lista seguidos van juntos en la misma lista
+    String(texto).split("\n").forEach((renglon) => {
+        const bloque = bloqueDeTexto(renglon);
+        if (!bloque.item) {
+            lista = null;
+            contenedor.appendChild(bloque.elemento);
+            return;
+        }
+        if (!lista) {
+            lista = crearElemento("div", "carta-lista");
+            lista.setAttribute("role", "list");
+            contenedor.appendChild(lista);
+        }
+        lista.appendChild(bloque.elemento);
+    });
+}
+
+// (v1.10) Baja el dibujo de una carta antes de armar la hoja: así ya está listo cuando se mide el papel y la hoja
+// no cambia de alto después. Si no se puede bajar, la carta se muestra igual (sin dibujo roto)
+async function precargarDibujo(ruta) {
+    if (!ruta) return;
+    try {
+        const imagen = new Image();
+        imagen.src = ruta;
+        await imagen.decode();
+    } catch (error) {
+        console.error(`[Carta] No se pudo bajar el dibujo "${ruta}"`, error);
+    }
+}
+
+// Pone el título, el texto (con su formato) y la firma en la hoja.
+// Cada renglón entra subiendo, un poquito después del anterior (los primeros 8; el resto, junto con el 8.º)
 function llenarCarta(carta) {
     const titulo = $("carta-titulo");
     const texto = $("carta-texto");
@@ -2458,24 +2371,18 @@ function llenarCarta(carta) {
     titulo.textContent = "";
     agregarConFormato(titulo, String(carta.titulo || ""));   // (v1.7) El título también acepta formato
     texto.textContent = "";
-    // "parrafos" es una lista; si viene un texto solo, se separa en párrafos por las líneas en blanco
-    const parrafos = Array.isArray(carta.parrafos) ? carta.parrafos : String(carta.parrafos || carta.texto || "").split(/\n\s*\n/);
-    // (v1.7) Los puntos de lista seguidos van juntos en la misma lista
-    let lista = null;
-    parrafos.forEach((parrafo) => {
-        const bloque = bloqueDeCarta(parrafo);
-        if (!bloque.item) {
-            lista = null;
-            texto.appendChild(bloque.elemento);
-            return;
-        }
-        if (!lista || lista.tagName.toLowerCase() !== bloque.lista) {
-            lista = crearElemento(bloque.lista, "carta-lista");
-            if (bloque.numero && bloque.numero !== 1) lista.start = bloque.numero;
-            texto.appendChild(lista);
-        }
-        lista.appendChild(bloque.item);
-    });
+    escribirTexto(texto, carta.texto);                       // (v1.12) Tal cual está en el .md
+    // (v1.10) Dibujo de la carta (opcional): va al final del texto, abajo de todo y arriba de la firma.
+    // Es un hijo más de "texto": entra subiendo como los párrafos. alt="" porque es decorativo
+    if (carta.dibujo) {
+        const dibujo = crearElemento("div", "carta-dibujo");
+        const imagen = crearElemento("img");
+        imagen.src = carta.dibujo;
+        imagen.alt = "";
+        imagen.draggable = false;
+        dibujo.appendChild(imagen);
+        texto.appendChild(dibujo);
+    }
     // (v1.7) La firma es siempre la misma (FIRMA_CARTA): el CSS la deja fija abajo a la derecha de la hoja
     firma.textContent = FIRMA_CARTA;
 
@@ -2651,9 +2558,10 @@ async function abrirCarta(sobreChico) {
     sobre.classList.remove("sobre--escondido");             // (v1.6) El sobre grande se muestra recién ahora
     sobre.classList.add("sobre--sello-roto");               // (v1.8) El sobre grande ya no tiene sello: se rompió en el carrusel
     if (yaAbierta) sobre.classList.add("sobre--abierto");   // El sobre grande también arranca abierto
-    // (v1.7) La carta se lee de su .json. Casi siempre ya está bajada (se pide al armar el carrusel del día);
-    // si no, se espera acá (estadoCarta.ocupada sigue en true: no se puede cerrar ni tocar dos veces)
-    llenarCarta(await pedirCarta(regalo.carta));
+    // (v1.12) La carta ya viene en contenido.js (no hay que bajar nada)
+    const datosCarta = regalo.carta;
+    await precargarDibujo(datosCarta.dibujo);               // (v1.10) El dibujo se baja antes de medir el papel
+    llenarCarta(datosCarta);
     capa.classList.add("visible", "animando");              // "animando": no se desliza mientras se abre
     capa.setAttribute("aria-hidden", "false");
     // Lo de atrás no se puede tocar ni enfocar mientras se lee la carta ((v1.8) se bloquea arriba, desde el sello)

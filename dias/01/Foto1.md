@@ -1,6 +1,12 @@
 # TITULO
 Nuestros primeros mensajes
 
+# FECHA
+3 jul 2026
+
+# ALT
+Captura de nuestro primer chat: "Buenas tardes Mely, como andas?"
+
 # DESCRIPCION
 Este día es el comienzo de un mes muy importante, el mes de tu cumpleaños.
 Y qué mejor momento para recordar otro comienzo importante, MUY importante, el comienzo de lo nuestro, nuestros primeros mensajes.

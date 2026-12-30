@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 780 800" width="390" height="400">
+  <!-- Sticker 2 (v2): carita amarilla calcada de prueba-2.png (cara ovalada, ojos grandes uno más alto, cachete naranja a la izquierda, boquita en U), dibujada "a mano" -->
+  <defs>
+    <!-- Tiembla el trazo -->
+    <filter id="trazo" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="5" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Lápiz de color con grano -->
+    <filter id="lapiz" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="9" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="14" xChannelSelector="R" yChannelSelector="G" result="movido"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="2" result="grano"/>
+      <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.35" result="granoAlfa"/>
+      <feComposite in="movido" in2="granoAlfa" operator="in"/>
+    </filter>
+    <!-- Rayado diagonal de lápiz para las sombras -->
+    <pattern id="rayado" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="22" stroke="#e8921a" stroke-width="8" stroke-linecap="round"/>
+    </pattern>
+    <!-- Cara: óvalo un poco desparejo -->
+    <path id="cara" d="M 358 8 C 520 6 704 120 708 380 C 710 620 540 744 358 740 C 172 740 6 612 8 372 C 10 130 190 10 358 8 Z"/>
+    <clipPath id="recorte"><use href="#cara"/></clipPath>
+  </defs>
+
+  <!-- RELLENO amarillo (corrido unos px del contorno) -->
+  <g filter="url(#lapiz)" transform="translate(6 8)">
+    <use href="#cara" fill="#ffe74c"/>
+    <!-- luz arriba -->
+    <path d="M 150 120 C 230 40 400 20 500 60 C 400 70 260 110 190 200 Z" fill="#fff96a"/>
+  </g>
+
+  <!-- SOMBRAS rayadas (naranja): abajo y al costado derecho, recortadas dentro de la cara -->
+  <g clip-path="url(#recorte)">
+    <g filter="url(#lapiz)">
+      <path d="M 40 520 C 160 700 420 760 640 600 C 690 540 700 480 704 430 C 640 600 400 690 230 610 C 130 560 80 520 40 520 Z" fill="url(#rayado)"/>
+      <path d="M 560 120 C 650 200 700 300 706 400 C 690 300 640 220 520 130 Z" fill="url(#rayado)" opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- CACHETES (el izquierdo grande y naranja, el derecho chiquito y rosado) -->
+  <g filter="url(#lapiz)">
+    <ellipse cx="110" cy="470" rx="82" ry="72" fill="#f2a067" transform="rotate(-10 110 470)"/>
+    <ellipse cx="500" cy="568" rx="52" ry="30" fill="#f4a083" transform="rotate(-6 500 568)"/>
+  </g>
+
+  <!-- OJOS: halo claro + tinta negra con brillos -->
+  <g filter="url(#trazo)">
+    <ellipse cx="205" cy="298" rx="108" ry="118" fill="#fff7cc" opacity=".85"/>
+    <ellipse cx="512" cy="418" rx="112" ry="116" fill="#fff7cc" opacity=".85"/>
+    <ellipse cx="202" cy="284" rx="92" ry="98" fill="#18150f"/>
+    <ellipse cx="510" cy="404" rx="96" ry="98" fill="#18150f"/>
+    <!-- brillo grande arriba a la izquierda (grisáceo) -->
+    <path d="M 150 252 C 156 222 196 214 206 238 C 210 262 176 292 154 290 C 146 280 148 266 150 252 Z" fill="#e9e6d6"/>
+    <path d="M 470 372 C 476 342 516 336 526 358 C 530 382 496 410 474 408 C 466 398 468 386 470 372 Z" fill="#e9e6d6"/>
+    <!-- brillito cuadrado abajo a la derecha -->
+    <rect x="224" y="312" width="46" height="46" rx="12" fill="#ffffff"/>
+    <rect x="540" y="428" width="46" height="46" rx="12" fill="#ffffff"/>
+  </g>
+
+  <!-- CONTORNO fino dorado (dos pasadas) y boquita en U marrón -->
+  <g filter="url(#trazo)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#cara" stroke="#c99a2a" stroke-width="13"/>
+    <use href="#cara" stroke="#b67a14" stroke-width="5" opacity=".7" transform="translate(-6 6) rotate(-.8 358 372)"/>
+    <path d="M 240 520 C 242 600 268 648 302 648 C 336 648 354 600 356 548" stroke="#7a4708" stroke-width="20"/>
+    <path d="M 244 528 C 248 596 272 636 304 638" stroke="#7a4708" stroke-width="7" opacity=".7" transform="translate(6 -6)"/>
+  </g>
+</svg>
