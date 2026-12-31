@@ -42,7 +42,7 @@ window.CONTENIDO = [
             "imagen": "generado/02-foto2-b451216d.jpg",
             "alt": "El miércoles",
             "titulo": "El Pool ❤️‍🩹",
-            "fecha": "28 feb 2027",
+            "fecha": "2 sep 2026",
             "descripcion": "Foto antes del desastre...\nFue tomada en el colectivo yendo para la cuidad universitaria...\n\nVeo esta foto y me dan ganas de llorar...\nPero sigue siendo parte de nuestra historia."
         }
     ]

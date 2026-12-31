@@ -9,6 +9,7 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
@@ -24,6 +25,25 @@ const LADO_MAXIMO = 1600;              // Píxeles del lado más largo de una fo
 const CALIDAD_JPG = 85;                // Calidad de la foto achicada (1 a 100)
 const CANTIDAD_DIAS = 28;              // Febrero de 2027
 const DIA_CUMPLE = 18;                 // Para avisar si el cumpleaños sigue vacío
+
+// Colores de la ventana (códigos ANSI de la terminal), para reconocer de un vistazo qué es cada cosa
+const COLOR = {
+    titulo: "1;96",     // celeste fuerte: encabezados
+    bien: "92",         // verde: días cargados y todo lo que salió bien
+    aviso: "93",        // amarillo: para mirar, no frena nada
+    error: "91",        // rojo: lo que falta o hay que corregir
+    cumple: "95",       // rosa: el cumpleaños
+    comando: "97",      // blanco: lo que hay que abrir o escribir
+    tenue: "90",        // gris: explicaciones
+    // Los mismos colores que usa Git Bash en su renglón de comandos
+    gitUsuario: "32",   // verde: usuario@compu
+    gitSistema: "35",   // violeta: MINGW64
+    gitCarpeta: "33",   // amarillo: la carpeta
+    gitRama: "36"       // celeste: la rama
+};
+// La marca que va adelante de cada renglón, según su color
+const MARCA = { bien: "( ✓ )", error: "( X )", aviso: "( ! )" };
+const ANCHO = 60;       // Ancho de las líneas que separan los bloques
 
 // ============================================
 // CARPETAS Y ARCHIVOS
@@ -107,6 +127,34 @@ function leerSecciones(ruta, permitidas) {
     }
     Object.keys(partes).forEach((nombre) => { partes[nombre] = recortar(partes[nombre]); });
     return partes;
+}
+
+// Sin colores si la salida va a un archivo (o con la variable NO_COLOR), para que no aparezcan símbolos raros
+const CON_COLOR = Boolean(process.env.FORCE_COLOR || (process.stdout.isTTY && !process.env.NO_COLOR));
+const pintar = (color, texto) => (CON_COLOR ? `\x1b[${COLOR[color]}m${texto}\x1b[0m` : texto);
+const decir = (texto = "") => console.log(texto);
+const explicar = (texto) => decir(pintar("tenue", `   ${texto}`));
+// Un renglón con su marca: ( ✓ ) verde, ( X ) rojo o ( ! ) amarillo
+const marcar = (tipo, texto) => decir(pintar(tipo, `   ${MARCA[tipo]}  ${texto}`));
+
+// Encabezado de cada bloque: una línea de lado a lado con el nombre y, si hay, un dato a la derecha
+function seccion(nombre, color = "titulo", dato = "") {
+    const inicio = `── ${nombre} `;
+    const final = dato ? ` ${dato} ──` : "";
+    decir();
+    decir(pintar(color, ` ${inicio}${"─".repeat(Math.max(2, ANCHO - inicio.length - final.length))}${final}`));
+    decir();
+}
+
+// Presentación: cuenta qué está por hacer el programa
+function presentar() {
+    const linea = pintar("titulo", " " + "═".repeat(ANCHO));
+    decir();
+    decir(linea);
+    decir(pintar("titulo", "   ARMAR EL CALENDARIO · febrero 2027"));
+    decir(linea);
+    explicar('Leo la carpeta "dias" y actualizo la página con lo que haya.');
+    explicar("Tus cartas y fotos originales no se modifican ni se borran.");
 }
 
 // ============================================
@@ -310,15 +358,15 @@ function limpiarGenerado() {
         .forEach((nombre) => fs.unlinkSync(path.join(CARPETA_GENERADO, nombre)));
 }
 
-// "3, 4, 5, 7" → "3 a 5, 7"
-function resumirDias(numeros) {
+// [3, 4, 5, 7] → ["Días 03 a 05", "Día 07"]: un renglón por cada tanda de días seguidos
+function agruparDias(numeros) {
     const tramos = [];
     numeros.forEach((n) => {
         const ultimo = tramos[tramos.length - 1];
         if (ultimo && n === ultimo[1] + 1) ultimo[1] = n;
         else tramos.push([n, n]);
     });
-    return tramos.map(([a, b]) => (a === b ? `${a}` : b === a + 1 ? `${a}, ${b}` : `${a} a ${b}`)).join(", ");
+    return tramos.map(([a, b]) => (a === b ? `Día ${dosCifras(a)}` : `Días ${dosCifras(a)} a ${dosCifras(b)}`));
 }
 
 // ============================================
@@ -356,9 +404,7 @@ function principal() {
     }
 
     if (errores.length) {
-        console.log("\nNO SE ARMÓ NADA. Hay que corregir esto:\n");
-        errores.forEach((error) => console.log(`  ✖ ${error}`));
-        avisos.forEach((aviso) => console.log(`  ! ${aviso}`));
+        mostrarErrores();
         process.exitCode = 1;
         return;
     }
@@ -368,23 +414,121 @@ function principal() {
     const version = actualizarIndex(huellaDe(archivo));
     limpiarGenerado();
 
-    console.log("\nDÍAS CON CONTENIDO TUYO\n");
+    mostrarDias(propios, vacios);
+    mostrarAvisos();
+    mostrarResultado(version);
+}
+
+// ============================================
+// LO QUE SE VE EN LA VENTANA
+// ============================================
+
+// Cuando algo está mal: qué pasó, que no se tocó nada y cómo seguir
+function mostrarErrores() {
+    seccion("NO SE ARMÓ NADA", "error");
+    errores.forEach((error) => marcar("error", error));
+    decir();
+    explicar("La página quedó como estaba.");
+    mostrarAvisos();
+    seccion("QUÉ HACER AHORA");
+    decir("   Corregí lo marcado en rojo, guardá y volvé a abrir armar.bat.");
+    explicar('Si no sabés cómo, mirá "Problemas comunes" en README.md.');
+}
+
+// Qué días ya tienen algo tuyo (en verde) y cuáles faltan
+function mostrarDias(propios, vacios) {
+    seccion("TUS DÍAS", "bien", `${propios.length} de ${CANTIDAD_DIAS} listos`);
+    if (!propios.length) explicar('Todavía no pusiste nada en las carpetas de "dias".');
     propios.forEach(({ n, dia }) => {
         const partes = [];
         if (dia.carta) partes.push(`carta "${dia.carta.titulo.replace(/\n/g, " ")}"`);
         if (dia.fotos.length) partes.push(`${dia.fotos.length} ${dia.fotos.length === 1 ? "foto" : "fotos"}`);
-        console.log(`  ${dosCifras(n)}  ${partes.join(" + ")}`);
+        const cumple = n === DIA_CUMPLE ? pintar("cumple", "   (su cumple)") : "";
+        decir(pintar("bien", `   ${MARCA.bien}  Día ${dosCifras(n)}    ${partes.join(" + ")}`) + cumple);
     });
-    console.log(`\n  Total: ${propios.length} de ${CANTIDAD_DIAS}`);
-    if (vacios.length) {
-        console.log(`\n  Faltan (${RELLENAR_DIAS_VACIOS ? "muestran la prueba" : "quedan sin nada"}): ${resumirDias(vacios)}`);
-        if (vacios.includes(DIA_CUMPLE)) console.log(`  ¡Ojo! El ${DIA_CUMPLE} (su cumple) todavía no tiene nada.`);
+
+    if (!vacios.length) {
+        decir();
+        marcar("bien", `¡Están los ${CANTIDAD_DIAS} días completos!`);
+        return;
     }
-    if (avisos.length) {
-        console.log("\nPARA MIRAR\n");
-        avisos.forEach((aviso) => console.log(`  ! ${aviso}`));
-    }
-    console.log(version ? `\nListo: se actualizó la página (${version}).` : "\nListo: no había cambios.");
+    seccion("LO QUE FALTA", "error", `${vacios.length} ${vacios.length === 1 ? "día" : "días"}`);
+    agruparDias(vacios).forEach((renglon) => marcar("error", renglon));
+    if (vacios.includes(DIA_CUMPLE)) marcar("aviso", `El ${DIA_CUMPLE}, su cumple, todavía no tiene nada.`);
+    decir();
+    explicar(RELLENAR_DIAS_VACIOS
+        ? 'Mientras tanto muestran la carta y la foto de la carpeta "prueba".'
+        : "Estos días quedan sin nada adentro.");
 }
 
-principal();
+// Los avisos no frenan el armado, pero conviene leerlos
+function mostrarAvisos() {
+    if (!avisos.length) return;
+    seccion("PARA REVISAR", "aviso", "no frena nada");
+    avisos.forEach((aviso) => marcar("aviso", aviso));
+}
+
+// Qué se hizo y cuáles son los pasos que siguen
+function mostrarResultado(version) {
+    seccion("RESULTADO", "bien");
+    if (version) {
+        marcar("bien", `Página actualizada: ahora es la ${version}`);
+        explicar("       Cambié contenido.js, y la versión y la fecha del pie.");
+    } else {
+        marcar("bien", "No había cambios: la página ya estaba al día.");
+    }
+    if (fotosGeneradas.size) {
+        const cuantas = fotosGeneradas.size === 1 ? "1 foto pesada va achicada" : `${fotosGeneradas.size} fotos pesadas van achicadas`;
+        marcar("bien", `${cuantas}, para que cargue rápido.`);
+    }
+
+    seccion("QUÉ HACER AHORA");
+    decir("   1) Verlo en la compu");
+    decir(`      Doble clic en ${pintar("comando", "index.html")}`);
+    decir();
+    decir("   2) Subirlo, para que llegue al celu");
+    explicar("   En Git Bash, escribí lo que va después de cada $");
+    decir();
+    mostrarComandosGit(["git add -A", 'git commit -m "Nuevas cartas"', "git push"]);
+    decir();
+    explicar("   Mientras no lo subas, el celu sigue mostrando lo anterior.");
+}
+
+// Rama actual, leída del archivo que usa Git para eso (vacío si no se puede saber)
+function ramaDeGit() {
+    try {
+        const rama = fs.readFileSync(path.join(RAIZ, ".git", "HEAD"), "utf8").match(/^ref: refs\/heads\/(.+)$/m);
+        return rama ? rama[1].trim() : "";
+    } catch (error) {
+        return "";
+    }
+}
+
+// Muestra los comandos como se ven en Git Bash: el renglón de usuario y carpeta con sus colores, y abajo cada "$ comando"
+function mostrarComandosGit(comandos) {
+    const casa = os.homedir();
+    const enCasa = RAIZ.toLowerCase().startsWith(casa.toLowerCase());
+    const carpeta = (enCasa ? "~" + RAIZ.slice(casa.length) : RAIZ.replace(/^(\w):/, (_, letra) => "/" + letra.toLowerCase()))
+        .split(path.sep).join("/");
+    const rama = ramaDeGit();
+    decir("      " + [
+        pintar("gitUsuario", `${os.userInfo().username}@${os.hostname()}`),
+        pintar("gitSistema", "MINGW64"),
+        pintar("gitCarpeta", carpeta),
+        rama ? pintar("gitRama", `(${rama})`) : ""
+    ].join(" "));
+    comandos.forEach((comando) => decir(`      $ ${pintar("comando", comando)}`));
+}
+
+presentar();
+try {
+    principal();
+} catch (error) {
+    seccion("ALGO FALLÓ Y NO PUDE TERMINAR", "error");
+    marcar("error", error.message);
+    decir();
+    explicar("Suele pasar si un archivo está abierto en otro programa o si OneDrive lo está sincronizando.");
+    decir("   Cerrá lo que tengas abierto, esperá un momento y volvé a abrir armar.bat.");
+    process.exitCode = 1;
+}
+decir();

@@ -2,7 +2,7 @@
 El Pool ❤️‍🩹
 
 # FECHA
-28 feb 2027
+2 sep 2026
 
 # ALT
 El miércoles

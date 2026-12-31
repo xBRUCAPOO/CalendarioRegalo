@@ -107,8 +107,9 @@ Lo busca primero en la carpeta del día y después en `dibujos`.
 - Junta todo en `contenido.js`, que es lo que lee la página. No lo edites a mano.
 - Achica las fotos de más de 400 KB (la copia queda en `generado`; **tu original no se toca**).
 - Sube la versión y la fecha del pie de la página si algo cambió.
-- Te muestra qué días tienen contenido y cuáles faltan.
-- Si algo está mal, lo dice con `✖` y **no cambia nada** hasta que lo corrijas. Lo marcado con `!` es solo para que lo mires.
+- Te muestra qué días tienen contenido y cuáles faltan, y qué hacer después.
+- En la ventana, `( ✓ )` en **verde** es lo que está listo, `( X )` en **rojo** lo que falta o está mal, y `( ! )` en **amarillo** lo que conviene mirar.
+- Si algo está mal **no cambia nada** hasta que lo corrijas. Lo marcado con `( ! )` no frena el armado.
 
 Necesita [Node.js](https://nodejs.org) instalado (ya lo tenés).
 
